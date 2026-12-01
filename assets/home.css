@@ -52,7 +52,7 @@
   .founder .card p { font-size: 0.9rem; color: var(--on-dark-2); margin-top: 0.4rem; }
   .seal { position: absolute; top: 1.2rem; right: 1.2rem; width: 118px; height: 118px; }
   .seal .ring { position: absolute; inset: 0; animation: spin 22s linear infinite; }
-  .seal .ring text { font-family: var(--font-body); font-size: 11px; font-weight: 700; letter-spacing: 0.22em; fill: #fff; }
+  .seal .ring text { font-family: var(--font-body); font-size: 10px; font-weight: 700; letter-spacing: 0.15em; fill: #fff; }
   .seal .mark { position: absolute; inset: 30px; border-radius: 50%; background: var(--solar); display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; color: var(--forest-deep); font-size: 1.1rem; }
   @keyframes spin { to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) { .seal .ring { animation: none; } }

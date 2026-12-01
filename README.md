@@ -1,4 +1,4 @@
-# Ingenieurbüro Meyer & Co. · Energieberatung – Website (v3)
+# Energy-Solution · Energieberatung – Website (v3)
 
 Statische Website (Startseite + 6 Leistungs-Unterseiten) ohne Abhängigkeiten: HTML + CSS + wenig Vanilla-JS.
 Keine externen Fonts, keine Cookies, kein Tracking (DSGVO-sauber), kostenlos hostbar
@@ -42,7 +42,7 @@ Keine externen Fonts, keine Cookies, kein Tracking (DSGVO-sauber), kostenlos hos
 
 ## Vor der Veröffentlichung (Checkliste)
 
-- [x] Firmenname: Ingenieurbüro Meyer & Co.
+- [x] Firmenname: Energy-Solution
 - [ ] Team: Kevin Meyer (Gründer), Tom Krumpholtz, Jonny Popper, Nico Schunk – akademische Titel und Fachgebiete bestätigen
 - [ ] Fotos: Gründer-Porträt im Hero (Hochformat 4:5) + Teamfotos im einheitlichen Stil
 - [ ] Trust-Leiste prüfen: dena-Listung, Kammer-Mitgliedschaft, Messtechnik – nur behaupten, was stimmt

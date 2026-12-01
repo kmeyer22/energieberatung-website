@@ -1,5 +1,5 @@
 /* ============================================================
-   Ingenieurbüro Meyer · Energieberatung – Vanilla-JS, keine Abhängigkeiten
+   Energy-Solution · Energieberatung – Vanilla-JS, keine Abhängigkeiten
    1) Mobile Navigation + Leistungen-Dropdown
    2) Zielgruppen-Schalter („Für wen“)
    3) Förderrechner (BAFA Energieberatung Wohngebäude)

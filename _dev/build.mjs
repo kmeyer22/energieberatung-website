@@ -319,9 +319,9 @@ export function header(root, current = "") {
   return `<a class="skip-link" href="#main">Zum Inhalt springen</a>
 <header class="site-header">
   <div class="container">
-    <a class="brand" href="${root}index.html" aria-label="Ingenieurbüro Meyer &amp; Co. – Startseite">
+    <a class="brand" href="${root}index.html" aria-label="Energy-Solution – Startseite">
       ${logo}
-      <span><b>Ingenieurbüro Meyer &amp; Co.</b><small>Energieberatung für Gebäude und Betriebe</small></span>
+      <span><b>Energy-Solution</b><small>Energieberatung für Gebäude und Betriebe</small></span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
     <ul class="site-nav" id="primary-navigation" aria-label="Hauptnavigation">
@@ -346,7 +346,7 @@ export function footer(root) {
   return `<footer class="site-footer">
   <div class="container">
     <div>
-      <h4>Ingenieurbüro Meyer &amp; Co.</h4>
+      <h4>Energy-Solution</h4>
       <p>Unabhängige Energieberatung für Wohngebäude und Unternehmen – Sanierungsfahrplan, Energieausweis, Wärmepumpen-Check, Effizienzhaus, Energieaudit und Messtechnik aus einer Hand.</p>
     </div>
     <div>
@@ -374,7 +374,7 @@ export function footer(root) {
       </ul>
     </div>
     <div class="legal">
-      <span>© 2026 Ingenieurbüro Meyer &amp; Co. · Zuschüsse gemäß den jeweils gültigen Förderrichtlinien von BAFA und KfW</span>
+      <span>© 2026 Energy-Solution · Zuschüsse gemäß den jeweils gültigen Förderrichtlinien von BAFA und KfW</span>
       <span><a href="${root}impressum.html">Impressum</a> · <a href="${root}datenschutz.html">Datenschutz</a></span>
     </div>
   </div>
@@ -402,7 +402,7 @@ function servicePage(s) {
   const root = "../";
   const li = (items) => items.map(([a, b]) => `<li>${check}<div><strong>${a}</strong><span>${b}</span></div></li>`).join("\n        ");
   const related = s.related.map(slug => { const r = services.find(x => x.slug === slug); return `<a href="${r.slug}.html"><b>${r.nav}</b><span>${r.navSub}</span></a>`; }).join("\n        ");
-  return `${head(`${s.nav} – Ingenieurbüro Meyer &amp; Co. Energieberatung`, s.lead.slice(0, 155), root)}
+  return `${head(`${s.nav} – Energy-Solution Energieberatung`, s.lead.slice(0, 155), root)}
 ${header(root, s.slug)}
 <main id="main">
   <section class="page-hero">
@@ -581,7 +581,7 @@ function projectsPage() {
         </div>
         <p class="project-links">${p.services.map(sl => { const r = services.find(x => x.slug === sl); return `<a href="leistungen/${r.slug}.html">${r.nav}</a>`; }).join(" · ")}</p>
       </article>`).join("\n");
-  return `${head("Projekte – Ingenieurbüro Meyer &amp; Co. Energieberatung", "Dokumentierte Energieberatungsprojekte mit Ausgangslage, Maßnahmen und gemessenem Ergebnis – vom Einfamilienhaus bis zum Produktionsbetrieb.", root)}
+  return `${head("Projekte – Energy-Solution Energieberatung", "Dokumentierte Energieberatungsprojekte mit Ausgangslage, Maßnahmen und gemessenem Ergebnis – vom Einfamilienhaus bis zum Produktionsbetrieb.", root)}
 ${header(root, "projekte")}
 <main id="main">
   <section class="page-hero">
@@ -623,7 +623,7 @@ ${footer(root)}
 /* ------------------------------------------------------------------ */
 function legalPage(title, body) {
   const root = "";
-  return `${head(`${title} – Ingenieurbüro Meyer &amp; Co. Energieberatung`, title, root).replace("</head>", '  <meta name="robots" content="noindex">\n</head>')}
+  return `${head(`${title} – Energy-Solution Energieberatung`, title, root).replace("</head>", '  <meta name="robots" content="noindex">\n</head>')}
 ${header(root)}
 <main id="main">
   <div class="page-head"><div class="container"><h1>${title}</h1></div></div>
@@ -639,7 +639,7 @@ ${footer(root)}
 
 const impressum = `    <div class="todo-note"><strong>⚠️ Platzhalter – vor Veröffentlichung ausfüllen!</strong> Ohne vollständiges Impressum darf die Seite nicht öffentlich betrieben werden (§ 5 DDG). Angaben in eckigen Klammern ersetzen.</div>
     <h2>Angaben gemäß § 5 DDG</h2>
-    <p>[Vorname Nachname]<br>Ingenieurbüro Meyer &amp; Co. – Energieberatung<br>[Straße Hausnummer]<br>[PLZ Ort]</p>
+    <p>[Vorname Nachname]<br>Energy-Solution – Energieberatung<br>[Straße Hausnummer]<br>[PLZ Ort]</p>
     <h2>Kontakt</h2>
     <p>Telefon: [Telefonnummer]<br>E-Mail: [E-Mail-Adresse]</p>
     <h2>Berufsbezeichnung und Kammer</h2>
@@ -655,7 +655,7 @@ const impressum = `    <div class="todo-note"><strong>⚠️ Platzhalter – vor
 
 const datenschutz = `    <div class="todo-note"><strong>⚠️ Platzhalter – vor Veröffentlichung vervollständigen!</strong> Dieser Entwurf deckt eine statische Website ohne Formulare, Cookies und Tracking ab. Sobald ein Terminbuchungs-Dienst eingebunden wird, muss ein Abschnitt dazu ergänzt werden.</div>
     <h2>1. Verantwortlicher</h2>
-    <p>[Vorname Nachname]<br>Ingenieurbüro Meyer &amp; Co. – Energieberatung<br>[Straße Hausnummer], [PLZ Ort]<br>E-Mail: [E-Mail-Adresse]</p>
+    <p>[Vorname Nachname]<br>Energy-Solution – Energieberatung<br>[Straße Hausnummer], [PLZ Ort]<br>E-Mail: [E-Mail-Adresse]</p>
     <h2>2. Hosting</h2>
     <p>Diese Website wird bei [Hosting-Anbieter] gehostet. Beim Aufruf verarbeitet der Hoster technisch notwendige Daten (Server-Logfiles: IP-Adresse, Zeitpunkt, aufgerufene Seite, Browsertyp) auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO.</p>
     <h2>3. Keine Cookies, kein Tracking</h2>
