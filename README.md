@@ -4,7 +4,11 @@ Statische Website (Startseite + 6 Leistungs-Unterseiten) ohne Abhängigkeiten: H
 Keine externen Fonts, keine Cookies, kein Tracking (DSGVO-sauber), kostenlos hostbar
 (Cloudflare Pages, GitHub Pages, Netlify).
 
-**Ansehen:** `index.html` doppelklicken – oder mit Node: `node _dev/serve.mjs` → http://localhost:8124
+**Online (Vorschau für Kollegen):** https://kmeyer22.github.io/energieberatung-website/ – GitHub Pages aus dem Branch `main` des Repos [kmeyer22/energieberatung-website](https://github.com/kmeyer22/energieberatung-website).
+
+**Lokal ansehen:** `index.html` doppelklicken – oder mit Node: `node _dev/serve.mjs` → http://localhost:8124
+
+**Veröffentlichen:** `.\_dev\publish.ps1 "Was sich geändert hat"` – baut die Unterseiten, committet und pusht; nach 1–2 Minuten ist der Stand online.
 
 ## Aufbau
 
@@ -48,7 +52,8 @@ Keine externen Fonts, keine Cookies, kein Tracking (DSGVO-sauber), kostenlos hos
 - [ ] Impressum (inkl. Kammer, dena-ID, Haftpflicht) und Datenschutz ausfüllen
 - [ ] Beispielsanierung und die drei Beispielprojekte auf `projekte.html` durch echte, freigegebene Referenzen ersetzen (Hinweistext dort dann entfernen)
 - [ ] Kundenstimmen: aktuell drei **Beispielstimmen** mit Hinweis – durch echte Rezensionen ersetzen, Hinweis entfernen
-- [ ] Domain + Hosting (Empfehlung: Cloudflare Pages) + E-Mail-Postfach zur Domain
+- [x] Hosting: GitHub Pages (Vorschau-URL oben)
+- [ ] Eigene Domain auf GitHub Pages legen (Settings → Pages → Custom domain, CNAME-Eintrag beim Registrar) + E-Mail-Postfach zur Domain
 
 ## Ideen für Ausbaustufen
 
