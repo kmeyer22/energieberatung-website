@@ -1,0 +1,21 @@
+Teamfotos – hier ablegen, Rest passiert automatisch
+====================================================
+
+Dateinamen (Groß-/Kleinschreibung egal, jpg / jpeg / png / webp):
+
+  kevin.jpg   Kevin Meyer      – Teamkarte
+  tom.jpg     Tom Krumpholtz   – Teamkarte
+  jonny.jpg   Jonny Popper     – Teamkarte
+  nico.jpg    Nico Schunk      – Teamkarte
+
+  kevin-portrait.jpg  Kevin Meyer – großes Hero-Bild (Startseite oben rechts) und Mini-Karte im Kontaktblock.
+                      Fehlt es, wird kevin.jpg auch dafür genommen.
+
+Was gute Fotos ausmacht (gleich für alle vier, dann wirkt es wie ein Büro):
+  - Hochformat 4:5, mindestens 800 × 1000 px, Kopf im oberen Drittel, Luft über dem Kopf
+  - gleicher Hintergrund (ruhige Wand, Büro, Baustelle unscharf) und ähnliches Licht
+  - Blick in die Kamera, Oberkörper, keine starken Schatten im Gesicht
+  - Dateigröße ideal unter 300 KB – das Skript warnt bei großen Dateien
+
+Einbauen:  node _dev/photos.mjs   (läuft auch automatisch in _dev/publish.ps1)
+Solange ein Foto fehlt, bleibt die Silhouette stehen.

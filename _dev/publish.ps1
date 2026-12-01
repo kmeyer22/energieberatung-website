@@ -5,6 +5,7 @@ param([string]$Message = "Website aktualisiert")
 Set-Location (Join-Path $PSScriptRoot "..")
 node _dev/build.mjs
 if (-not $?) { Write-Error "Build fehlgeschlagen – nichts veröffentlicht."; exit 1 }
+node _dev/photos.mjs
 
 git add -A
 git commit -m $Message
