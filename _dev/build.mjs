@@ -32,12 +32,11 @@ export const services = [
       h2: "Was Sie bekommen",
       lead: "Kein Gutachten für die Schublade, sondern ein Dokument, mit dem Sie arbeiten – und das Handwerker und Förderstellen verstehen.",
       items: [
-        ["Vor-Ort-Aufnahme durch einen Ingenieur", "Gebäudehülle, Fenster, Heizung, Lüftung, Verbrauchsdaten – vollständig dokumentiert."],
+        ["Vor-Ort-Aufnahme", "Gebäudehülle, Fenster, Heizung, Lüftung, Verbrauchsdaten – vollständig dokumentiert."],
         ["Ist-Analyse mit Energieklasse", "Wo verliert Ihr Haus Energie? Wärmeverluste nach Bauteil, verständlich aufbereitet."],
         ["Maßnahmenpakete in sinnvoller Reihenfolge", "Ein Fahrplan über bis zu 15 Jahre – aufeinander abgestimmt, ohne Sackgassen."],
         ["Kosten, Einsparung und Förderung je Schritt", "Damit Sie wissen, was sich wann rechnet – und wie viel der Staat dazugibt."],
         ["Persönliche Erläuterung", "Wir gehen den Fahrplan gemeinsam durch – bis jede Frage beantwortet ist."],
-        ["BAFA-Antrag durch uns", "Als gelistete Energieeffizienz-Experten stellen wir den Förderantrag für Sie."],
       ],
     },
     kosten: {
@@ -113,7 +112,7 @@ export const services = [
     nav: "Energieausweis",
     navSub: "Bedarf oder Verbrauch – rechtssicher",
     eyebrow: "Energieausweis",
-    h1: "Rechtssicher. Schnell. Vom Ingenieur.",
+    h1: "Der passende Energieausweis für Ihr Gebäude.",
     lead: "Bei Verkauf und Vermietung ist der Energieausweis Pflicht – spätestens bei der Besichtigung. Wir erstellen Bedarfs- und Verbrauchsausweise nach GEG, beraten Sie, welcher Typ für Ihr Gebäude der richtige ist, und liefern innerhalb weniger Tage.",
     facts: [["Pflicht", "bei Verkauf, Vermietung und Verpachtung"], ["10 Jahre", "Gültigkeit des Ausweises"], ["3–5 Tage", "typische Lieferzeit nach Unterlagen"]],
     fuerWen: {
@@ -147,11 +146,11 @@ export const services = [
     ablauf: [
       ["Anfrage", "Sie nennen uns Gebäudetyp, Baujahr und Zweck – wir sagen, welcher Ausweis zulässig ist."],
       ["Unterlagen", "Verbräuche oder Pläne, Fotos, Angaben zur Heizung – per Checkliste, online oder per Post."],
-      ["Erstellung", "Berechnung bzw. Auswertung durch einen Ingenieur, Registrierung beim DIBt."],
+      ["Erstellung", "Berechnung bzw. Auswertung, Registrierung beim DIBt."],
       ["Lieferung", "In der Regel innerhalb von drei bis fünf Werktagen als PDF – auf Wunsch gedruckt."],
     ],
     faq: [
-      ["Reicht ein Online-Energieausweis für 30 €?", "Formal oft ja – aber die Haftung für falsche Angaben liegt bei Ihnen, und viele Billiganbieter dürfen keinen Bedarfsausweis ausstellen. Bei Verkauf lohnt sich ein belastbarer Ausweis vom Ingenieur."],
+      ["Reicht ein Online-Energieausweis für 30 €?", "Formal oft ja – aber die Haftung für falsche Angaben liegt bei Ihnen, und viele Billiganbieter dürfen keinen Bedarfsausweis ausstellen. Bei Verkauf lohnt sich ein belastbarer Ausweis."],
       ["Welcher Ausweis ist besser beim Verkauf?", "Der Bedarfsausweis bewertet das Gebäude, nicht die Bewohner. Sparsame Vorbesitzer können einen guten Verbrauchswert erzeugen, der nach dem Einzug einer Familie nicht mehr stimmt – Käufer wissen das."],
       ["Brauche ich für ein Denkmal einen Ausweis?", "Nein, Baudenkmäler sind von der Pflicht ausgenommen. Wir beraten trotzdem gern zu energetischen Verbesserungen im Denkmal."],
     ],
@@ -232,7 +231,6 @@ export const services = [
         ["Vor-Ort-Begehung", "Technik, Gebäude, Prozesse, Nutzungszeiten. Auf Wunsch mit Messungen (Druckluft, Leistung, Temperatur)."],
         ["Maßnahmenkatalog mit Wirtschaftlichkeit", "Investition, Einsparung, Amortisation, CO₂ – priorisiert nach Rendite."],
         ["Auditbericht nach DIN EN 16247", "Normkonform, prüffähig, geeignet als Nachweis gegenüber Behörden und Banken."],
-        ["Förderantrag", "Als gelistete Experten stellen wir den BAFA-Antrag für das Audit – und zeigen Förderungen für die Umsetzung."],
         ["Optional: PV & Eigenverbrauch", "Dachflächen, Lastprofil, Speicher: Lohnt sich eine Photovoltaikanlage für Ihren Betrieb?"],
       ],
     },
@@ -250,7 +248,7 @@ export const services = [
     ],
     faq: [
       ["Ist mein Betrieb zum Energieaudit verpflichtet?", "Pflichtig sind Unternehmen, die keine KMU sind (ab 250 Mitarbeitern oder über 50 Mio. € Umsatz und 43 Mio. € Bilanzsumme). Für alle anderen ist das Audit freiwillig – und gefördert."],
-      ["Wie viel sparen Betriebe typischerweise?", "In Audits finden wir in der Regel 10 bis 25 % Einsparpotenzial, davon ein großer Teil mit Amortisation unter drei Jahren – oft Druckluft-Leckagen, Beleuchtung, Regelung und Heizungsbetrieb."],
+      ["Wie viel sparen Betriebe typischerweise?", "Das hängt stark vom Betrieb ab. Häufige Ansatzpunkte sind Druckluft-Leckagen, Beleuchtung, Regelung und Heizungsbetrieb."],
       ["Stört das Audit den Betrieb?", "Kaum. Die Begehung dauert je nach Größe einen halben bis einen Tag und läuft im normalen Betrieb – wir sehen Anlagen am liebsten unter Last."],
     ],
     related: ["messung", "effizienzhaus", "sanierungsfahrplan"],
@@ -275,7 +273,7 @@ export const services = [
     },
     umfang: {
       h2: "Was Sie bekommen",
-      lead: "Eigene Messtechnik, erfahrene Ingenieure, prüffähige Berichte.",
+      lead: "Messung mit Protokoll und verständlichem Bericht.",
       items: [
         ["Luftdichtheitsmessung nach DIN EN ISO 9972", "Unter- und Überdruckmessung, n₅₀-Wert, Messprotokoll als Nachweis für KfW, Lüftungsplanung und Abnahme."],
         ["Leckageortung", "Mit Rauch, Anemometer und Wärmebildkamera finden wir jede relevante Undichtigkeit – markiert und fotografiert."],
@@ -317,6 +315,7 @@ const chevron = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 export function header(root, current = "") {
   const subLinks = services.map(s => `<a href="${root}leistungen/${s.slug}.html"${current === s.slug ? ' aria-current="page"' : ""}>${s.nav}<span>${s.navSub}</span></a>`).join("\n          ");
   return `<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<p class="preview-note"><b>Vorschau:</b> Diese Website wird gerade überarbeitet. Leistungen, Preise und Förderangaben sind noch nicht verbindlich.</p>
 <header class="site-header">
   <div class="container">
     <a class="brand" href="${root}index.html" aria-label="Energy-Solution – Startseite">
@@ -331,10 +330,8 @@ export function header(root, current = "") {
           ${subLinks}
         </div>
       </li>
-      <li><a href="${root}projekte.html"${current === "projekte" ? ' aria-current="page"' : ""}>Projekte</a></li>
       <li><a href="${root}index.html#foerderung">Förderung</a></li>
       <li><a href="${root}index.html#ablauf">Ablauf</a></li>
-      <li><a href="${root}index.html#team">Team</a></li>
       <li><a class="nav-cta" href="${root}index.html#kontakt">Erstgespräch vereinbaren</a></li>
     </ul>
   </div>
@@ -347,7 +344,7 @@ export function footer(root) {
   <div class="container">
     <div>
       <h4>Energy-Solution</h4>
-      <p>Unabhängige Energieberatung für Wohngebäude und Unternehmen – Sanierungsfahrplan, Energieausweis, Wärmepumpen-Check, Effizienzhaus, Energieaudit und Messtechnik aus einer Hand.</p>
+      <p>Energieberatung für Wohngebäude und Unternehmen – Sanierungsfahrplan, Energieausweis, Wärmepumpen-Check, Effizienzhaus, Energieaudit und Messtechnik aus einer Hand.</p>
     </div>
     <div>
       <h4>Leistungen</h4>
@@ -358,10 +355,8 @@ export function footer(root) {
     <div>
       <h4>Büro</h4>
       <ul>
-        <li><a href="${root}projekte.html">Projekte</a></li>
         <li><a href="${root}index.html#foerderung">Förderung</a></li>
         <li><a href="${root}index.html#ablauf">Ablauf</a></li>
-        <li><a href="${root}index.html#team">Team</a></li>
         <li><a href="${root}index.html#faq">Häufige Fragen</a></li>
       </ul>
     </div>
@@ -369,8 +364,7 @@ export function footer(root) {
       <h4>Kontakt</h4>
       <ul>
         <li><a href="${root}index.html#kontakt">Erstgespräch vereinbaren</a></li>
-        <li><a href="mailto:kontakt@example.de">kontakt@example.de</a></li>
-        <li>[Straße, PLZ Ort]</li>
+        <li>Kontaktdaten folgen</li>
       </ul>
     </div>
     <div class="legal">
@@ -389,6 +383,7 @@ const head = (title, desc, root) => `<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title}</title>
   <meta name="description" content="${desc}">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0a211c">
   <link rel="stylesheet" href="${root}assets/styles.css">
   <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
@@ -540,90 +535,11 @@ ${footer(root)}
 
 
 /* ------------------------------------------------------------------ */
-/* Projekte (Beispielfälle – werden durch echte Referenzen ersetzt)     */
-/* ------------------------------------------------------------------ */
-export const projects = [
-  {
-    tag: "Einfamilienhaus · Köln", title: "Von Klasse F nach B – mit Wärmepumpe und Dachdämmung",
-    before: "Baujahr 1978, 140 m², Gasheizung von 1998, ungedämmtes Dach. Heizkosten rund 3.900 € im Jahr, Energieklasse F.",
-    done: "Sanierungsfahrplan, Dachdämmung und neue Fenster im ersten Jahr, Wärmepumpe mit raumweiser Heizlastberechnung im zweiten Jahr, Photovoltaik im dritten.",
-    stats: [["−69 %", "Energiebedarf"], ["≈ 2.600 €", "weniger Heizkosten pro Jahr"], ["≈ 45 %", "der Kosten gefördert"]],
-    services: ["sanierungsfahrplan", "waermepumpe"],
-  },
-  {
-    tag: "Mehrfamilienhaus · Bonn", title: "Zwölf Parteien, ein Beschluss – Heizungstausch in der WEG",
-    before: "Baujahr 1965, 12 Wohneinheiten, Ölheizung am Ende der Lebensdauer. Die Eigentümergemeinschaft war seit zwei Jahren uneins.",
-    done: "iSFP für das Gesamtgebäude, drei Varianten mit Kosten und Umlage je Partei, Präsentation auf der Eigentümerversammlung – Beschluss mit 11 von 12 Stimmen.",
-    stats: [["850 €", "Zuschuss zur Beratung"], ["3 Varianten", "verglichen"], ["1 Versammlung", "bis zum Beschluss"]],
-    services: ["sanierungsfahrplan", "energieausweis"],
-  },
-  {
-    tag: "Metallbau · Rhein-Erft-Kreis", title: "Druckluft, Beleuchtung, Hallenheizung – 23 % weniger Energiekosten",
-    before: "Produktionshalle mit 2.400 m², 28 Mitarbeiter, Energiekosten rund 140.000 € im Jahr. Niemand wusste, wo sie entstehen.",
-    done: "Energieaudit nach DIN EN 16247 mit Lastganganalyse und Druckluft-Leckagemessung. Zwölf Maßnahmen, sieben davon mit Amortisation unter drei Jahren.",
-    stats: [["−23 %", "Energiekosten im ersten Jahr"], ["3.000 €", "Zuschuss zum Audit"], ["< 3 Jahre", "Amortisation der Top-7"]],
-    services: ["energieaudit", "messung"],
-  },
-];
-
-function projectsPage() {
-  const root = "";
-  const cards = projects.map(p => `
-      <article class="project">
-        <p class="project-tag">${p.tag}</p>
-        <h2>${p.title}</h2>
-        <div class="project-body">
-          <div><h3>Ausgangslage</h3><p>${p.before}</p></div>
-          <div><h3>Was wir gemacht haben</h3><p>${p.done}</p></div>
-        </div>
-        <div class="project-stats">
-          ${p.stats.map(([b, t]) => `<div><b>${b}</b><span>${t}</span></div>`).join("")}
-        </div>
-        <p class="project-links">${p.services.map(sl => { const r = services.find(x => x.slug === sl); return `<a href="leistungen/${r.slug}.html">${r.nav}</a>`; }).join(" · ")}</p>
-      </article>`).join("\n");
-  return `${head("Projekte – Energy-Solution Energieberatung", "Dokumentierte Energieberatungsprojekte mit Ausgangslage, Maßnahmen und gemessenem Ergebnis – vom Einfamilienhaus bis zum Produktionsbetrieb.", root)}
-${header(root, "projekte")}
-<main id="main">
-  <section class="page-hero">
-    <div class="container">
-      <nav class="crumbs" aria-label="Pfad"><a href="index.html">Start</a> <span>/</span> <span>Projekte</span></nav>
-      <h1>Was unsere Beratung bewirkt – in Zahlen.</h1>
-      <p class="lead">Jedes Projekt wird mit Ausgangslage, Maßnahmen und gemessenem Ergebnis dokumentiert. Drei typische Fälle aus Wohngebäuden und Gewerbe.</p>
-    </div>
-  </section>
-  <section class="section">
-    <div class="container projects">
-${cards}
-    </div>
-  </section>
-  <!-- TODO: Beispielprojekte durch echte, vom Kunden freigegebene Referenzen ersetzen; Hinweis unten dann entfernen -->
-  <section class="section section-tint">
-    <div class="container">
-      <p class="muted small">Die dargestellten Projekte sind typische Beispielfälle mit realistischen Werten. Echte Referenzen erscheinen hier, sobald sie abgeschlossen und von den Kunden freigegeben sind.</p>
-    </div>
-  </section>
-  <section class="section section-dark">
-    <div class="container contact">
-      <div>
-        <h2>Ihr Gebäude könnte das nächste Projekt sein.</h2>
-        <p class="lead">Erzählen Sie uns im kostenlosen Erstgespräch von Ihrem Vorhaben – wir sagen Ihnen, welche Beratung passt und was sie bringt.</p>
-        <div class="cta-row mt-2"><a class="btn btn-solar" href="index.html#kontakt">Erstgespräch vereinbaren</a></div>
-      </div>
-    </div>
-  </section>
-</main>
-${footer(root)}
-</body>
-</html>
-`;
-}
-
-/* ------------------------------------------------------------------ */
 /* Rechtsseiten                                                         */
 /* ------------------------------------------------------------------ */
 function legalPage(title, body) {
   const root = "";
-  return `${head(`${title} – Energy-Solution Energieberatung`, title, root).replace("</head>", '  <meta name="robots" content="noindex">\n</head>')}
+  return `${head(`${title} – Energy-Solution Energieberatung`, title, root)}
 ${header(root)}
 <main id="main">
   <div class="page-head"><div class="container"><h1>${title}</h1></div></div>
@@ -642,14 +558,8 @@ const impressum = `    <div class="todo-note"><strong>⚠️ Platzhalter – vor
     <p>[Vorname Nachname]<br>Energy-Solution – Energieberatung<br>[Straße Hausnummer]<br>[PLZ Ort]</p>
     <h2>Kontakt</h2>
     <p>Telefon: [Telefonnummer]<br>E-Mail: [E-Mail-Adresse]</p>
-    <h2>Berufsbezeichnung und Kammer</h2>
-    <p>Berufsbezeichnung: Ingenieur (verliehen in der Bundesrepublik Deutschland)<br>Zuständige Kammer: [Ingenieurkammer-Bau NRW, Mitgliedsnummer]<br>Berufsrechtliche Regelungen: [Baukammerngesetz NRW]</p>
-    <h2>Energieeffizienz-Expertenliste</h2>
-    <p>Gelistet bei der Deutschen Energie-Agentur (dena) in der Kategorie [Wohngebäude / Nichtwohngebäude] unter der Nummer [ID].</p>
     <h2>Umsatzsteuer</h2>
     <p>[Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG]</p>
-    <h2>Berufshaftpflichtversicherung</h2>
-    <p>[Versicherer, Anschrift, räumlicher Geltungsbereich]</p>
     <h2>Verantwortlich für den Inhalt</h2>
     <p>[Vorname Nachname, Anschrift wie oben]</p>`;
 
@@ -673,10 +583,9 @@ await mkdir(join(ROOT, "leistungen"), { recursive: true });
 for (const s of services) {
   await writeFile(join(ROOT, "leistungen", `${s.slug}.html`), servicePage(s), "utf8");
 }
-await writeFile(join(ROOT, "projekte.html"), projectsPage(), "utf8");
 await writeFile(join(ROOT, "impressum.html"), legalPage("Impressum", impressum), "utf8");
 await writeFile(join(ROOT, "datenschutz.html"), legalPage("Datenschutzerklärung", datenschutz), "utf8");
 // Header/Footer-Snippets für die handgepflegte index.html ausgeben
 await writeFile(join(ROOT, "_dev", "_header.snippet.html"), header(""), "utf8");
 await writeFile(join(ROOT, "_dev", "_footer.snippet.html"), footer(""), "utf8");
-console.log(`✔ ${services.length} Leistungsseiten, Projekte, Impressum, Datenschutz und Header/Footer-Snippets erzeugt`);
+console.log(`✔ ${services.length} Leistungsseiten, Impressum, Datenschutz und Header/Footer-Snippets erzeugt`);
