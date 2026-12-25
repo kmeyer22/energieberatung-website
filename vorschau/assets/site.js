@@ -19,6 +19,16 @@
     });
   }
 
+  /* Untermenü Leistungen */
+  var unter = $(".unter > button");
+  if (unter) {
+    var klappe = function (auf) { unter.setAttribute("aria-expanded", String(auf)); };
+    unter.addEventListener("click", function () { klappe(unter.getAttribute("aria-expanded") !== "true"); });
+    document.addEventListener("click", function (e) { if (!unter.parentNode.contains(e.target)) klappe(false); });
+    unter.parentNode.addEventListener("focusout", function (e) { if (e.relatedTarget && !unter.parentNode.contains(e.relatedTarget)) klappe(false); });
+    unter.parentNode.addEventListener("keydown", function (e) { if (e.key === "Escape" && unter.getAttribute("aria-expanded") === "true") { e.stopPropagation(); klappe(false); unter.focus(); } });
+  }
+
   /* Haus im Schnitt: Bauteil antippen, Erklärung lesen */
   var buehne = $(".buehne");
   if (buehne) {
@@ -74,6 +84,13 @@
   /* Anfrage: baut nur eine E-Mail im Mailprogramm der Besucher zusammen */
   var anfrage = $("#anfrage");
   if (anfrage && anfrage.dataset.email) {
+    $("#kopieren").addEventListener("click", function () {
+      var melde = function (t) { $("#kopiert").textContent = t; };
+      if (!navigator.clipboard) { melde("Bitte kopieren: " + anfrage.dataset.email); return; }
+      navigator.clipboard.writeText(anfrage.dataset.email).then(
+        function () { melde("E-Mail-Adresse kopiert."); },
+        function () { melde("Bitte kopieren: " + anfrage.dataset.email); });
+    });
     anfrage.addEventListener("submit", function (e) {
       e.preventDefault();
       var zeilen = $$("select, input", anfrage).filter(function (f) { return f.value; }).map(function (f) {
