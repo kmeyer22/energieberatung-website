@@ -45,6 +45,36 @@
     });
   }
 
+  /* Straße durch die Jahrzehnte: ein Zeitraum sichtbar, Wahl per Haus oder Baujahr */
+  var zeit = $(".zeitraum") && $(".zeitstrahl");
+  if (zeit) {
+    var haeuser = $$(".strasse a", zeit), jahr = $("#baujahr");
+    var zeige = function (a, melden) {
+      var id = a.hash.slice(1);
+      haeuser.forEach(function (h) { if (h === a) h.setAttribute("aria-current", "true"); else h.removeAttribute("aria-current"); });
+      $$(".zeitraum", zeit).forEach(function (z) { z.hidden = z.id !== id; });
+      var ol = $("ol", zeit), li = a.parentNode;
+      ol.scrollTo({ left: li.offsetLeft - ol.offsetLeft - (ol.clientWidth - li.offsetWidth) / 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches || !melden ? "auto" : "smooth" });
+      if (melden) { $("#zeit-status").textContent = "Baujahr " + $("span", a).textContent + " ausgewählt"; history.replaceState(null, "", a.hash); }
+    };
+    var ausAdresse = function () { return haeuser.filter(function (h) { return h.hash === location.hash; })[0]; };
+    zeit.classList.add("waehlbar");
+    $(".jahr", zeit).hidden = false;
+    haeuser.forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); jahr.value = ""; zeige(a, true); }); });
+    jahr.addEventListener("input", function () {
+      var n = Number(jahr.value);
+      if (n < 1500 || n > 2100) return;
+      zeige(haeuser.filter(function (h) { return n <= Number(h.dataset.bis); })[0], true);
+    });
+    window.addEventListener("hashchange", function () { var a = ausAdresse(); if (a) zeige(a); });
+    zeige(ausAdresse() || haeuser[3]);
+    /* Kommt man über einen Link mit Baujahr, zuerst die Straße zeigen, nicht den Text darunter */
+    if (ausAdresse()) {
+      var zurStrasse = function () { zeit.scrollIntoView({ behavior: "instant" }); };
+      if (document.readyState === "complete") zurStrasse(); else window.addEventListener("load", function () { setTimeout(zurStrasse, 0); });
+    }
+  }
+
   /* Rechner 1: Zuschuss zur Beratung (50 %, höchstens 650 € bzw. 850 €) */
   var beratung = $("#rechner-beratung");
   if (beratung) {

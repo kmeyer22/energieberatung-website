@@ -398,3 +398,79 @@ h1, h2, h3 { letter-spacing: 0; }
 @media (min-width: 900px) { .zeichnung canvas { -webkit-mask-image: linear-gradient(90deg, #0000, #000 44px); mask-image: linear-gradient(90deg, #0000, #000 44px); } }
 @media (max-width: 899px) { .buehne .zeichnung { margin-top: 3.4rem; } }
 @media (max-width: 379px) { .kopf .marke span span { font-size: 0.8rem; } .kopf .menue-knopf { padding-inline: 0.7rem; } }
+
+/* ---------- Ratgeber: Schritte, Wegweiser, Themen ---------- */
+.schritte-text { counter-reset: s; display: grid; gap: 0.9rem; }
+.schritte-text > li { counter-increment: s; position: relative; padding-left: 2.6rem; }
+.schritte-text > li::before { content: counter(s); position: absolute; left: 0; top: 0; font: 700 1.5rem/1.2 var(--titel); color: #2c6478; }
+.wegweiser { width: 100%; }
+.wegweiser li { display: grid; gap: 0.1rem 1.5rem; padding-block: 0.75rem; border-top: 1px solid var(--linie); }
+.wegweiser li:last-child { border-bottom: 1px solid var(--linie); }
+.wegweiser span { color: var(--text); }
+@media (min-width: 640px) { .wegweiser li { grid-template-columns: 1fr 1fr; } }
+.themen { display: grid; gap: clamp(2.8rem, 6vw, 4.5rem); }
+.themen h2 { margin-bottom: 1.2rem; }
+.mehr { margin-top: 1.8rem; }
+@media (max-width: 599px) {
+  .stapel table, .stapel caption, .stapel tbody, .stapel tr, .stapel th, .stapel td { display: block; }
+  .stapel thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .stapel tr { padding-block: 0.9rem; border-top: 1px solid var(--linie); }
+  .stapel tr:last-child { border-bottom: 1px solid var(--linie); }
+  .stapel th, .stapel td { border: 0; padding: 0.15rem 0; }
+  .stapel tbody th { font-size: 1.08rem; }
+  .stapel td::before { content: attr(data-kopf) ": "; color: var(--text); font-size: 0.95em; }
+}
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- Straße durch die Jahrzehnte: der Boden ist die Zeitachse ---------- */
+.zeitstrahl { background: var(--nebel); padding-block: clamp(2.6rem, 5vw, 4.5rem); }
+.zeitstrahl .kopf-text { margin-bottom: 1.4rem; }
+article > .zeitstrahl { padding-top: 0; }
+article > .seitenkopf:has(+ .zeitstrahl) .innen { padding-bottom: 1.8rem; }
+.bedienung { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 2.2rem; margin-block: 1.2rem 1.4rem; }
+.bedienung p { display: flex; align-items: center; gap: 0.7rem; }
+.bedienung p[hidden] { display: none; }
+.bedienung label { font-weight: 600; }
+.jahr input { width: 6.4rem; min-height: 2.9rem; padding: 0.3rem 0.8rem; border: 2px solid var(--tanne); border-radius: 6px; background: var(--weiss); font: 700 1.3rem var(--titel); }
+.jahr input::placeholder { color: #64766f; opacity: 1; }
+.schalter input { width: 1.4rem; height: 1.4rem; margin: 0; accent-color: var(--tanne); }
+.schalter label { padding-block: 0.6rem; cursor: pointer; }
+.strasse ol { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(9.6rem, 1fr); overflow-x: auto; scroll-snap-type: x proximity; background: linear-gradient(var(--erde), var(--erde)) bottom / 100% 3.2rem no-repeat; }
+.strasse li { scroll-snap-align: center; }
+.strasse a { display: block; text-decoration: none; }
+.strasse a:focus-visible { outline-offset: -4px; }
+.strasse svg { width: 100%; height: auto; overflow: visible; }
+.strasse span { display: grid; place-items: center; height: 3.2rem; color: var(--weiss); font-weight: 600; font-size: 1rem; text-align: center; border-left: 1px solid #3b5f56; }
+.strasse li:first-child span { border-left: 0; }
+.strasse a:hover span { background: #2a4d44; }
+.strasse a[aria-current] span { background: var(--warm); color: var(--tinte); }
+.strasse .wand { fill: var(--weiss); stroke: var(--tanne); stroke-width: 2.5; }
+.strasse .dach, .strasse .laden, .strasse .platte { fill: var(--tanne); }
+.strasse .tuer { fill: #2c6478; }
+.strasse .pv { fill: var(--kalt); stroke: var(--tanne); stroke-width: 1.5; }
+.strasse .first { fill: none; stroke: var(--tanne); stroke-width: 7; stroke-linejoin: round; }
+.strasse .balken { fill: none; stroke: var(--tanne); stroke-width: 4; }
+.strasse .fein { fill: none; stroke: var(--tanne); stroke-width: 1.6; }
+.strasse .glas { fill: #c3dbe2; stroke: var(--tanne); stroke-width: 2; transition: fill 0.35s; }
+.strasse a:hover .glas, .strasse a[aria-current] .glas { fill: #ffd27d; }
+.glut path { fill: var(--warm); transform-box: fill-box; transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.glut .li { transform-origin: right; }
+.glut .re { transform-origin: left; }
+.zeitstrahl:has(#gedaemmt:checked) .glut path { transform: scaleX(var(--k)); }
+.legende { margin-top: 0.9rem; max-width: 70ch; }
+.legende i { display: inline-block; width: 0.7rem; height: 1em; margin-right: 0.6rem; vertical-align: -0.12em; background: var(--warm); }
+.zeitraum { display: grid; gap: 1.6rem 3rem; margin-top: 2rem; padding-top: 1.8rem; scroll-margin-top: 6rem; }
+.zeitraum + .zeitraum { border-top: 2px solid var(--tanne); }
+.waehlbar .zeitraum { border-top: 0; margin-top: 0.6rem; }
+.zeitraum[hidden] { display: none; }
+.zeitraum > div { display: grid; gap: 0.7rem; align-content: start; }
+.zeitraum h3 { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); }
+.zeitraum h4 { margin: 0; font: 700 1.3rem/1.2 var(--titel); }
+.zeitraum dl { display: grid; gap: 0.7rem; margin-top: 0.4rem; }
+.zeitraum dt { color: var(--text); font-size: 0.98rem; }
+.zeitraum dd { font-weight: 600; }
+.zeitraum li { position: relative; padding: 0.55rem 0 0.55rem 1.9rem; border-top: 1px solid #aebfc0; }
+.zeitraum li::before { content: ""; position: absolute; }
+.tun li::before { left: 0.2rem; top: 1rem; width: 0.75rem; height: 0.75rem; background: var(--warm); }
+.klaeren li::before { left: 0.2rem; top: 1rem; width: 0.75rem; height: 0.75rem; border: 2.5px solid #2c6478; border-radius: 50%; }
+@media (min-width: 900px) { .zeitraum { grid-template-columns: 4fr 4fr 4fr; } }
