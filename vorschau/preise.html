@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preise und Förderung | Energy-Solution</title>
+  <meta name="description" content="Festpreise der Energieberatung und Zuschüsse 2027 für Beratung, Dämmung, Fenster und Heizung. Mit Rechnern und amtlichen Quellen.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#123b33">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<p class="hinweis"><b>Vorschau:</b> Diese Website ist im Aufbau. Beratungen werden noch nicht angeboten, alle Angaben sind unverbindlich.</p>
+<header class="kopf">
+  <div class="innen">
+    <a class="marke" href="index.html"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="9" fill="#123b33"/><path d="M11 24.5 19 11l8 13.5" fill="none" stroke="#eef4f0" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M14.5 24.5h9" stroke="#f0a02f" stroke-width="2.6" stroke-linecap="round"/><circle cx="19" cy="27.5" r="1.6" fill="#f0a02f"/></svg><span><b>Energy-Solution</b><span>Kevin Meyer, Energieberatung</span></span></a>
+    <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="menue">Menü</button>
+    <nav aria-label="Hauptmenü"><ul class="menue" id="menue">
+      <li><a href="index.html#leistungen">Leistungen</a></li>
+      <li><a href="preise.html" aria-current="page">Preise und Förderung</a></li>
+      <li><a href="ueber-mich.html">Über mich</a></li>
+      <li><a class="knopf" href="kontakt.html">Erstgespräch anfragen</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="inhalt">
+<section class="seitenkopf"><div class="innen"><div class="text"><h1>Preise und Förderung</h1><p class="einleitung">Alle Leistungen werden zum Festpreis angeboten. Die Angaben zur Förderung beruhen auf amtlichen Quellen und sind mit Datum versehen.</p></div></div></section>
+<section class="abschnitt"><div class="innen zwei"><h2>Honorar</h2><div class="block">
+  <div class="tabelle"><table><caption>Festpreise für Einfamilienhäuser, einschließlich Umsatzsteuer</caption><tbody>
+  <tr><th scope="row"><a href="leistungen/sanierungsfahrplan.html">Sanierungsfahrplan</a></th><td><mark class="offen">[Preis folgt]</mark></td></tr><tr><th scope="row"><a href="leistungen/waermepumpe.html">Wärmepumpen-Check</a></th><td><mark class="offen">[Preis folgt]</mark></td></tr><tr><th scope="row"><a href="leistungen/photovoltaik.html">Photovoltaik und Speicher</a></th><td><mark class="offen">[Preis folgt]</mark></td></tr><tr><th scope="row"><a href="leistungen/energieausweis.html">Energieausweis</a></th><td><mark class="offen">[Preis folgt]</mark></td></tr>
+  </tbody></table></div>
+  <p class="leise">Für Zwei- und Mehrfamilienhäuser erhalten Sie nach dem Erstgespräch ein individuelles Festpreisangebot.</p>
+</div></div></section>
+<section class="abschnitt dunkel"><div class="innen zwei">
+  <div class="block"><h2>Zuschuss für die Energieberatung</h2><p>Der Bund übernimmt 50&nbsp;% des Honorars für einen Sanierungsfahrplan bis zur jeweiligen Höchstgrenze. Wohnungseigentümergemeinschaften erhalten einmalig bis zu 250&nbsp;€ zusätzlich, wenn der Fahrplan in der Eigentümerversammlung erläutert wird.</p><p>Der Eintrag in der <a href="https://www.energie-effizienz-experten.de/">Energieeffizienz-Expertenliste für Förderprogramme des Bundes</a> ist vor dem Start der Beratung vorgesehen. <mark class="offen">[Eintrag folgt]</mark></p><p class="leise">Stand: 25. Dezember 2026. Es gilt die Richtlinie am Tag des Antrags. Quellen: <a href="https://www.bafa.de/DE/Energie/Energieberatung/Energieberatung_EBWN/01_Modul_EBW/01_Modul_EBW_node.html">BAFA, Energieberatung für Wohngebäude</a>, <a href="https://www.energiewechsel.de/KAENEF/Redaktion/DE/Foerderprogramme/energieberatung-wohngebaeude-nichtwohngebaeude.html">Bundeswirtschaftsministerium, Energieberatung ab 2027</a>.</p></div>
+  <div><form class="rechner" id="rechner-beratung" aria-label="Zuschuss zur Energieberatung berechnen">
+  <div class="feld"><label for="gebaeude">Ihr Gebäude</label>
+    <select id="gebaeude"><option value="650">Ein- oder Zweifamilienhaus</option><option value="850">Wohngebäude ab drei Wohneinheiten</option></select></div>
+  <div class="feld"><label for="honorar"><span>Honorar (Beispiel)</span><output id="honorar-wert" for="honorar">1.500&nbsp;€</output></label>
+    <input type="range" id="honorar" min="600" max="3000" step="50" value="1500"></div>
+  <div class="teilung" aria-live="polite">
+    <div class="z" id="balken-zuschuss" style="flex-grow:650"><span>Zuschuss</span><b id="zuschuss">650&nbsp;€</b></div>
+    <div class="e" id="balken-eigen" style="flex-grow:850"><span>Ihr Anteil</span><b id="eigenanteil">850&nbsp;€</b></div>
+  </div>
+</form></div>
+</div></section>
+<section class="abschnitt nebel"><div class="innen zwei">
+  <div class="block"><h2>Förderbonus durch den Sanierungsfahrplan</h2><p>Maßnahmen an der Gebäudehülle werden mit 15&nbsp;% bezuschusst. Ein geförderter Sanierungsfahrplan erhöht die förderfähigen Kosten der ersten Wohneinheit von 30.000&nbsp;€ auf 60.000&nbsp;€. Für den Teil über 30.000&nbsp;€ kommen 5 Prozentpunkte hinzu.</p><p class="leise">Stand: 25. Dezember 2026. Es gilt die Richtlinie am Tag des Antrags. Quellen: <a href="https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Sanierung_Wohngebaeude/Gebaeudehuelle/gebaeudehuelle_node.html">BAFA, Sanierung der Gebäudehülle</a>.</p></div>
+  <form class="rechner" id="rechner-bonus" aria-label="Zuschuss mit und ohne Sanierungsfahrplan vergleichen">
+    <div class="feld"><label for="investition"><span>Investition in die Gebäudehülle</span><output id="investition-wert" for="investition">45.000&nbsp;€</output></label>
+      <input type="range" id="investition" min="10000" max="60000" step="1000" value="45000"></div>
+    <dl class="vergleich" aria-live="polite">
+      <div><dt>Ohne Fahrplan</dt><dd><span><i id="ohne-balken" style="width:42.9%"></i></span><b id="ohne">4.500&nbsp;€</b></dd></div>
+      <div><dt>Mit Fahrplan</dt><dd><span><i class="mit" id="mit-balken" style="width:71.4%"></i></span><b id="mit">7.500&nbsp;€</b></dd></div>
+    </dl>
+    <p class="fazit" id="bonus-fazit">Mit Fahrplan sind es 3.000&nbsp;€ mehr Zuschuss.</p>
+    <p class="leise">Rechenbeispiel für ein Einfamilienhaus und einen Antrag, ohne weitere Boni.</p>
+  </form>
+</div></section>
+<section class="abschnitt"><div class="innen zwei"><h2>Weitere Fördermöglichkeiten</h2><div class="block">
+  <div class="tabelle"><table><thead><tr><th scope="col">Maßnahme</th><th scope="col">Förderung</th><th scope="col">Stelle</th></tr></thead><tbody>
+  <tr><th scope="row"><a href="leistungen/waermepumpe.html">Heizungstausch</a></th><td>30&nbsp;% Grundförderung, mit Boni höchstens 70&nbsp;%, bei niedrigem Einkommen höchstens 80&nbsp;%</td><td>KfW</td></tr>
+  <tr><th scope="row">Fachplanung und Baubegleitung für Dämmung und Fenster</th><td>50&nbsp;% von höchstens 5.000&nbsp;€ bei Ein- und Zweifamilienhäusern</td><td>BAFA</td></tr>
+  <tr><th scope="row">Steuerermäßigung anstelle eines Zuschusses</th><td>20&nbsp;% der Kosten, verteilt auf drei Jahre, höchstens 40.000&nbsp;€ je selbst bewohntem Objekt</td><td>Finanzamt</td></tr>
+  </tbody></table></div><p class="leise">Stand: 25. Dezember 2026. Es gilt die Richtlinie am Tag des Antrags. Quellen: <a href="https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/">KfW, Heizungsförderung 458</a>, <a href="https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Sanierung_Wohngebaeude/Gebaeudehuelle/gebaeudehuelle_node.html">BAFA, Sanierung der Gebäudehülle</a>, <a href="https://www.gesetze-im-internet.de/estg/__35c.html">§ 35c Einkommensteuergesetz</a>.</p>
+</div></div></section>
+<section class="abschnitt dunkel"><div class="innen"><div class="kopf-text" style="margin:0">
+  <h2>Unverbindliches Erstgespräch</h2>
+  <p class="einleitung">In einem kostenlosen Telefonat von etwa 15 Minuten klären wir, welche Beratung zu Ihrem Vorhaben passt, welche Unterlagen benötigt werden und welche Kosten entstehen.</p>
+  <div class="knoepfe"><a class="knopf" href="kontakt.html">Erstgespräch anfragen</a></div>
+</div></div></section>
+</main>
+<footer class="fuss">
+  <div class="innen">
+    <div><b>Energy-Solution</b><p>Kevin Meyer, Energieberatung in Köln, Bonn und dem <span class="fest">Rhein-Erft-Kreis</span></p></div>
+    <ul><li><a href="leistungen/sanierungsfahrplan.html">Sanierungsfahrplan</a></li><li><a href="leistungen/waermepumpe.html">Wärmepumpen-Check</a></li><li><a href="leistungen/photovoltaik.html">Photovoltaik und Speicher</a></li><li><a href="leistungen/energieausweis.html">Energieausweis</a></li></ul>
+    <ul><li><a href="kontakt.html">Kontakt</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>

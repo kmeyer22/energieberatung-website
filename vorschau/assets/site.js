@@ -1,0 +1,87 @@
+/* Energy-Solution – kleine Helfer, keine Abhängigkeiten, keine Datenübertragung */
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var euro = function (n) { return Math.round(n).toLocaleString("de-DE") + "\u00a0€"; };
+
+  /* Menü auf dem Handy */
+  var knopf = $(".menue-knopf"), menue = $("#menue");
+  if (knopf && menue) {
+    var schalte = function (auf) {
+      document.body.classList.toggle("menue-auf", auf);
+      knopf.setAttribute("aria-expanded", String(auf));
+    };
+    knopf.addEventListener("click", function () { schalte(!document.body.classList.contains("menue-auf")); });
+    $$("a", menue).forEach(function (a) { a.addEventListener("click", function () { schalte(false); }); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && document.body.classList.contains("menue-auf")) { schalte(false); knopf.focus(); }
+    });
+  }
+
+  /* Haus im Schnitt: Bauteil antippen, Erklärung lesen */
+  var buehne = $(".buehne");
+  if (buehne) {
+    /* Falls die Animation nicht läuft (verdecktes Fenster), trotzdem das fertige Haus zeigen */
+    setTimeout(function () { buehne.classList.add("fertig"); }, 3500);
+    var waehle = function (id) {
+      $$(".punkt", buehne).forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.teil === id)); });
+      $$(".teil", buehne).forEach(function (g) { g.classList.toggle("an", g.dataset.teil === id); });
+      $$(".erklaerung", buehne).forEach(function (p) { p.hidden = p.dataset.teil !== id; });
+    };
+    $$(".punkt, .teil", buehne).forEach(function (el) {
+      el.addEventListener("click", function () { waehle(el.dataset.teil); });
+    });
+  }
+
+  /* Rechner 1: Zuschuss zur Beratung (50 %, höchstens 650 € bzw. 850 €) */
+  var beratung = $("#rechner-beratung");
+  if (beratung) {
+    var rechneBeratung = function () {
+      var honorar = Number($("#honorar").value), grenze = Number($("#gebaeude").value);
+      var zuschuss = Math.min(honorar * 0.5, grenze);
+      $("#honorar-wert").textContent = euro(honorar);
+      $("#zuschuss").textContent = euro(zuschuss);
+      $("#eigenanteil").textContent = euro(honorar - zuschuss);
+      $("#balken-zuschuss").style.flexGrow = zuschuss;
+      $("#balken-eigen").style.flexGrow = honorar - zuschuss;
+    };
+    beratung.addEventListener("input", rechneBeratung);
+    rechneBeratung();
+  }
+
+  /* Rechner 2: Zuschuss für Dämmung und Fenster mit und ohne Fahrplan (eine Wohneinheit, ein Antrag)
+     ohne: 15 % von höchstens 30.000 €; mit: 15 % von höchstens 60.000 € plus 5 % auf den Teil über 30.000 € */
+  var bonus = $("#rechner-bonus");
+  if (bonus) {
+    var rechneBonus = function () {
+      var summe = Number($("#investition").value);
+      var ohne = 0.15 * Math.min(summe, 30000);
+      var mit = summe > 30000 ? 0.15 * Math.min(summe, 60000) + 0.05 * (Math.min(summe, 60000) - 30000) : ohne;
+      $("#investition-wert").textContent = euro(summe);
+      $("#ohne").textContent = euro(ohne);
+      $("#mit").textContent = euro(mit);
+      $("#ohne-balken").style.width = (ohne / 10500 * 100) + "%";
+      $("#mit-balken").style.width = (mit / 10500 * 100) + "%";
+      $("#bonus-fazit").textContent = mit > ohne
+        ? "Mit Fahrplan sind es " + euro(mit - ohne) + " mehr Zuschuss."
+        : "Bis 30.000\u00a0€ bringt der Fahrplan keinen höheren Zuschuss. Er hilft dann vor allem bei der Planung.";
+    };
+    bonus.addEventListener("input", rechneBonus);
+    rechneBonus();
+  }
+
+  /* Anfrage: baut nur eine E-Mail im Mailprogramm der Besucher zusammen */
+  var anfrage = $("#anfrage");
+  if (anfrage && anfrage.dataset.email) {
+    anfrage.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var zeilen = $$("select, input", anfrage).filter(function (f) { return f.value; }).map(function (f) {
+        return $("label[for='" + f.id + "']").textContent + ": " + f.value;
+      });
+      location.href = "mailto:" + anfrage.dataset.email +
+        "?subject=" + encodeURIComponent("Anfrage Energieberatung") +
+        "&body=" + encodeURIComponent("Guten Tag,\n\n" + zeilen.join("\n") + "\n\nMein Anliegen:\n\n");
+    });
+  }
+})();
