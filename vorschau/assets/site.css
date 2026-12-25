@@ -322,3 +322,61 @@ tbody th { font-weight: 600; }
   .inhalt { grid-column: 2; grid-row: 1; align-self: start; position: sticky; top: 6.5rem; }
   .artikel { grid-column: 1; grid-row: 1; }
 }
+
+/* ---------- Musterauszug, Fahrplan, Fußspalten ---------- */
+.muster { background: var(--weiss); color: var(--tinte); padding: clamp(1.2rem, 3vw, 2.2rem); display: grid; gap: 1.2rem; }
+.dunkel .muster .leise { color: var(--text); }
+.gut, .tausch { font-weight: 600; white-space: nowrap; }
+.gut { color: #1c5e4f; }
+.tausch { background: var(--warm); padding: 0.1rem 0.5rem; }
+.muster .tabelle td, .muster .tabelle th { padding-right: 0.7rem; }
+.fahrplan { display: grid; counter-reset: fp; }
+.fahrplan li { counter-increment: fp; position: relative; display: grid; gap: 0.15rem; padding: 0 0 1.5rem 3.4rem; }
+.fahrplan li::before { content: counter(fp); position: absolute; left: 0; top: 0; width: 2.3rem; height: 2.3rem; display: grid; place-items: center; border-radius: 50%; background: var(--warm); font: 700 1.2rem/1 var(--titel); z-index: 1; }
+.fahrplan li:not(:last-child)::after { content: ""; position: absolute; left: 1.05rem; top: 2.3rem; bottom: 0; width: 3px; background: var(--warm-hell); }
+.fahrplan li:last-child { padding-bottom: 0; }
+.fahrplan b { font-size: 1.15rem; padding-top: 0.3rem; }
+.fahrplan span { color: var(--text); }
+@media (max-width: 599px) {
+  .stapel thead { position: absolute; left: -999px; }
+  .stapel tr { display: block; border-top: 1px solid var(--linie); padding-block: 0.8rem; }
+  .stapel th, .stapel td { display: block; border: 0; padding: 0.1rem 0; }
+  .muster thead th:nth-child(3), .muster tbody td:nth-child(3) { padding-right: 0.5rem; }
+  .muster table { font-size: 0.92rem; }
+}
+.fuss nav p { font-weight: 600; color: var(--auf-dunkel); margin-bottom: 0.4rem; }
+@media (min-width: 900px) {
+  .fuss .innen { grid-template-columns: 1.6fr 1fr 1.3fr 1fr; gap: 2.5rem; }
+  .fuss ul { display: grid; gap: 0.15rem; }
+}
+@media (max-width: 379px) { .muster { padding: 1rem; } .muster table { font-size: 0.84rem; } .muster .tabelle td, .muster .tabelle th, .muster thead th:nth-child(3), .muster tbody td:nth-child(3) { padding-right: 0.35rem; } .tausch { padding-inline: 0.25rem; } }
+td { min-width: 4.5rem; }
+.muster td { min-width: 0; }
+
+/* ---------- Feinschliff nach der dritten Prüfrunde ---------- */
+h1, h2, h3 { letter-spacing: 0; }
+.mitte { align-items: center; gap: 0.8rem 1.4rem; }
+.kopfpreis b { font-family: var(--titel); font-size: 1.35rem; margin-right: 0.15rem; }
+.leistungen .preis > span { display: block; margin-top: 0.3rem; font-weight: 500; font-size: 1rem; text-decoration: underline; text-underline-offset: 0.2em; color: var(--tanne); }
+.leistungen a:hover .preis > span { text-decoration-color: var(--warm); text-decoration-thickness: 3px; }
+@media (min-width: 900px) {
+  .spalten { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+  .spalten li { border-top: 3px solid var(--tanne); align-content: start; }
+  .seitenkopf.mit-haus { --w: min(42vw, 500px); }
+}
+.lesespalten > .einleitung { color: var(--tinte); font-size: 1.25rem; max-width: 44rem; }
+.artikel > h2:first-child { margin-top: 0; }
+@media (min-width: 1000px) {
+  .lesespalten { gap: 2rem 5rem; }
+  .lesespalten > .einleitung { grid-column: 1; grid-row: 1; }
+  .inhalt { grid-row: 1 / span 2; }
+  .artikel { grid-row: 2; }
+}
+.stromweg li { align-content: start; }
+@media (max-width: 379px) {
+  td { min-width: 0; }
+  .tabelle table { font-size: 0.92rem; }
+  .tabelle th, .tabelle td { padding-right: 0.5rem; }
+  .muster .tabelle table { font-size: 0.8rem; }
+  .muster .tabelle caption { font-size: 0.95rem; }
+}
