@@ -381,3 +381,20 @@ h1, h2, h3 { letter-spacing: 0; }
   .muster .tabelle caption { font-size: 0.95rem; }
 }
 @media (max-width: 339px) { .tabelle th, .tabelle td { padding-right: 0.3rem; } }
+
+/* ---------- Drehbares 3D-Haus (assets/haus3d.js), löst die fertige Zeichnung ab ---------- */
+.zeichnung canvas { position: absolute; cursor: grab; -webkit-mask-image: linear-gradient(#0000, #000 2.2rem); mask-image: linear-gradient(#0000, #000 2.2rem); touch-action: pan-y; animation: waerme 0.6s ease-out both; }
+.zeichnung canvas.greift { cursor: grabbing !important; }
+.drei-d .haus { opacity: 0; pointer-events: none; transition: opacity 0.5s 0.3s; }
+.drei-d .punkt { z-index: 2; transition: opacity 0.2s; }
+.drei-d .punkt.verdeckt:not(:focus-visible) { opacity: 0; pointer-events: none; }
+.steuer { position: absolute; z-index: 3; inset: auto 0 0.4rem; display: flex; justify-content: center; gap: 0.5rem; pointer-events: none; }
+.steuer button { pointer-events: auto; min-width: 2.75rem; min-height: 2.75rem; padding: 0 0.9rem; display: grid; place-items: center; font: 600 0.98rem var(--schrift); color: var(--tanne); background: var(--weiss); border: 1.5px solid var(--tanne); border-radius: 6px; cursor: pointer; }
+.steuer button:has(svg) { padding: 0; }
+.steuer button:hover { background: var(--warm-hell); }
+.steuer button[hidden] { display: none; }
+.drei-d .tipp { z-index: 2; transition: opacity 0.3s; pointer-events: none; }
+.drei-d.nah .tipp { opacity: 0; }
+@media (min-width: 900px) { .zeichnung canvas { -webkit-mask-image: linear-gradient(90deg, #0000, #000 44px); mask-image: linear-gradient(90deg, #0000, #000 44px); } }
+@media (max-width: 899px) { .buehne .zeichnung { margin-top: 3.4rem; } }
+@media (max-width: 379px) { .kopf .marke span span { font-size: 0.8rem; } .kopf .menue-knopf { padding-inline: 0.7rem; } }

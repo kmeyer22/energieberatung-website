@@ -38,6 +38,7 @@
       $$(".punkt", buehne).forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.teil === id)); });
       $$(".teil", buehne).forEach(function (g) { g.classList.toggle("an", g.dataset.teil === id); });
       $$(".erklaerung", buehne).forEach(function (p) { p.hidden = p.dataset.teil !== id; });
+      buehne.dispatchEvent(new CustomEvent("teil", { detail: id }));
     };
     $$(".punkt, .teil", buehne).forEach(function (el) {
       el.addEventListener("click", function () { waehle(el.dataset.teil); });
