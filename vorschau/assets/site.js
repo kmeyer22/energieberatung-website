@@ -60,12 +60,17 @@
     var ausAdresse = function () { return haeuser.filter(function (h) { return h.hash === location.hash; })[0]; };
     zeit.classList.add("waehlbar");
     $(".jahr", zeit).hidden = false;
-    haeuser.forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); jahr.value = ""; zeige(a, true); }); });
-    jahr.addEventListener("input", function () {
-      var n = Number(jahr.value);
-      if (n < 1500 || n > 2100) return;
-      zeige(haeuser.filter(function (h) { return n <= Number(h.dataset.bis); })[0], true);
-    });
+    haeuser.forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); jahr.value = ""; pruefe(true); zeige(a, true); }); });
+    var hinweis = $("#jahr-hinweis"), heute = new Date().getFullYear();
+    var pruefe = function (fertig) {
+      var n = Number(jahr.value), gut = Number.isInteger(n) && n >= 1500 && n <= heute;
+      var zeigen = !gut && (jahr.value !== "" || jahr.validity.badInput) && (fertig || jahr.value.length >= 4);
+      hinweis.textContent = zeigen ? "Bitte ein Jahr zwischen 1500 und " + heute + " eingeben." : "";
+      jahr.setAttribute("aria-invalid", String(zeigen));
+      if (gut && !fertig) zeige(haeuser.filter(function (h) { return n <= Number(h.dataset.bis); })[0], true);
+    };
+    jahr.addEventListener("input", function () { pruefe(false); });
+    jahr.addEventListener("change", function () { pruefe(true); });
     window.addEventListener("hashchange", function () { var a = ausAdresse(); if (a) zeige(a); });
     zeige(ausAdresse() || haeuser[3]);
     /* Kommt man über einen Link mit Baujahr, zuerst die Straße zeigen, nicht den Text darunter */

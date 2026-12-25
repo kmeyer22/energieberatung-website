@@ -433,6 +433,11 @@ article > .seitenkopf:has(+ .zeitstrahl) .innen { padding-bottom: 1.8rem; }
 .bedienung label { font-weight: 600; }
 .jahr input { width: 6.4rem; min-height: 2.9rem; padding: 0.3rem 0.8rem; border: 2px solid var(--tanne); border-radius: 6px; background: var(--weiss); font: 700 1.3rem var(--titel); }
 .jahr input::placeholder { color: #64766f; opacity: 1; }
+.wischen { display: none; }
+@media (max-width: 1099px) { .wischen { display: block; margin-bottom: 0.4rem; } }
+.fehler { font-weight: 600; color: #9c2f16; }
+.fehler:not(:empty) { margin-bottom: 1rem; }
+.jahr input[aria-invalid="true"] { border-color: #9c2f16; }
 .schalter input { width: 1.4rem; height: 1.4rem; margin: 0; accent-color: var(--tanne); }
 .schalter label { padding-block: 0.6rem; cursor: pointer; }
 .strasse ol { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(9.6rem, 1fr); overflow-x: auto; scroll-snap-type: x proximity; background: linear-gradient(var(--erde), var(--erde)) bottom / 100% 3.2rem no-repeat; }
