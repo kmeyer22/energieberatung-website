@@ -380,3 +380,4 @@ h1, h2, h3 { letter-spacing: 0; }
   .muster .tabelle table { font-size: 0.8rem; }
   .muster .tabelle caption { font-size: 0.95rem; }
 }
+@media (max-width: 339px) { .tabelle th, .tabelle td { padding-right: 0.3rem; } }
