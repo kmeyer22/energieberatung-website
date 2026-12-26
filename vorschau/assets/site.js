@@ -140,6 +140,24 @@
     rechneBonus();
   }
 
+  /* Energieausweis: Checkliste der Unterlagen, bleibt nur auf dieser Seite */
+  var check = $("#checkliste");
+  if (check) {
+    $(".art", check).hidden = $("#check-stand").hidden = false;
+    var zaehle = function () {
+      var art = $("[name='art']:checked", check).value, alle = 0, da = 0;
+      $$("[data-art]", check).forEach(function (li) {
+        li.hidden = li.dataset.art !== "beide" && li.dataset.art !== art;
+        if (!li.hidden) { alle++; if ($("input", li).checked) da++; }
+      });
+      $("#check-stand").textContent = da === alle ? "Alles beisammen. Sie können einen Ausweis-Tag anfragen." : da + " von " + alle + " Punkten sind da.";
+      $("#check-stand").classList.toggle("fertig", da === alle);
+    };
+    check.addEventListener("change", zaehle);
+    check.addEventListener("submit", function (e) { e.preventDefault(); });
+    zaehle();
+  }
+
   /* Anfrage: baut nur eine E-Mail im Mailprogramm der Besucher zusammen */
   var anfrage = $("#anfrage");
   if (anfrage && anfrage.dataset.email) {

@@ -508,3 +508,16 @@ article > .seitenkopf:has(+ .zeitstrahl) .innen { padding-bottom: 1.8rem; }
 .tun li::before { left: 0.2rem; top: 1rem; width: 0.75rem; height: 0.75rem; background: var(--warm); }
 .klaeren li::before { left: 0.2rem; top: 1rem; width: 0.75rem; height: 0.75rem; border: 2.5px solid #2c6478; border-radius: 50%; }
 @media (min-width: 900px) { .zeitraum { grid-template-columns: 4fr 4fr 4fr; } }
+
+/* Energieausweis an einem Tag */
+.zusage { margin-top: clamp(1.8rem, 4vw, 2.8rem); border-left: 4px solid var(--warm); padding-left: 1.3rem; display: grid; gap: 0.7rem; max-width: 46rem; }
+.zusage ul { display: grid; gap: 0.5rem; padding-left: 1.1rem; list-style: square; color: var(--text); }
+.checkliste fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.checkliste legend { font-weight: 600; padding: 0; margin-bottom: 0.2rem; }
+.checkliste [hidden] { display: none; }
+.punkte-haken { list-style: none; padding: 0; margin: 0; background: var(--weiss); border-top: 2px solid var(--tanne); }
+.punkte-haken li + li { border-top: 1px solid var(--linie); }
+.punkte-haken .haken { padding: 0.9rem 1.1rem; color: var(--text); }
+.punkte-haken .haken b { color: var(--tinte); }
+.checkliste .stand { font-weight: 600; font-size: 1.12rem; padding: 0.8rem 1rem; background: var(--weiss); border-left: 4px solid var(--linie); }
+.checkliste .stand.fertig { border-left-color: var(--warm); }
