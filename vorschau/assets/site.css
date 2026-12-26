@@ -628,3 +628,31 @@ h1 { font-size: clamp(2.2rem, 1.5rem + 2.5vw, 3.6rem); }
 @media (min-width: 900px) { .hinweis-rechner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; } }
 .zeitstrahl.hell { background: var(--weiss); }
 @media (max-width: 599px) { .kurve text { font-size: 17px; } }
+/* Musterbericht und Ortsseiten */
+.bericht { background: var(--weiss); border: 1px solid var(--rahmen); border-top: 6px solid var(--tanne); padding: clamp(1.2rem, 4vw, 4rem); display: grid; gap: clamp(2.4rem, 5vw, 4rem); max-width: 68rem; margin-inline: auto; }
+.bericht > section { display: grid; gap: 1.2rem; min-width: 0; }
+.bericht header { display: grid; gap: 0.9rem; justify-items: start; }
+.bericht header h2 { max-width: 28ch; }
+.bericht h3 { font-size: 1.45rem; } .bericht h4 { font-size: 1.1rem; margin-top: 0.8rem; }
+.bericht p { max-width: 44rem; }
+.stempel { border: 2px solid var(--tanne); color: var(--tanne); font-weight: 600; padding: 0.3rem 0.8rem; }
+.kennzahlen { display: grid; gap: 1.4rem; margin: 0; }
+.kennzahlen > div { border-top: 1px solid var(--rahmen); padding-top: 0.8rem; }
+.kennzahlen dd { margin: 0.2rem 0 0; font-family: var(--titel, "Source Serif 4", serif); font-size: 1.45rem; line-height: 1.25; color: var(--tinte); }
+.kennzahlen dd.danach { font-size: 1.05rem; color: var(--tanne); }
+.berichtsbalken { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.berichtsbalken li { display: grid; grid-template-columns: 1fr auto; gap: 0.3rem 1rem; }
+.berichtsbalken i { grid-column: 1 / -1; grid-row: 2; height: 0.9rem; background: var(--tanne); display: block; } .berichtsbalken i.strom { background: var(--warm); }
+.berichtsbalken small { grid-column: 1 / -1; font-size: 0.95rem; }
+.berichtsschritte { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 2.4rem; }
+.berichtsschritte > li { counter-increment: s; border-top: 1px solid var(--rahmen); padding-top: 1.4rem; display: grid; gap: 1.4rem; }
+.berichtsschritte > li > div { display: grid; gap: 0.7rem; } .berichtsschritte h3::before { content: "Schritt " counter(s) ": "; }
+.berichtsschritte h3 { font-size: 1.25rem; } .berichtsschritte .wann { color: var(--tanne); font-weight: 600; }
+.berichtsschritte dl { margin: 0; align-self: start; background: var(--nebel); padding: 0.6rem 1.2rem; }
+.berichtsschritte dl div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; } .berichtsschritte dl div + div { border-top: 1px solid var(--rahmen); }
+.berichtsschritte dd { margin: 0; font-weight: 600; color: var(--tinte); white-space: nowrap; }
+.abschnitt.ort + .abschnitt.ort { padding-top: 0; }
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ortskurz { padding-block: clamp(1.8rem, 3vw, 2.6rem); }
+@media (min-width: 760px) { .kennzahlen { grid-template-columns: repeat(3, 1fr); gap: 2rem; } .berichtsschritte > li { grid-template-columns: minmax(0, 1fr) 19rem; gap: 3rem; } }
+.bericht .liste { display: grid; gap: 0.35rem; margin: 0; padding-left: 1.2rem; list-style: square; } .bericht ol.liste, .artikel ol.liste, .rechenweg ol.liste { list-style: decimal; } .bericht .liste li::marker { color: var(--tanne); }
