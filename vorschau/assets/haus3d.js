@@ -21,13 +21,13 @@ requestAnimationFrame(function () { setTimeout(function () {
   if (!gl) { nurBild(); return; }
 
   var RUHIG = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var TEILE = ["", "dach", "pv", "fenster", "wand", "heizung", "keller"];
+  var TEILE = ["", "dach", "pv", "fenster", "wand", "heizung", "keller", "zaehler"];
 
   /* ---------- Modell ---------- */
   var F = {
-    tanne: "#123b33", putz: "#f6f4ec", warm: "#fbdca6", weiss: "#ffffff", dach: "#2b5a50", holz: "#d9b98a", hell: "#efe3cc",
-    modul: "#1f4a60", rahmen: "#c4d6dc", glas: "#a9d3e2", gras: "#9dbfa3", erde: "#7a6a54", estrich: "#5d8a7e", kellerwand: "#cfdcd6",
-    rohr: "#d97a1e", metall: "#e4ebea", dunkel: "#2a3f3a", stoff: "#3c7d94", stoff2: "#8fb6c2", laub: "#5f9377", stamm: "#7d6a52", weg: "#d5ddd8"
+    tanne: "#2c3638", putz: "#f5f4f0", warm: "#efe7da", weiss: "#ffffff", dach: "#414c4f", holz: "#cfb799", hell: "#ece6da",
+    modul: "#24343a", rahmen: "#b7c1c1", glas: "#bcd2d0", gras: "#bccbbd", erde: "#b0a99c", estrich: "#8d9995", kellerwand: "#dfe2df",
+    rohr: "#b9733a", metall: "#e4ebea", dunkel: "#2f393b", stoff: "#2f6d58", stoff2: "#a3bdb0", laub: "#6f967f", stamm: "#8a7a66", weg: "#e2e5e2"
   };
   var farbe = {};
   Object.keys(F).forEach(function (k) { farbe[k] = [1, 3, 5].map(function (i) { return parseInt(F[k].substr(i, 2), 16) / 255; }); });
@@ -128,10 +128,19 @@ requestAnimationFrame(function () { setTimeout(function () {
       var s = 1.05 + i * 1.12, e = s + 1.05, z = -7.9 + k * 1.86, P = function (w, h) { return [w * ex + h * nx, 9.8 + w * ey + h * ny]; };
       zieh([P(s, 0.1), P(e, 0.1), P(e, 0.19), P(s, 0.19)], z, z + 1.78, { c: function (n) { return n[1] > 0.5 ? "modul" : "rahmen"; }, m: 2, p: 2 });
     }
-    /* Speicher und Zählerschrank im Keller */
+    /* Speicher im Keller */
     quader(-3.7, -2.75, T + 0.4, -2.9, -1.15, T + 0.75, { c: "weiss", p: 2 }); quader(-3.55, -1.45, T + 0.75, -3.05, -1.35, T + 0.77, { c: "stoff", p: 2, ohneLinie: true });
-    quader(-2.3, -2.3, T + 0.4, -1.2, -0.8, T + 0.68, { c: "metall" }); linie([-1.75, -2.3, T + 0.69], [-1.75, -0.8, T + 0.69]);
-    quader(-2.9, -1.7, T + 0.45, -2.3, -1.64, T + 0.5, { c: "stoff", p: 2, ohneLinie: true });
+    /* Zählerschrank an der linken Kellerwand: Gehäuse, zwei Zähler, Sicherungsreihe, Hausanschluss, Leitungen */
+    var zs = 7, xz = -I + 0.3;
+    quader(-I, -2.3, -2.15, xz, -0.85, -0.75, { c: "metall", p: zs });
+    [-2.03, -1.38].forEach(function (z) {
+      quader(xz, -1.55, z, xz + 0.05, -0.97, z + 0.5, { c: "weiss", p: zs });
+      quader(xz + 0.05, -1.2, z + 0.1, xz + 0.07, -1.07, z + 0.4, { c: "dunkel", p: zs, ohneLinie: true });
+      for (var i = 0; i < 5; i++) quader(xz, -2.1, z + 0.01 + i * 0.1, xz + 0.06, -1.78, z + 0.08 + i * 0.1, { c: i ? "weiss" : "stoff", p: zs });
+    });
+    quader(-I, -2.5, -3.3, -I + 0.2, -1.9, -2.8, { c: "dunkel", p: zs });
+    quader(-I, -2.24, -2.8, -I + 0.07, -2.16, -2.15, { c: "rohr", p: zs, ohneLinie: true });
+    quader(-I, -0.85, -1.5, -I + 0.07, -0.4, -1.42, { c: "rohr", p: zs, ohneLinie: true });
     /* Wärmepumpe, Pufferspeicher, Leitungen, Heizkörper */
     var h = 5;
     quader(5.8, 0, -3.5, 7.5, 0.12, -2.5, { c: "kellerwand" }); quader(5.9, 0.12, -3.4, 7.4, 1.5, -2.6, { c: "metall", p: h });
@@ -219,18 +228,18 @@ requestAnimationFrame(function () { setTimeout(function () {
   try {
     haupt = programm(
       "in vec3 ort,nor,far;in vec2 art;uniform mat4 vp,lv;out vec3 n,c,w;out vec4 s;flat out int m,p;void main(){n=nor;c=far;w=ort;m=int(art.x+.5);p=int(art.y+.5);s=lv*vec4(ort+nor*.04,1.);gl_Position=vp*vec4(ort,1.);}",
-      "in vec3 n,c,w;in vec4 s;flat in int m,p;uniform highp sampler2DShadow st;uniform vec3 sonne,auge;uniform float hi[7],alpha;out vec4 o;" +
+      "in vec3 n,c,w;in vec4 s;flat in int m,p;uniform highp sampler2DShadow st;uniform vec3 sonne,auge;uniform float hi[8],alpha;out vec4 o;" +
       "float fuge(float x,float b){float f=abs(fract(x)-.5),a=fwidth(x);return smoothstep(.5-b-a,.5-b+a,f)*clamp(.35/max(a,.001),0.,1.);}" +
       "void main(){vec3 k=c;vec3 N=normalize(n);" +
       "if(m==1&&N.y>.3){k*=1.-.3*fuge(w.y*4.2,.06);k*=1.-.12*fuge(w.z*3.2+floor(w.y*4.2)*.5,.04);}" +
       "if(m==2&&N.y>.5){k=mix(k,vec3(.55,.72,.8),.4*max(fuge(w.z*5.4,.03),fuge(w.y*8.4,.05)));}" +
-      "if(m==4){float r=floor(w.y*4.);k=mix(k,vec3(.62,.76,.71),.55*max(fuge(w.y*4.,.05),fuge(w.x*3.+r*.5,.04)));}" +
+      "if(m==4){float r=floor(w.y*4.);k=mix(k,vec3(.62,.67,.67),.55*max(fuge(w.y*4.,.05),fuge(w.x*3.+r*.5,.04)));}" +
       "vec3 q=s.xyz/s.w*.5+.5;float sch=0.;for(int i=-1;i<2;i++)for(int j=-1;j<2;j++)sch+=texture(st,vec3(q.xy+vec2(i,j)/" + GR + ".*1.3,q.z-.0012));sch/=9.;" +
-      "float d=max(dot(N,sonne),0.)*sch;float h=p>0?hi[p]:0.;if(alpha<1.)h*=.2;k=mix(k,vec3(.941,.627,.184)*(.82+.3*dot(k,vec3(.33))),h*.82);" +
+      "float d=max(dot(N,sonne),0.)*sch;float h=p>0?hi[p]:0.;if(alpha<1.)h*=.2;k=mix(k,vec3(0.824,0.573,0.29)*(.82+.3*dot(k,vec3(.33))),h*.82);" +
       "vec3 e=k*(vec3(.77,.78,.8)+.08*N.y+vec3(.33,.31,.27)*d);" +
       "if(alpha<1.){float g=pow(1.-abs(dot(normalize(auge-w),N)),3.);float a=mix(alpha,.85,max(g,h*.7));o=vec4(e*a,a);}else{if(m==2&&N.y>.5){vec3 r=reflect(-sonne,N);e+=.22*pow(max(dot(r,normalize(auge-w)),0.),18.);}o=vec4(e,1.);}}");
-    strich = programm("in vec3 ort;in vec2 art;uniform mat4 vp;uniform vec3 auge;uniform float hi[7];out float h;void main(){h=art.x>.5?hi[int(art.x+.5)]:0.;gl_Position=vp*vec4(mix(ort,auge,.0012),1.);}",
-      "in float h;out vec4 o;void main(){float a=mix(.42,.75,h);o=vec4(vec3(.043,.149,.129)*a,a);}");
+    strich = programm("in vec3 ort;in vec2 art;uniform mat4 vp;uniform vec3 auge;uniform float hi[8];out float h;void main(){h=art.x>.5?hi[int(art.x+.5)]:0.;gl_Position=vp*vec4(mix(ort,auge,.0012),1.);}",
+      "in float h;out vec4 o;void main(){float a=mix(.42,.75,h);o=vec4(vec3(0.122,0.153,0.161)*a,a);}");
     tiefe = programm("in vec3 ort;uniform mat4 vp;void main(){gl_Position=vp*vec4(ort,1.);}", "void main(){}");
     var L = [[0, 3], [1, 3], [2, 3], [3, 2]];
     /* Linien nutzen von "art" nur den ersten Wert */
@@ -255,16 +264,18 @@ requestAnimationFrame(function () { setTimeout(function () {
     fenster: { t: [3, 4.1, -7.6], yaw: -0.1, pitch: 0.05, d: 11.5 },
     wand: { t: [-4.4, 2.5, -1], yaw: -0.62, pitch: 0.14, d: 16 },
     heizung: { t: [6.3, 0.6, -3], yaw: 0.42, pitch: 0.2, d: 14 },
-    keller: { t: [0, -1.2, -2], yaw: 0.16, pitch: 0.03, d: 21 }
+    keller: { t: [0, -1.2, -2], yaw: 0.16, pitch: 0.03, d: 21 },
+    zaehler: { t: [-4, -1.6, -1.8], yaw: 0.98, pitch: 0.1, d: 9.5 }
   };
   /* Schildpositionen: die erste sichtbare gilt */
   var SCHILD = {
     dach: [[-2.9, 7.45, -1.2], [-3.1, 7.02, 0.06], [-2.9, 7.45, -6.5]], pv: [[2.6, 7.9, -2.4], [2.6, 7.9, -6.4]],
     fenster: [[3.12, 5.2, -7.5], [4.9, 4.4, -5.8], [-4.9, 4.4, -2.2], [-2.9, 4.4, -8.15]],
     wand: [[-4.55, 2.75, 0.06], [4.85, 2.7, -4], [-4.85, 2.7, -4], [0.4, 2.6, -8.1]],
-    heizung: [[6.65, 1.95, -3]], keller: [[-1.6, -0.2, 0.06]]
+    heizung: [[6.65, 1.95, -3]], keller: [[2.3, -0.2, 0.06]],
+    zaehler: [[-4.05, -2.62, -1.2], [-3.95, -1.3, -1.45]]
   };
-  var kam = kopie(GANZ), soll = null, flug = null, hi = new Float32Array(7), schwebt = "";
+  var kam = kopie(GANZ), soll = null, flug = null, hi = new Float32Array(8), schwebt = "";
   var auge = [0, 0, 1], VP, breite = 1, hoehe = 1, bx = 0, by = 0, links = 0, oben = 0, ox = 0, oy = 0, laeuft = false, vorher = 0, bereit = false;
   function kopie(k) { return { t: k.t.slice(), yaw: k.yaw, pitch: k.pitch, d: k.d }; }
 
@@ -287,7 +298,7 @@ requestAnimationFrame(function () { setTimeout(function () {
       var f = RUHIG ? 1 : 1 - Math.exp(-dt * 14); kam.yaw += (soll.yaw - kam.yaw) * f; kam.pitch += (soll.pitch - kam.pitch) * f;
       if (Math.abs(soll.yaw - kam.yaw) + Math.abs(soll.pitch - kam.pitch) > 0.0006) weiter = true; else soll = null;
     }
-    for (i = 1; i < 7; i++) {
+    for (i = 1; i < TEILE.length; i++) {
       var z = TEILE[i] === gewaehlt ? 1 : TEILE[i] === schwebt ? 0.45 : 0, r = z - hi[i];
       if (Math.abs(r) > 0.01) { hi[i] += r * (RUHIG ? 1 : 1 - Math.exp(-dt * 9)); weiter = true; } else hi[i] = z;
     }
