@@ -47,7 +47,7 @@
     });
     var was = $("s-was").value, pumpe = was === "pumpe", p = wert("steigt") / 100, preis = wert("energie") / 100, erstes, kosten, kwh, jahre = pumpe ? 20 : 40;
     if (pumpe) {
-      kwh = wert("verbrauch") / wert("jaz");
+      kwh = wert("verbrauch") * wert("nutzung") / 100 / wert("jaz");
       erstes = wert("verbrauch") * preis - kwh * wert("strom") / 100;
       kosten = wert("kosten") - Math.min(wert("foerderung"), wert("kosten")) - wert("ohnehin");
     } else {
@@ -55,7 +55,7 @@
       kwh = (alt - neu) * regeln.h * m.f * wert("flaeche");
       erstes = kwh * preis; kosten = brutto - foerderung($("s-zuschuss").value, brutto);
     }
-    var n = dauer(erstes, p, kosten), rund = Math.max(1, Math.round(n)), text = kosten <= 0 ? "sofort" : n > 60 ? "über 60 Jahren" : rund + (rund === 1 ? "\u00a0Jahr" : "\u00a0Jahren");
+    var n = dauer(erstes, p, kosten), rund = Math.max(1, Math.round(n)), text = kosten <= 0 ? "sofort" : n > 60 ? "über 60 Jahren" : "etwa\u00a0" + rund + (rund === 1 ? "\u00a0Jahr" : "\u00a0Jahren");
     setze("s-kwh-name", pumpe ? "Strom statt " + de(wert("verbrauch")) + "\u00a0kWh Gas" : "Weniger Heizenergie im Jahr");
     setze("s-kwh", de(Math.round(kwh / 10) * 10) + "\u00a0kWh"); setze("s-euro", euro(erstes)); setze("s-zehn", euro(summe(erstes, p, 10))); setze("s-zwanzig", euro(summe(erstes, p, 20)));
     setze("s-eigen-name", pumpe ? "Mehrkosten nach Förderung" : "Ihre Kosten nach Förderung"); setze("s-eigen", euro(Math.max(0, kosten)));
