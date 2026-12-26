@@ -26,8 +26,9 @@ requestAnimationFrame(function () { setTimeout(function () {
   /* ---------- Modell ---------- */
   var F = {
     tanne: "#2c3638", putz: "#f5f4f0", warm: "#efe7da", weiss: "#ffffff", dach: "#414c4f", holz: "#cfb799", hell: "#ece6da",
-    modul: "#24343a", rahmen: "#b7c1c1", glas: "#bcd2d0", gras: "#bccbbd", erde: "#b0a99c", estrich: "#8d9995", kellerwand: "#dfe2df",
-    rohr: "#b9733a", metall: "#e4ebea", dunkel: "#2f393b", stoff: "#2f6d58", stoff2: "#a3bdb0", laub: "#6f967f", stamm: "#8a7a66", weg: "#e2e5e2"
+    modul: "#24343a", rahmen: "#b7c1c1", glas: "#bcd2d0", gras: "#b3cab0", erde: "#b0a99c", estrich: "#8d9995", kellerwand: "#dfe2df",
+    rohr: "#b9733a", metall: "#e4ebea", dunkel: "#2f393b", stoff: "#2f6d58", stoff2: "#a3bdb0", laub: "#6f967f", laub2: "#86a98a", hecke: "#5f8870", stamm: "#8a7a66", weg: "#e2e5e2",
+    asphalt: "#7b8587", unterbau: "#c4bfb4", bord: "#d3d7d5", bluete: "#e3b06b", reifen: "#262d2f", scheibe: "#4a5b5f"
   };
   var farbe = {};
   Object.keys(F).forEach(function (k) { farbe[k] = [1, 3, 5].map(function (i) { return parseInt(F[k].substr(i, 2), 16) / 255; }); });
@@ -91,10 +92,19 @@ requestAnimationFrame(function () { setTimeout(function () {
     var T = -8, W = 4.75, I = 4.35;
     /* Gelände mit Baugrube */
     var boden = { c: function (n) { return n[1] > 0.5 ? "gras" : "erde"; }, ohneLinie: true };
-    quader(-6.8, -3.6, -10, -W, 0, 0, boden); quader(W, -3.6, -10, 8.3, 0, 0, boden);
-    quader(-W, -3.6, -10, W, 0, T, boden); quader(-W, -3.6, T, W, -3.2, 0, boden);
-    kanten(-6.8, -3.6, -10, 8.3, 0, 0);
-    quader(-2.5, 0, -10, -1.25, 0.03, T, { c: "weg", ohneLinie: true });
+    var XL = -8.6, ZH = -13, GW = 9, FB = 10.5, XR = 14.6;
+    quader(XL, -3.6, ZH, -W, 0, 0, boden); quader(W, -3.6, ZH, GW, 0, 0, boden);
+    quader(-W, -3.6, ZH, W, 0, T, boden); quader(-W, -3.6, T, W, -3.2, 0, boden);
+    kanten(XL, -3.6, ZH, XR, 0, 0);
+    /* Gehweg, Bordstein und Straße mit Unterbau, vorn im Schnitt zu sehen */
+    quader(GW, -3.6, ZH, XR, -0.75, 0, { c: "erde", ohneLinie: true });
+    quader(GW, -0.75, ZH, FB, -0.1, 0, { c: "unterbau", ohneLinie: true }); quader(GW, -0.1, ZH, FB - 0.15, 0.02, 0, { c: "weg", m: 5 });
+    quader(FB - 0.15, -0.3, ZH, FB, 0.04, 0, { c: "bord" });
+    quader(FB, -0.75, ZH, XR, -0.32, 0, { c: "unterbau", ohneLinie: true }); quader(FB, -0.32, ZH, XR, -0.1, 0, { c: "asphalt" });
+    for (var st = 0; st < 4; st++) quader(12.95, -0.1, -2.2 - st * 3.3, 13.07, -0.09, -0.7 - st * 3.3, { c: "weiss", ohneLinie: true });
+    zieh(kreis(9.7, -1.25, 0.13, 14), -0.02, 0.03, { c: "rohr", rund: true }); zieh(kreis(10.15, -1.25, 0.13, 14), -0.02, 0.03, { c: "dunkel", rund: true });
+    /* Weg von der Haustür zur Straße */
+    quader(-2.5, 0, -9.9, -1.25, 0.03, T, { c: "weg", m: 5, ohneLinie: true }); quader(-1.25, 0, -9.9, GW, 0.03, -8.75, { c: "weg", m: 5, ohneLinie: true });
     /* Keller */
     var kw = { c: "kellerwand", cut: "estrich", ohneLinie: true };
     quader(-W, -3.2, T, W, -2.85, 0, { c: "kellerwand", cut: "estrich" });
@@ -167,18 +177,46 @@ requestAnimationFrame(function () { setTimeout(function () {
     quader(-2.7, 0.72, -3.4, -1.5, 0.8, -1.6, { c: "holz" }); [[-2.65, -3.35], [-1.63, -3.35], [-2.65, -1.73], [-1.63, -1.73]].forEach(function (t) { quader(t[0], 0, t[1], t[0] + 0.08, 0.72, t[1] + 0.08, { c: "holz", ohneLinie: true }); });
     quader(-4.3, 2.85, -5, -2.1, 3.15, -3.1, { c: "holz" }); quader(-4.25, 3.15, -4.95, -2.15, 3.38, -3.15, { c: "weiss" }); quader(-3.6, 3.38, -4.97, -2.13, 3.42, -3.13, { c: "stoff2" });
     quader(3.6, 3.55, -5.6, 4.3, 3.62, -3.4, { c: "holz" }); quader(3.65, 2.85, -5.55, 4.25, 3.55, -5.45, { c: "holz" }); quader(3.65, 2.85, -3.55, 4.25, 3.55, -3.45, { c: "holz" });
-    /* Bäume */
-    [[-5.8, -8.6, 1], [7.1, -8.4, 1.25], [5.9, -9.3, 0.7]].forEach(function (t) {
-      var g = t[2]; zieh(kreis(t[0], -t[1], 0.1 * g, 8), 0, 1.2 * g, { c: "stamm", ohneLinie: true }, "y"); kugel(t[0], 2 * g, t[1], 1.05 * g);
+    /* Garten: Hecken, Bäume, Sträucher, Sitzplatz */
+    var hk = { c: "hecke" };
+    quader(8.45, 0, -8.5, 8.9, 0.75, -0.25, hk); quader(8.45, 0, ZH + 0.1, 8.9, 0.75, -10.15, hk);
+    quader(XL + 0.1, 0, ZH + 0.1, 8.45, 1.1, ZH + 0.6, hk); quader(XL + 0.1, 0, ZH + 0.6, XL + 0.55, 1.1, -0.25, hk);
+    [[6.6, -11.3, 1.25], [2.6, -11.6, 0.85], [-6.5, -10.8, 1.3]].forEach(function (t) {
+      var g = t[2]; zieh(kreis(t[0], -t[1], 0.11 * g, 8), 0, 1.5 * g, { c: "stamm", ohneLinie: true }, "y");
+      kugel(t[0], 2.35 * g, t[1], 1.1 * g, "laub", 1); kugel(t[0] + 0.62 * g, 1.95 * g, t[1] + 0.35 * g, 0.72 * g, "laub", 1); kugel(t[0] - 0.6 * g, 2 * g, t[1] + 0.3 * g, 0.68 * g, "laub2", 1);
     });
-    function kugel(x, y, z, r) {
-      var N = 10, M = 7, c = farbe.laub, v = function (i, j) { var a = i / N * 2 * Math.PI, b = j / M * Math.PI; return [Math.sin(b) * Math.sin(a), Math.cos(b), Math.sin(b) * Math.cos(a)]; };
+    [[5.35, -7.4, 0.42], [5.4, -6.55, 0.34], [5.35, -5.75, 0.4], [-5.35, -7.5, 0.4], [-5.3, -6.7, 0.32], [-7.6, -0.75, 0.36], [7.95, -0.6, 0.34], [7.95, -11.9, 0.45]].forEach(function (t, i) {
+      kugel(t[0], t[2] * 0.8, t[1], t[2], i % 2 ? "laub2" : "laub");
+      if (i % 2) for (var k = 0; k < 5; k++) kugel(t[0] + Math.sin(k * 1.26) * t[2] * 0.75, t[2] * 1.35 + (k % 2) * 0.1, t[1] + Math.cos(k * 1.26) * t[2] * 0.75, 0.075, "bluete");
+    });
+    quader(-7.9, 0, -5.6, -5.5, 0.04, -2.6, { c: "weg", m: 5 });
+    quader(-7.1, 0.68, -4.7, -6.2, 0.74, -3.5, { c: "holz" }); quader(-6.72, 0.04, -4.18, -6.58, 0.68, -4.02, { c: "dunkel", ohneLinie: true });
+    [[-5.2, 1], [-3.3, -1]].forEach(function (s) { quader(-7.05, 0.4, s[0], -6.25, 0.46, s[0] + 0.42, { c: "holz" }); [-7, -6.36].forEach(function (x) { quader(x, 0.04, s[0] + 0.17, x + 0.06, 0.4, s[0] + 0.25, { c: "dunkel", ohneLinie: true }); }); });
+    /* Straßenlaterne und Briefkasten */
+    zieh(kreis(9.3, 6.4, 0.06, 8), 0, 4.6, { c: "tanne", ohneLinie: true }, "y"); quader(9.24, 4.54, -6.45, 10.4, 4.62, -6.35, { c: "tanne", ohneLinie: true }); quader(9.95, 4.46, -6.5, 10.5, 4.54, -6.3, { c: "weiss" });
+    quader(8.55, 0.03, -8.72, 8.63, 1.05, -8.64, { c: "tanne", ohneLinie: true }); quader(8.4, 1, -8.84, 8.8, 1.38, -8.54, { c: "stoff" });
+    /* Auto am Straßenrand, Längsschnitt entlang der Fahrbahn: a = -z */
+    var au = function (z0, x0) {
+      var P = function (l) { return l.map(function (v) { return [v[0] - z0, v[1] - 0.1]; }); }, x1 = x0 + 1.72;
+      zieh(P([[0.05, 0.3], [4.05, 0.3], [4.12, 0.55], [4, 0.82], [0.12, 0.9], [0, 0.6]]), x0, x1, { c: "stoff" }, "x");
+      zieh(P([[0.35, 0.88], [3.1, 0.83], [2.35, 1.4], [0.85, 1.43]]), x0 + 0.1, x1 - 0.1, { c: "scheibe" }, "x");
+      zieh(P([[0.82, 1.42], [2.38, 1.39], [2.2, 1.48], [1, 1.5]]), x0 + 0.12, x1 - 0.12, { c: "stoff" }, "x");
+      zieh(P([[1.62, 0.86], [1.74, 0.86], [1.74, 1.42], [1.62, 1.42]]), x0 + 0.09, x1 - 0.09, { c: "stoff", ohneLinie: true }, "x");
+      [0.82, 3.28].forEach(function (a) {
+        zieh(kreis(a - z0, 0.21, 0.31, 18), x0 - 0.03, x1 + 0.03, { c: "reifen", rund: true }, "x"); zieh(kreis(a - z0, 0.21, 0.17, 14), x0 - 0.045, x1 + 0.045, { c: "metall", rund: true, ohneLinie: true }, "x");
+      });
+      quader(x0 + 0.12, 0.52, z0 - 0.1, x0 + 0.5, 0.64, z0 + 0.01, { c: "bluete", ohneLinie: true }); quader(x1 - 0.5, 0.52, z0 - 0.1, x1 - 0.12, 0.64, z0 + 0.01, { c: "bluete", ohneLinie: true });
+    };
+    au(-1.7, 10.75);
+    /* Nur große Kronen verdecken Schilder, kleine Sträucher nicht */
+    function kugel(x, y, z, r, fa, gross) {
+      var N = r < 0.1 ? 5 : gross ? 12 : 9, M = r < 0.1 ? 3 : gross ? 8 : 6, c = farbe[fa], v = function (i, j) { var a = i / N * 2 * Math.PI, b = j / M * Math.PI; return [Math.sin(b) * Math.sin(a), Math.cos(b), Math.sin(b) * Math.cos(a)]; };
       for (var i = 0; i < N; i++) for (var j = 0; j < M; j++) {
         var q = [v(i, j), v(i, j + 1), v(i + 1, j + 1), v(i + 1, j)];
         [[0, 1, 2], [0, 2, 3]].forEach(function (d) {
           var P = d.map(function (e) { var n = q[e]; return [x + n[0] * r, y + n[1] * r * 1.15, z + n[2] * r]; });
           d.forEach(function (e, k) { fest.push(P[k][0], P[k][1], P[k][2], q[e][0], q[e][1], q[e][2], c[0], c[1], c[2], 0, 0); });
-          dreiecke.push({ a: P[0], b: P[1], c: P[2], p: 0 });
+          if (gross) dreiecke.push({ a: P[0], b: P[1], c: P[2], p: 0 });
         });
       }
     }
@@ -233,6 +271,7 @@ requestAnimationFrame(function () { setTimeout(function () {
       "void main(){vec3 k=c;vec3 N=normalize(n);" +
       "if(m==1&&N.y>.3){k*=1.-.3*fuge(w.y*4.2,.06);k*=1.-.12*fuge(w.z*3.2+floor(w.y*4.2)*.5,.04);}" +
       "if(m==2&&N.y>.5){k=mix(k,vec3(.55,.72,.8),.4*max(fuge(w.z*5.4,.03),fuge(w.y*8.4,.05)));}" +
+      "if(m==5&&N.y>.5){k*=1.-.13*max(fuge(w.x*1.6,.03),fuge(w.z*1.6,.03));}" +
       "if(m==4){float r=floor(w.y*4.);k=mix(k,vec3(.62,.67,.67),.55*max(fuge(w.y*4.,.05),fuge(w.x*3.+r*.5,.04)));}" +
       "vec3 q=s.xyz/s.w*.5+.5;float sch=0.;for(int i=-1;i<2;i++)for(int j=-1;j<2;j++)sch+=texture(st,vec3(q.xy+vec2(i,j)/" + GR + ".*1.3,q.z-.0012));sch/=9.;" +
       "float d=max(dot(N,sonne),0.)*sch;float h=p>0?hi[p]:0.;if(alpha<1.)h*=.2;k=mix(k,vec3(0.824,0.573,0.29)*(.82+.3*dot(k,vec3(.33))),h*.82);" +
@@ -245,7 +284,7 @@ requestAnimationFrame(function () { setTimeout(function () {
     /* Linien nutzen von "art" nur den ersten Wert */
     B = { fest: puffer(fest, L), glas: puffer(glas, L), linien: puffer(linien, [[0, 3], [3, 1]]) };
     /* Schatten einmal berechnen: Haus und Sonne stehen still */
-    licht = mal(new Float32Array([1 / 13, 0, 0, 0, 0, 1 / 13, 0, 0, 0, 0, -1 / 25, 0, 0, 0, -1, 1]), blick([SONNE[0] * 25 + 0.7, SONNE[1] * 25 + 2.5, SONNE[2] * 25 - 5], [0.7, 2.5, -5]));
+    licht = mal(new Float32Array([1 / 16, 0, 0, 0, 0, 1 / 16, 0, 0, 0, 0, -1 / 28, 0, 0, 0, -1, 1]), blick([SONNE[0] * 28 + 3, SONNE[1] * 28 + 2, SONNE[2] * 28 - 6], [3, 2, -6]));
     schattenTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, schattenTex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, GR, GR, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
     [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL]].forEach(function (p) { gl.texParameteri(gl.TEXTURE_2D, p[0], p[1]); });
@@ -257,7 +296,7 @@ requestAnimationFrame(function () { setTimeout(function () {
 
   /* ---------- Kamera ---------- */
   var TAN = Math.tan(12 * Math.PI / 180);
-  var GANZ = { t: [0.5, 2.9, -4.2], yaw: 0.5, pitch: 0.27, d: 44 };
+  var GANZ = { t: [2.2, 2.75, -4.6], yaw: 0.5, pitch: 0.3, d: 43 };
   var ANSICHT = {
     dach: { t: [-2.4, 7.2, -3.8], yaw: -0.72, pitch: 0.46, d: 23 },
     pv: { t: [2.7, 7.3, -4], yaw: 0.9, pitch: 0.58, d: 22 },
@@ -272,11 +311,11 @@ requestAnimationFrame(function () { setTimeout(function () {
     dach: [[-2.9, 7.45, -1.2], [-3.1, 7.02, 0.06], [-2.9, 7.45, -6.5]], pv: [[2.6, 7.9, -2.4], [2.6, 7.9, -6.4]],
     fenster: [[3.12, 5.2, -7.5], [4.9, 4.4, -5.8], [-4.9, 4.4, -2.2], [-2.9, 4.4, -8.15]],
     wand: [[-4.55, 2.75, 0.06], [4.85, 2.7, -4], [-4.85, 2.7, -4], [0.4, 2.6, -8.1]],
-    heizung: [[6.65, 1.95, -3]], keller: [[2.3, -0.2, 0.06]],
+    heizung: [[6.65, 1.95, -3]], keller: [[3.7, -0.2, 0.06]],
     zaehler: [[-4.05, -2.62, -1.2], [-3.95, -1.3, -1.45]]
   };
   var kam = kopie(GANZ), soll = null, flug = null, hi = new Float32Array(8), schwebt = "";
-  var auge = [0, 0, 1], VP, breite = 1, hoehe = 1, bx = 0, by = 0, links = 0, oben = 0, ox = 0, oy = 0, laeuft = false, vorher = 0, bereit = false;
+  var auge = [0, 0, 1], VP, breite = 1, hoehe = 1, bx = 0, by = 0, links = 0, oben = 0, unten = 70, ox = 0, oy = 0, laeuft = false, vorher = 0, bereit = false;
   function kopie(k) { return { t: k.t.slice(), yaw: k.yaw, pitch: k.pitch, d: k.d }; }
 
   function fliege(z, dauer) {
@@ -327,15 +366,28 @@ requestAnimationFrame(function () { setTimeout(function () {
   var knoepfe = {}, platz = {};
   Array.prototype.forEach.call(box.querySelectorAll(".punkt"), function (b) { knoepfe[b.dataset.teil] = b; platz[b.dataset.teil] = b.style.cssText; });
   function schilder() {
-    Object.keys(knoepfe).forEach(function (id) {
+    /* Das gewählte Schild zuerst. Würde eines ein schon gesetztes überdecken, rückt es ein Stück zur Seite oder bleibt aus, bis wieder Platz ist */
+    var belegt = [];
+    Object.keys(knoepfe).sort(function (a, b) { return (b === gewaehlt) - (a === gewaehlt); }).forEach(function (id) {
       var ort = null;
       SCHILD[id].some(function (p) {
-        var s = aufBild(p); if (!s || s[0] < 0 || s[0] > bx || s[1] < 0 || s[1] > by - 70) return false;
+        var s = aufBild(p); if (!s || s[0] < 0 || s[0] > bx || s[1] < 0 || s[1] > by - unten) return false;
         var v = minus(p, auge), l = Math.hypot(v[0], v[1], v[2]), t = strahl(auge, norm(v), l - 0.25);
         if (t) return false; ort = s; return true;
       });
-      var k = knoepfe[id]; k.classList.toggle("verdeckt", !ort);
-      if (ort) { var r = k.offsetWidth / 2; k.style.left = Math.min(bx - r + 8, Math.max(r - 8, ort[0])).toFixed(1) + "px"; k.style.top = ort[1].toFixed(1) + "px"; }
+      var k = knoepfe[id];
+      if (ort) {
+        var r = k.offsetWidth / 2, y = ort[1], x = Math.min(bx - r + 8, Math.max(r - 8, ort[0]));
+        var stoesst = function (a, b) { var h = null; belegt.some(function (q) { if (Math.abs(q[0] - a) < q[2] + r + 2 && Math.abs(q[1] - b) < 31) h = q; return h; }); return h; }, an = stoesst(x, y);
+        if (an) {
+          var wahl = [[an[0] + (x < an[0] ? -1 : 1) * (an[2] + r + 3), y], [x, an[1] + (y < an[1] ? -32 : 32)]].filter(function (w) {
+            return Math.abs(w[0] - x) + Math.abs(w[1] - y) < 36 && w[0] >= r - 14 && w[0] <= bx - r + 14 && w[1] > 0 && w[1] < by - unten + 12 && !stoesst(w[0], w[1]);
+          }).sort(function (a, b) { return Math.abs(a[0] - x) + Math.abs(a[1] - y) - Math.abs(b[0] - x) - Math.abs(b[1] - y); })[0];
+          if (wahl) { x = wahl[0]; y = wahl[1]; } else ort = null;
+        }
+        if (ort) { belegt.push([x, y, r]); k.style.left = x.toFixed(1) + "px"; k.style.top = y.toFixed(1) + "px"; }
+      }
+      k.classList.toggle("verdeckt", !ort);
     });
   }
 
@@ -376,12 +428,12 @@ requestAnimationFrame(function () { setTimeout(function () {
 
   /* ---------- Start: Das Modell übernimmt genau dort, wo das Standbild steht ---------- */
   function messen() {
-    /* Die Zeichenfläche reicht bis an den Rand der Bühne, damit beim Heranfliegen keine Kante zu sehen ist */
+    /* Die Zeichenfläche reicht seitlich und oben bis an den Rand der Bühne. Unten endet sie über der Erklärung, damit der Text immer lesbar bleibt */
     var b = buehne.getBoundingClientRect(), z = box.getBoundingClientRect(), breit = window.matchMedia("(min-width: 900px)").matches;
     if (!z.width || !z.height) return;
     bx = z.width; by = z.height;
-    links = breit ? -44 : b.left - z.left; oben = breit ? b.top - z.top : -34;
-    breite = b.right - z.left - links; hoehe = (breit ? b.bottom - z.top : by) - oben;
+    links = breit ? -24 : b.left - z.left; oben = breit ? b.top - z.top : -34;
+    breite = b.right - z.left - links; hoehe = by - oben; unten = breit ? 70 : 12; /* Platz für die Drehknöpfe, auf dem Handy stehen sie unter dem Bild */
     ox = 2 * (bx / 2 - links) / breite - 1; oy = 1 - 2 * (by / 2 - oben) / hoehe;
     canvas.style.cssText += ";left:" + links + "px;top:" + oben + "px;width:" + breite + "px;height:" + hoehe + "px";
     var dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.round(breite * dpr), h = Math.round(hoehe * dpr);

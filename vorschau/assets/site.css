@@ -107,7 +107,7 @@ button, select, input { font: inherit; color: inherit; }
 /* ---------- Bühne: das 3D-Haus ---------- */
 .buehne { --w: min(100vw - 2 * var(--rand), 480px); --tiefe: calc(var(--w) * 150 / 640); position: relative; background: var(--nebel); overflow: hidden; }
 .buehne-text { display: grid; gap: 1.3rem; padding-block: clamp(2.2rem, 6vw, 5rem) 1rem; }
-.zeichnung { position: relative; width: var(--w); aspect-ratio: 640 / 620; margin-inline: auto; }
+.zeichnung { position: relative; width: var(--w); aspect-ratio: 640 / 540; margin-inline: auto; }
 .buehne::after { content: ""; position: absolute; inset: auto 0 0; height: calc(var(--tiefe) + var(--feld)); background: var(--erde); }
 .buehne { --feld: 11.6rem; }
 .buehne .innen { position: relative; z-index: 1; }
@@ -428,11 +428,11 @@ h1, h2, h3 { letter-spacing: 0; }
 .drei-d .tipp { z-index: 2; pointer-events: none; }
 .drei-d.nah .tipp { opacity: 0; }
 @media (min-width: 900px) {
-  .zeichnung canvas, .standbild { -webkit-mask-image: linear-gradient(90deg, #0000, #000 44px); mask-image: linear-gradient(90deg, #0000, #000 44px); }
-  .standbild { inset: -50vw -50vw -50vw -44px; }
-  .standbild div { inset: 50vw 50vw 50vw 44px; }
+  .zeichnung canvas, .standbild { -webkit-mask-image: linear-gradient(90deg, #0000, #000 24px); mask-image: linear-gradient(90deg, #0000, #000 24px); }
+  .standbild { inset: -50vw -50vw -50vw -24px; }
+  .standbild div { inset: 50vw 50vw 50vw 24px; }
 }
-@media (max-width: 899px) { .buehne .zeichnung { margin-top: 3.4rem; } }
+@media (max-width: 899px) { .buehne .zeichnung { margin-block: 3.4rem 4rem; } .steuer { bottom: -3.4rem; } }
 @media (max-width: 379px) { .kopf .marke span span { font-size: 0.8rem; } .kopf .menue-knopf { padding-inline: 0.7rem; } }
 
 /* ---------- Ratgeber: Schritte, Wegweiser, Themen ---------- */
@@ -595,12 +595,14 @@ h1 { font-size: clamp(2.2rem, 1.5rem + 2.5vw, 3.6rem); }
 .erklaerung[hidden] { display: none; }
 .erd h2 { font-size: 1.45rem; margin: 0; }
 @media (min-width: 900px) {
-  .buehne { --w: min(54vw, 680px); }
+  /* Auch an die Fensterhöhe angepasst, damit die Erklärung unter dem Haus ohne Scrollen zu sehen ist */
+  .buehne { --w: min(54vw, 680px, max(480px, (100svh - 21rem) * 1.185)); }
   .buehne .innen { grid-template-columns: minmax(0, 1fr) var(--w); column-gap: 1.5rem; padding-bottom: 0; }
   .buehne-text { grid-row: 1 / span 2; padding-block: 3.5rem; align-self: center; }
   .erd { position: static; grid-column: 2; width: auto; height: auto; min-height: 9.6rem; padding-block: 1.1rem 1.8rem; }
   .erd a { margin: 0; justify-self: start; }
 }
+@media (min-width: 900px) and (max-width: 1199px) { .buehne { --w: min(52vw, max(480px, (100svh - 21rem) * 1.185)); } .buehne h1 { font-size: clamp(2.35rem, 4.6vw, 3.2rem); } }
 .leistungen a { padding-block: 1.8rem; }
 .wer { line-height: 1.45; color: var(--text); }
 .wer b { color: var(--tinte); font-weight: 600; }
@@ -659,7 +661,6 @@ h1 { font-size: clamp(2.2rem, 1.5rem + 2.5vw, 3.6rem); }
 .ortskurz { padding-block: clamp(1.8rem, 3vw, 2.6rem); }
 @media (min-width: 760px) { .kennzahlen { grid-template-columns: repeat(3, 1fr); gap: 2rem; } .berichtsschritte > li { grid-template-columns: minmax(0, 1fr) 19rem; gap: 3rem; } }
 .ort .liste, .bericht .liste { display: grid; gap: 0.35rem; margin: 0; padding-left: 1.2rem; list-style: square; } .bericht ol.liste, .artikel ol.liste, .rechenweg ol.liste { list-style: decimal; } .ort .liste li::marker, .bericht .liste li::marker { color: var(--warm); }
-@media (max-width: 599px) { .punkt[data-teil="keller"] { margin-left: 1.4rem; } }
-@media (max-width: 379px) { .punkt[data-teil="keller"] { margin-left: 1.9rem; } }
+@media (max-width: 379px) { .buehne:not(.drei-d) .punkt[data-teil="keller"] { margin-left: 1rem; } }
 .eingaben input, .eingaben select { scroll-margin-block: 6rem 7rem; }
 .ausgabe .summe dd { white-space: nowrap; }
