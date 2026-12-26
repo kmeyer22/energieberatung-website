@@ -48,7 +48,7 @@
     var was = $("s-was").value, pumpe = was === "pumpe", p = wert("steigt") / 100, preis = wert("energie") / 100, erstes, kosten, kwh, jahre = pumpe ? 20 : 40;
     if (pumpe) {
       kwh = wert("verbrauch") * wert("nutzung") / 100 / wert("jaz");
-      erstes = wert("verbrauch") * preis - kwh * wert("strom") / 100;
+      erstes = wert("verbrauch") * preis - kwh * wert("strom") / 100 - wert("grund");
       kosten = wert("kosten") - Math.min(wert("foerderung"), wert("kosten")) - wert("ohnehin");
     } else {
       var m = regeln.m[was], alt = m.u[wert("jahr")], neu = m.r ? 1 / (1 / alt + m.r) : Math.min(alt, m.neu), brutto = wert("flaeche") * wert("preis");

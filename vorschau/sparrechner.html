@@ -59,6 +59,8 @@
         <input type="range" id="s-jaz" min="2.5" max="5" step="0.1" value="3.4" data-einheit="" data-stellen="1" aria-describedby="s-jaz-hilfe"><p class="leise" id="s-jaz-hilfe">So viel Wärme entsteht aus einer Einheit Strom. 3,4 ist der Mittelwert der Luft-Wärmepumpen in den Messungen des Fraunhofer ISE.</p></div>
           <div class="feld"><label for="s-strom"><span>Strompreis für die Wärmepumpe</span><output id="s-strom-wert" for="s-strom">24,0 Cent</output></label>
         <input type="range" id="s-strom" min="15" max="45" step="0.5" value="24" data-einheit="Cent" data-stellen="1" aria-describedby="s-strom-hilfe"><p class="leise" id="s-strom-hilfe">Im Durchschnitt 24 Cent mit eigenem Zähler und verringertem Netzentgelt (Umfrage der Verbraucherzentrale NRW, August 2025).</p></div>
+          <div class="feld"><label for="s-grund"><span>Grundpreis für diesen Strom im Jahr</span><output id="s-grund-wert" for="s-grund">140&nbsp;€</output></label>
+        <input type="range" id="s-grund" min="0" max="300" step="10" value="140" data-einheit="€" data-stellen="0" aria-describedby="s-grund-hilfe"><p class="leise" id="s-grund-hilfe">Im Durchschnitt 140&nbsp;€. Läuft die Wärmepumpe über den Haushaltszähler, stellen Sie 0&nbsp;€ ein.</p></div>
           <div class="feld"><label for="s-kosten"><span>Kosten der Wärmepumpe mit Einbau</span><output id="s-kosten-wert" for="s-kosten">35.000&nbsp;€</output></label>
         <input type="range" id="s-kosten" min="15000" max="60000" step="500" value="35000" data-einheit="€" data-stellen="0" aria-describedby="s-kosten-hilfe"><p class="leise" id="s-kosten-hilfe">Bei 160 geprüften Angeboten lag die Mitte bei 34.898&nbsp;€.</p></div>
           <div class="feld"><label for="s-foerderung"><span>Zuschuss der KfW</span><output id="s-foerderung-wert" for="s-foerderung">12.500&nbsp;€</output></label>
@@ -69,7 +71,7 @@
       </fieldset>
       <fieldset><legend>Energiepreis</legend>
         <div class="feld"><label for="s-energie"><span>Preis für Gas oder Öl je kWh</span><output id="s-energie-wert" for="s-energie">12,2 Cent</output></label>
-        <input type="range" id="s-energie" min="6" max="30" step="0.1" value="12.2" data-einheit="Cent" data-stellen="1" aria-describedby="s-energie-hilfe"><p class="leise" id="s-energie-hilfe">12,2 Cent zahlten Neukunden 2026 im Durchschnitt für Gas.</p></div>
+        <input type="range" id="s-energie" min="6" max="30" step="0.1" value="12.2" data-einheit="Cent" data-stellen="1" aria-describedby="s-energie-hilfe"><p class="leise" id="s-energie-hilfe">12,2 Cent zahlten Neukunden 2026 im Durchschnitt für Gas, Grundpreis eingerechnet. Für eine Dämmung ist Ihr reiner Arbeitspreis genauer, denn der Grundpreis bleibt.</p></div>
         <div class="feld"><label for="s-steigt"><span>Preisanstieg im Jahr (Ihre Annahme)</span><output id="s-steigt-wert" for="s-steigt">2,0&nbsp;%</output></label>
         <input type="range" id="s-steigt" min="0" max="6" step="0.5" value="2" data-einheit="%" data-stellen="1" aria-describedby="s-steigt-hilfe"><p class="leise" id="s-steigt-hilfe">Gilt bei der Wärmepumpe für Gas und Strom gleichermaßen.</p></div>
       </fieldset>
@@ -96,7 +98,7 @@
     <li><b>Altes Bauteil:</b> Übliche Werte aus der amtlichen Tabelle für ungedämmte Bauteile nach Baujahr, bei der Außenwand die Werte für Hochlochziegel. Vollziegel und dünne Wände verlieren oft mehr Wärme.</li>
     <li><b>Neues Bauteil:</b> Es erreicht die Mindestwerte der Förderung: Außenwand 0,20, Dach und oberste Geschossdecke 0,14, Kellerdecke 0,25 W/(m²K). Bei der Einblasdämmung wird mit 6 cm Hohlschicht gerechnet. Die Verluste der Heizung bleiben bei der Dämmung wie im Beispiel der Verbraucherzentrale außen vor.</li>
     <li><b>Keller und Dachboden:</b> Dort ist es wärmer als draußen. Deshalb zählen die oberste Geschossdecke nur mit 80&nbsp;% und die Kellerdecke mit 50&nbsp;%.</li>
-    <li><b>Wärmepumpe:</b> Zuerst werden die Verluste der alten Gasheizung vom Gasverbrauch abgezogen. Übrig bleibt die Wärme, die Ihr Haus braucht. Diese Menge geteilt durch die Jahresarbeitszahl ergibt den Stromverbrauch. Wartung und Schornsteinfeger sind nicht enthalten.</li>
+    <li><b>Wärmepumpe:</b> Zuerst werden die Verluste der alten Gasheizung vom Gasverbrauch abgezogen. Übrig bleibt die Wärme, die Ihr Haus braucht. Diese Menge geteilt durch die Jahresarbeitszahl ergibt den Stromverbrauch. Dazu kommt der Grundpreis für den Strom. Wartung und Schornsteinfeger sind nicht enthalten.</li>
     <li><b>Lohnt sich nach:</b> In diesem Jahr ist die Summe der Ersparnis so hoch wie Ihre Kosten nach Förderung. Kreditzinsen sind nicht enthalten. Für eine gedämmte Fassade nennt die Verbraucherzentrale etwa 40 Jahre Nutzungsdauer, für eine Heizung wird hier mit 20 Jahren gerechnet.</li>
     <li><b>Förderung:</b> 15&nbsp;% Zuschuss auf höchstens 30.000&nbsp;€ je Jahr, mit gefördertem Sanierungsfahrplan auf höchstens 60.000&nbsp;€ und 20&nbsp;% für den Teil über 30.000&nbsp;€. Planen Sie mehrere Maßnahmen im selben Jahr, nutzen Sie den <a href="preise.html">Förderrechner</a>.</li>
   </ul>
