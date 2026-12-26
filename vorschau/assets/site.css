@@ -606,3 +606,25 @@ h1 { font-size: clamp(2.2rem, 1.5rem + 2.5vw, 3.6rem); }
 .dunkel .block > p, .dunkel .kopf-text > p { color: var(--auf-dunkel); }
 .dunkel .block > p b { color: var(--weiss); }
 .kruemel { background: var(--weiss); }
+/* Sparrechner */
+.gruppe { display: grid; gap: 1.1rem; }
+.gruppe[hidden] { display: none; }
+.ausgabe h2 { font-size: 1.6rem; }
+.kurve { margin-top: 1.2rem; }
+.kurve svg, .beispielkurve svg { width: 100%; height: auto; display: block; overflow: visible; }
+.kurve path { fill: none; stroke-width: 2.5; }
+.kurve text { font: 500 13.5px var(--schrift); fill: var(--auf-dunkel); }
+.kurve text.e { fill: var(--tanne-hell); } .kurve text.k { fill: var(--weiss); }
+#s-achsen path { stroke: #ffffff59; stroke-width: 1; }
+#s-sparlinie { stroke: var(--tanne-hell); } #s-kostenlinie { stroke: var(--weiss); stroke-dasharray: 6 5; stroke-width: 1.6; }
+#s-flaeche-plus { fill: var(--tanne-hell); fill-opacity: 0.18; } #s-punkt { fill: var(--warm); }
+.hinweis-rechner { display: grid; gap: 2rem 5rem; }
+.beispielkurve { display: grid; gap: 0.8rem; text-decoration: none; color: var(--text); }
+.beispielkurve path { fill: none; stroke-width: 3; } .beispielkurve .achse { stroke: var(--rahmen); stroke-width: 1; }
+.beispielkurve .spar { stroke: var(--tanne); } .beispielkurve .kosten { stroke: var(--tinte); stroke-width: 1.6; stroke-dasharray: 7 6; }
+.beispielkurve .plus { fill: var(--tanne); fill-opacity: 0.1; } .beispielkurve circle { fill: var(--warm); }
+.beispielkurve text { font: 500 16px var(--schrift); fill: var(--tinte); }
+@media (max-width: 599px) { .beispielkurve text { font-size: 22px; } }
+@media (min-width: 900px) { .hinweis-rechner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; } }
+.zeitstrahl.hell { background: var(--weiss); }
+@media (max-width: 599px) { .kurve text { font-size: 17px; } }
