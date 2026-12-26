@@ -60,10 +60,11 @@
 </div></section>
 <section class="abschnitt nebel"><div class="innen">
   <div class="block"><h2>Förderrechner für Ihre Sanierung</h2>
-    <p>Tragen Sie ein, was Sie planen und was es ungefähr kostet. Der Rechner zeigt den Zuschuss für alle Maßnahmen und was eine geförderte Energieberatung mit Sanierungsfahrplan daran ändert.</p></div>
+    <p>Tragen Sie ein, was Sie planen und was es ungefähr kostet. Der Rechner zeigt den Zuschuss für alle Maßnahmen: ohne Energieeffizienz-Experten, mit Experten und zusätzlich mit gefördertem Sanierungsfahrplan.</p></div>
   <form class="foerderrechner" id="rechner-bonus" aria-label="Zuschuss für die Sanierung mit und ohne Energieberatung berechnen">
     <div class="eingaben">
       <fieldset><legend>Gebäude und Technik</legend>
+        <label class="haken"><input type="checkbox" id="r-selbst" checked><span>Ich wohne selbst im Haus</span></label>
         <div class="feld"><label for="r-daemmung"><span>Dämmung von Dach, Wänden und Kellerdecke</span><output id="r-daemmung-wert" for="r-daemmung">30.000&nbsp;€</output></label>
         <input type="range" id="r-daemmung" min="0" max="80000" step="1000" value="30000"></div>
         <label class="haken"><input type="checkbox" id="r-schlecht"><span>Das Haus ist besonders schlecht gedämmt: Klasse H oder mindestens 300&nbsp;kWh je m² im Jahr. Der Bonus dafür ist ab dem ersten Quartal 2027 vorgesehen.</span></label>
@@ -80,7 +81,6 @@
         <div class="feld"><label for="r-heizung"><span>Wärmepumpe oder andere förderfähige Heizung</span><output id="r-heizung-wert" for="r-heizung">35.000&nbsp;€</output></label>
         <input type="range" id="r-heizung" min="0" max="60000" step="1000" value="35000"></div>
         <div class="feld"><label for="r-zeit">Förderantrag für die Heizung</label><select id="r-zeit"><option value="28000 16">bis 31. Januar 2027</option><option value="27250 12">1. Februar bis 31. Juli 2027</option><option value="26500 8">1. August 2027 bis 31. Januar 2028</option><option value="25750 4">1. Februar bis 31. Juli 2028</option></select></div>
-        <label class="haken"><input type="checkbox" id="r-selbst" checked><span>Ich wohne selbst im Haus</span></label>
         <div class="nur-selbst" id="r-boni">
           <label class="haken"><input type="checkbox" id="r-alt" checked><span>Ich ersetze eine funktionierende Öl-, Kohle-, Gas-Etagen- oder Nachtspeicherheizung oder eine mindestens 20 Jahre alte Gas- oder Biomasseheizung</span></label>
           <div class="feld"><label for="r-einkommen">Zu versteuerndes Einkommen des Haushalts</label><select id="r-einkommen"><option value="0">bis 30.000&nbsp;€</option><option value="1">30.001 bis 40.000&nbsp;€</option><option value="2">40.001 bis 50.000&nbsp;€</option><option value="3">50.001 bis 60.000&nbsp;€</option><option value="4" selected>über 60.000&nbsp;€</option></select></div>
@@ -95,11 +95,12 @@
     </div>
     <div class="ausgabe">
       <h3>Ihr Zuschuss</h3>
-      <table><thead><tr><th scope="col"><span class="nur-vorlesen">Maßnahme</span></th><th scope="col">ohne Fahrplan</th><th scope="col">mit Fahrplan</th></tr></thead><tbody>
-        <tr><th scope="row">Gebäude und Technik</th><td id="o-ohne">4.500&nbsp;€</td><td id="o-mit">7.500&nbsp;€</td></tr>
-        <tr><th scope="row">Planung und Baubegleitung</th><td id="o-plan1">2.000&nbsp;€</td><td id="o-plan2">2.000&nbsp;€</td></tr>
-        <tr><th scope="row">Neue Heizung <span id="o-satz">(46&nbsp;%)</span></th><td id="o-heiz1">12.880&nbsp;€</td><td id="o-heiz2">12.880&nbsp;€</td></tr>
-      </tbody><tfoot><tr><th scope="row">Summe</th><td id="o-summe1">19.380&nbsp;€</td><td id="o-summe2">22.380&nbsp;€</td></tr></tfoot></table>
+      <table><thead><tr><th scope="col"><span class="nur-vorlesen">Maßnahme</span></th><th scope="col">ohne Experten</th><th scope="col">mit Experten</th><th scope="col">mit Fahrplan</th></tr></thead><tbody>
+        <tr><th scope="row">Gebäude und Technik</th><td id="o-ohne0">0&nbsp;€</td><td id="o-ohne">4.500&nbsp;€</td><td id="o-mit">7.500&nbsp;€</td></tr>
+        <tr><th scope="row">Planung</th><td id="o-plan0">0&nbsp;€</td><td id="o-plan1">2.000&nbsp;€</td><td id="o-plan2">2.000&nbsp;€</td></tr>
+        <tr><th scope="row">Heizung <span id="o-satz">(46&nbsp;%)</span></th><td id="o-heiz0">12.880&nbsp;€</td><td id="o-heiz1">12.880&nbsp;€</td><td id="o-heiz2">12.880&nbsp;€</td></tr>
+      </tbody><tfoot><tr><th scope="row">Summe</th><td id="o-summe0">12.880&nbsp;€</td><td id="o-summe1">19.380&nbsp;€</td><td id="o-summe2">22.380&nbsp;€</td></tr></tfoot></table>
+      <p class="steuerweg" id="o-steuer">Wenn Sie selbst im Haus wohnen, gibt es statt des Zuschusses für Gebäude und Technik auch eine Steuerermäßigung von bis zu 9.000&nbsp;€. Dafür ist kein Experte nötig.</p>
       <h3>Vorteil durch die Energieberatung</h3>
       <dl>
         <div><dt>Höherer Zuschuss durch den Fahrplan</dt><dd id="o-mehr">+ 3.000&nbsp;€</dd></div>
@@ -113,14 +114,16 @@
   </form>
   <div class="block rechenweg"><h3>So wird gerechnet</h3>
     <ul class="liste">
+      <li><b>Mit und ohne Experten:</b> Den Zuschuss für Dämmung, Fenster, Lüftung und Baubegleitung gibt es nur, wenn ein Energieeffizienz-Experte aus der Liste des Bundes eingebunden ist. Das gilt auch für den Bonus durch den Sanierungsfahrplan. Bei einer neuen Heizung und bei Verbesserungen an der vorhandenen Heizung reicht die Bestätigung des Fachbetriebs.</li>
       <li><b>Gebäude und Technik:</b> 15&nbsp;% von höchstens 30.000&nbsp;€. Mit gefördertem Sanierungsfahrplan steigt die Grenze auf 60.000&nbsp;€, und für den Teil über 30.000&nbsp;€ gibt es 20&nbsp;%. Die Summe muss dafür in einem Antrag stehen. Die Höchstbeträge gelten je Kalenderjahr.</li>
       <li><b>Besonders schlecht gedämmte Häuser:</b> 5 Prozentpunkte mehr für die Dämmung, grundsätzlich nur mit gefördertem Fahrplan. Das genaue Startdatum steht noch nicht fest.</li>
       <li><b>Planung und Baubegleitung:</b> 50&nbsp;% von höchstens 5.000&nbsp;€, mit und ohne Fahrplan.</li>
       <li><b>Neue Heizung:</b> 30&nbsp;% und mögliche Boni, zusammen höchstens 70&nbsp;%, bei niedrigem Einkommen 80&nbsp;%. Der Fahrplan erhöht diesen Zuschuss nicht. Im Laufe des Jahres 2027 soll der volle Satz bei Wärmepumpen nur noch für Geräte mit Ursprung in der EU gelten.</li>
+      <li><b>Steuerermäßigung als Alternative:</b> 20&nbsp;% der Kosten, verteilt auf drei Jahre, höchstens 40.000&nbsp;€. Das Haus muss selbst bewohnt und älter als zehn Jahre sein, der Fachbetrieb stellt eine Bescheinigung aus. Die Ermäßigung wirkt nur, soweit Sie Einkommensteuer zahlen. Zuschuss und Steuerermäßigung für dieselbe Maßnahme sind nicht möglich.</li>
       <li><b>Photovoltaik und Speicher:</b> Hierfür gibt es in diesen Programmen keinen Zuschuss. Dafür gelten 0&nbsp;% Umsatzsteuer und eine Einspeisevergütung, mehr dazu im <a href="ratgeber/photovoltaik-speicher-2027.html">Ratgeber Photovoltaik</a>.</li>
     </ul>
     <p class="leise">Unverbindliches Beispiel für ein Einfamilienhaus, wenn alle Voraussetzungen erfüllt sind. Verbindlich ist der Bescheid von BAFA oder KfW.</p>
-    <p class="leise">Stand: 25. Dezember 2026. Es gilt die Richtlinie am Tag des Antrags. Quellen: <a href="https://bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf">Förderrichtlinie Einzelmaßnahmen, Bundesanzeiger vom 27. August 2026</a>, <a href="https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Sanierung_Wohngebaeude/Gebaeudehuelle/gebaeudehuelle_node.html">BAFA, Sanierung der Gebäudehülle</a>, <a href="https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/">KfW, Heizungsförderung 458</a>, <a href="https://www.kfw.de/%C3%9Cber-die-KfW/Newsroom/Aktuelles/Pressemitteilungen-Details_900928.html">KfW, Mitteilung vom 8. Juli 2026</a>, <a href="https://www.bafa.de/DE/Energie/Energieberatung/Energieberatung_EBWN/01_Modul_EBW/01_Modul_EBW_node.html">BAFA, Energieberatung für Wohngebäude</a>.</p></div>
+    <p class="leise">Stand: 25. Dezember 2026. Es gilt die Richtlinie am Tag des Antrags. Quellen: <a href="https://bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf">Förderrichtlinie Einzelmaßnahmen, Bundesanzeiger vom 27. August 2026</a>, <a href="https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Sanierung_Wohngebaeude/Gebaeudehuelle/gebaeudehuelle_node.html">BAFA, Sanierung der Gebäudehülle</a>, <a href="https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/">KfW, Heizungsförderung 458</a>, <a href="https://www.kfw.de/%C3%9Cber-die-KfW/Newsroom/Aktuelles/Pressemitteilungen-Details_900928.html">KfW, Mitteilung vom 8. Juli 2026</a>, <a href="https://www.bafa.de/DE/Energie/Energieberatung/Energieberatung_EBWN/01_Modul_EBW/01_Modul_EBW_node.html">BAFA, Energieberatung für Wohngebäude</a>, <a href="https://www.gesetze-im-internet.de/estg/__35c.html">§&nbsp;35c Einkommensteuergesetz</a>.</p></div>
 </div></section>
 <section class="abschnitt"><div class="innen zwei"><h2>Weitere Fördermöglichkeiten</h2><div class="block">
   <div class="tabelle"><table class="stapel"><thead><tr><th scope="col">Maßnahme</th><th scope="col">Förderung</th><th scope="col">Stelle</th></tr></thead><tbody>

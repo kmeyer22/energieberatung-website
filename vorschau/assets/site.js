@@ -93,7 +93,8 @@
     rechneBeratung();
   }
 
-  /* Rechner 2: Zuschuss für die ganze Sanierung, Einfamilienhaus, ein Antrag, ohne und mit gefördertem Fahrplan
+  /* Rechner 2: Zuschuss für die ganze Sanierung, Einfamilienhaus, ein Antrag: ohne Energieeffizienz-Experten, mit Experten, mit gefördertem Fahrplan
+     Ohne Experten bleiben Heizung und Heizungsoptimierung (BEG EM 9.3), als Alternative die Steuerermäßigung (§ 35c EStG)
      Gebäude und Technik (BEG EM 8.3.1, 8.4.2, 8.4.3), Planung (8.4.7), Heizung (8.4.1, 8.4.4, 8.4.5), Beratung (EBW) */
   var bonus = $("#rechner-bonus");
   if (bonus) {
@@ -118,6 +119,10 @@
       }
       var heizung = Math.min(wert("heizung"), frist[0]) * satz / 100;
       var honorar = wert("honorar"), beratung = Math.min(honorar * 0.5, 650), mehr = mit - ohne, vorteil = mehr + beratung - honorar;
+      var allein = 0.15 * Math.min(wert("optimierung"), 30000), steuer = Math.min(0.2 * summe, 40000);
+      setze("ohne0", euro(allein)); setze("plan0", euro(0)); setze("heiz0", euro(heizung)); setze("summe0", euro(allein + heizung));
+      $("#o-steuer").hidden = !(selbst && steuer);
+      setze("steuer", "Wenn Sie selbst im Haus wohnen, gibt es statt des Zuschusses für Gebäude und Technik auch eine Steuerermäßigung von bis zu " + euro(steuer) + ". Dafür ist kein Experte nötig.");
       setze("ohne", euro(ohne)); setze("mit", euro(mit)); setze("plan1", euro(plan)); setze("plan2", euro(plan));
       setze("satz", wert("heizung") ? "(" + satz + "\u00a0%)" : ""); setze("heiz1", euro(heizung)); setze("heiz2", euro(heizung));
       setze("summe1", euro(ohne + plan + heizung)); setze("summe2", euro(mit + plan + heizung));

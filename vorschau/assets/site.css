@@ -159,7 +159,7 @@ input[type="range"] { width: 100%; height: 2.75rem; margin: 0; accent-color: var
 .nur-selbst[hidden] { display: none; }
 .ausgabe { background: var(--erde); color: var(--weiss); padding: clamp(1.2rem, 4vw, 2rem); align-self: start; min-width: 0; }
 .ausgabe h3 { font-size: 1.5rem; }
-.ausgabe table { width: 100%; margin: 0.5rem 0 1.8rem; border-collapse: collapse; }
+.ausgabe table { width: 100%; margin: 0.5rem 0 0.9rem; border-collapse: collapse; }
 .ausgabe th, .ausgabe td { border-color: #2a4d44; padding: 0.6rem 0 0.6rem 0.7rem; font-weight: 400; }
 .ausgabe th:first-child { padding-left: 0; }
 .ausgabe thead th { border: 0; font-size: 0.95rem; color: var(--auf-dunkel); }
@@ -173,7 +173,12 @@ input[type="range"] { width: 100%; height: 2.75rem; margin: 0; accent-color: var
 .ausgabe dl .summe { border-top: 0; background: var(--warm); color: var(--tinte); padding: 0.8rem 1rem; margin-top: 0.5rem; font-weight: 600; align-items: center; }
 .ausgabe .summe dd { font: 700 clamp(1.7rem, 1.3rem + 1.4vw, 2.3rem)/1 var(--titel); }
 .ausgabe .fazit { margin-top: 1rem; min-height: 4.4rem; }
-.ausgabe .rest { color: var(--auf-dunkel); }
+.ausgabe .rest, .ausgabe .steuerweg { color: var(--auf-dunkel); }
+.ausgabe .steuerweg { font-size: 0.98rem; line-height: 1.45; margin-bottom: 1.6rem; }
+.ausgabe .steuerweg[hidden] { display: none; }
+.ausgabe th:last-child, .ausgabe td:last-child { font-weight: 700; color: var(--warm); }
+@media (max-width: 479px) { .ausgabe table { font-size: 0.92rem; } .ausgabe th, .ausgabe td { padding-left: 0.45rem; } .ausgabe thead th { font-size: 0.82rem; } }
+@media (max-width: 359px) { .ausgabe { padding-inline: 0.9rem; } .ausgabe table { font-size: 0.82rem; } .ausgabe th, .ausgabe td { padding-left: 0.3rem; } }
 /* Handy: Kurzfassung des Ergebnisses bleibt beim Einstellen am unteren Rand sichtbar */
 .mitlauf { position: sticky; bottom: 0; z-index: 5; max-width: none; margin-inline: calc(var(--rand) * -1); padding: 0.6rem var(--rand); background: var(--erde); color: var(--weiss); display: flex; justify-content: space-between; gap: 1rem; font-size: 0.98rem; line-height: 1.35; }
 .mitlauf > span { display: grid; }
