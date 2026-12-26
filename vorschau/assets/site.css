@@ -78,15 +78,17 @@ button, select, input { font: inherit; color: inherit; }
 .marke svg { flex: none; }
 .marke b { display: block; font-family: var(--titel); font-size: 1.22rem; }
 .marke span span { font-size: 0.88rem; color: var(--text); white-space: nowrap; }
-.menue { display: flex; align-items: center; gap: 1.6rem; }
+.menue { display: flex; align-items: center; gap: 1.6rem; white-space: nowrap; }
 .menue a { text-decoration: none; font-weight: 500; padding-block: 0.4rem; border-bottom: 2px solid transparent; }
 .menue a:hover, .menue a[aria-current] { border-bottom-color: var(--warm); }
 .menue .knopf { min-height: 2.6rem; padding: 0.3rem 1.1rem; border-bottom: 2px solid var(--tanne); }
 .menue-knopf { display: none; background: none; border: 2px solid var(--tanne); border-radius: 6px; min-height: 2.75rem; padding: 0 1rem; font-weight: 600; cursor: pointer; }
 .menue-auf .menue-knopf { background: var(--tanne); color: var(--weiss); }
 @media (max-width: 359px) { .marke span span { display: none; } .marke b { font-size: 1.1rem; } }
-@media (max-width: 899px) {
-  .menue-knopf { display: block; }
+/* Bis 1079px passt das volle Menü nicht in eine Zeile */
+@media (max-width: 1079px) {
+  .menue-knopf { display: block; margin-left: auto; }
+  .kopf nav { margin-left: -1.5rem; }
   .menue { display: none; position: absolute; inset: 100% 0 auto; background: var(--weiss); border-bottom: 1px solid var(--linie); padding: 0.6rem var(--rand) 1.4rem; flex-direction: column; align-items: stretch; gap: 0; max-height: calc(100vh - 4.4rem); overflow: auto; }
   .menue-auf .menue { display: flex; }
   .menue li + li { border-top: 1px solid var(--linie); }
@@ -285,13 +287,13 @@ tbody th { font-weight: 600; }
 .unter > button::after { content: ""; display: inline-block; width: 0.45em; height: 0.45em; margin-left: 0.5em; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-0.2em) rotate(45deg); }
 .unter > button:hover, .unter > button.hier { border-bottom-color: var(--warm); }
 .unter ul { display: none; }
-@media (min-width: 900px) {
+@media (min-width: 1080px) {
   .unter > button[aria-expanded="true"] + ul { display: block; position: absolute; top: calc(100% + 0.9rem); left: -1.2rem; min-width: 17rem; background: var(--weiss); border: 1px solid var(--linie); border-top: 3px solid var(--warm); padding: 0.5rem 1.2rem; }
   .unter ul li + li { border-top: 1px solid var(--linie); }
   .unter ul a { display: block; padding-block: 0.7rem; border: 0; }
   .unter ul a:hover, .unter ul a[aria-current] { text-decoration: underline; text-decoration-color: var(--warm); text-decoration-thickness: 3px; }
 }
-@media (max-width: 899px) {
+@media (max-width: 1079px) {
   .unter > button { width: 100%; text-align: left; padding: 0.85rem 0; font-size: 1.12rem; border: 0; }
   .unter > button[aria-expanded="true"] + ul { display: block; padding: 0 0 0.6rem 1rem; }
   .menue .unter ul li { border: 0; }
