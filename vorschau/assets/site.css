@@ -119,21 +119,6 @@ button, select, input { font: inherit; color: inherit; }
 .punkt[aria-pressed="true"] span { background: var(--warm); border-color: var(--tinte); }
 @media (max-width: 480px) { .punkt span { font-size: 0.84rem; padding-inline: 0.55rem; } }
 
-.haus { width: 100%; height: auto; }
-.haus path, .haus rect, .haus circle { stroke-linejoin: round; stroke-linecap: round; }
-.haus .raum path { stroke: none; }
-.haus .kuehl { fill: #cfe0e5; }
-.haus .warm { fill: var(--warm-hell); }
-.haus .keller-raum { fill: #17443b; }
-.haus .linie path { fill: none; stroke: var(--tanne); stroke-width: 2.5; }
-.haus .linie path:nth-child(2) { stroke: #6f9489; }
-.haus .leitung path { fill: none; stroke: #c9701a; stroke-width: 2.5; }
-.haus .teil path, .haus .teil rect, .haus .teil circle { fill: var(--weiss); stroke: var(--tanne); stroke-width: 2.5; transition: fill 0.25s; }
-.haus .teil[data-teil="pv"] path:first-child { fill: #2c5d70; }
-.haus .teil[data-teil="fenster"] rect { fill: #d9eaf0; }
-.haus .teil.an path, .haus .teil.an rect, .haus .teil.an circle, .haus .teil.an[data-teil] path:first-child { fill: var(--warm); }
-.haus .teil[data-teil="heizung"] path:last-child { stroke: #6f9489; }
-.haus .teil[data-teil="fenster"] g path { fill: none !important; }
 @media (min-width: 900px) and (max-width: 1199px) { .buehne { --feld: 4.6rem; } }
 
 /* ---------- Leistungen als Liste mit Preis ---------- */
@@ -193,13 +178,15 @@ input[type="range"] { width: 100%; height: 2.75rem; margin: 0; accent-color: var
 .seitenkopf .text { display: grid; gap: 1.1rem; align-content: center; justify-items: start; }
 .seitenkopf h1 { font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.5rem); }
 .seitenkopf.mit-haus .innen { padding-bottom: 0; }
-.seitenkopf.mit-haus { background: linear-gradient(to top, var(--erde) calc(var(--w) * 150 / 640), var(--nebel) 0); --w: min(62vw, 380px); }
-.seitenkopf .haus { width: var(--w); justify-self: center; }
+/* --boden: Höhe des dunklen Streifens, das Haus steht darin wie auf der Startseite */
+.seitenkopf.mit-haus { --w: min(70vw, 380px); --boden: calc(var(--w) * 0.27 + 1.2rem); background: linear-gradient(to top, var(--erde) var(--boden), var(--nebel) 0); }
+.haus { width: var(--w); justify-self: center; padding-bottom: 1.2rem; }
+.haus img { width: 100%; height: auto; }
 .seitenkopf.mit-haus .text { padding-bottom: 0.5rem; }
 @media (min-width: 900px) {
   .seitenkopf.mit-haus .innen { grid-template-columns: 1fr var(--w); }
-  .seitenkopf.mit-haus .text { padding-bottom: calc(var(--w) * 150 / 640 + 2rem); }
-  .seitenkopf .haus { align-self: end; }
+  .seitenkopf.mit-haus .text { padding-bottom: calc(var(--boden) + 2rem); }
+  .haus { align-self: end; }
 }
 .punkte { display: grid; }
 .punkte li { padding-block: 1.1rem; border-top: 1px solid var(--linie); display: grid; gap: 0.25rem; }
@@ -375,7 +362,8 @@ h1, h2, h3 { letter-spacing: 0; }
    Ausschnitt und Verlauf am Rand müssen zur Zeichenfläche passen (messen() in haus3d.js). */
 .standbild { position: absolute; inset: -34px -50vw 0; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(#0000, #000 2.2rem); mask-image: linear-gradient(#0000, #000 2.2rem); }
 .standbild div { position: absolute; inset: 34px 50vw 0; }
-.standbild img { position: absolute; max-width: none; background: 0 0 / 100% 100% no-repeat; }
+.standbild img { position: absolute; max-width: none; }
+.standbild img, .haus img { background: 0 0 / 100% 100% no-repeat; }
 .drei-d .standbild { visibility: hidden; }
 .zeichnung canvas { position: absolute; cursor: grab; -webkit-mask-image: linear-gradient(#0000, #000 2.2rem); mask-image: linear-gradient(#0000, #000 2.2rem); touch-action: pan-y; }
 .zeichnung canvas.greift { cursor: grabbing !important; }
