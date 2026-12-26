@@ -93,24 +93,45 @@
     rechneBeratung();
   }
 
-  /* Rechner 2: Zuschuss für Dämmung und Fenster mit und ohne Fahrplan (eine Wohneinheit, ein Antrag)
-     ohne: 15 % von höchstens 30.000 €; mit: 15 % von höchstens 60.000 € plus 5 % auf den Teil über 30.000 € */
+  /* Rechner 2: Zuschuss für die ganze Sanierung, Einfamilienhaus, ein Antrag, ohne und mit gefördertem Fahrplan
+     Gebäude und Technik (BEG EM 8.3.1, 8.4.2, 8.4.3), Planung (8.4.7), Heizung (8.4.1, 8.4.4, 8.4.5), Beratung (EBW) */
   var bonus = $("#rechner-bonus");
   if (bonus) {
+    var wert = function (id) { return Number($("#r-" + id).value); }, an = function (id) { return $("#r-" + id).checked; };
+    var setze = function (id, text) { $("#o-" + id).textContent = text; };
+    /* Abgelaufene Zeiträume der Heizungsförderung ausblenden */
+    var fristen = ["2027-02-01", "2027-08-01", "2028-02-01"], heute = new Date().toISOString().slice(0, 10), zeit458 = $("#r-zeit");
+    var vorbei = fristen.filter(function (d) { return heute >= d; }).length;
+    if (vorbei) { $$("option", zeit458).slice(0, vorbei).forEach(function (o) { o.remove(); }); zeit458.selectedIndex = 0; }
     var rechneBonus = function () {
-      var summe = Number($("#investition").value);
-      var ohne = 0.15 * Math.min(summe, 30000);
-      var mit = summe > 30000 ? 0.15 * Math.min(summe, 60000) + 0.05 * (Math.min(summe, 60000) - 30000) : ohne;
-      $("#investition-wert").textContent = euro(summe);
-      $("#ohne").textContent = euro(ohne);
-      $("#mit").textContent = euro(mit);
-      $("#ohne-balken").style.width = (ohne / 10500 * 100) + "%";
-      $("#mit-balken").style.width = (mit / 10500 * 100) + "%";
-      $("#bonus-fazit").textContent = mit > ohne
-        ? "Mit Fahrplan sind es " + euro(mit - ohne) + " mehr Zuschuss."
-        : "Bis 30.000\u00a0€ bringt der Fahrplan keinen höheren Zuschuss. Er hilft dann vor allem bei der Planung.";
+      $$("input[type=range]", bonus).forEach(function (r) { $("#" + r.id + "-wert").textContent = euro(Number(r.value)); });
+      var daemmung = wert("daemmung"), summe = daemmung + wert("fenster") + wert("lueftung") + wert("optimierung"), grenze = Math.min(summe, 60000);
+      var ohne = 0.15 * Math.min(summe, 30000), mit = 0.15 * grenze + 0.05 * Math.max(0, grenze - 30000);
+      /* Über der Höchstgrenze zählt die Dämmung nur mit ihrem Anteil an den Kosten */
+      if (an("schlecht") && summe) mit += 0.05 * daemmung * grenze / summe;
+      var plan = summe ? 0.5 * Math.min(wert("planung"), 5000) : 0;
+      var frist = zeit458.value.split(" ").map(Number), selbst = an("selbst"), satz = 30;
+      $("#r-boni").hidden = !selbst;
+      if (selbst) {
+        var stufe = Math.max(0, Number($("#r-einkommen").value) - (an("kind") ? 1 : 0));
+        satz = Math.min(stufe === 0 ? 80 : 70, 30 + (an("alt") ? frist[1] : 0) + ([40, 30, 10][stufe] || 0));
+      }
+      var heizung = Math.min(wert("heizung"), frist[0]) * satz / 100;
+      var honorar = wert("honorar"), beratung = Math.min(honorar * 0.5, 650), mehr = mit - ohne, vorteil = mehr + beratung - honorar;
+      setze("ohne", euro(ohne)); setze("mit", euro(mit)); setze("plan1", euro(plan)); setze("plan2", euro(plan));
+      setze("satz", wert("heizung") ? "(" + satz + "\u00a0%)" : ""); setze("heiz1", euro(heizung)); setze("heiz2", euro(heizung));
+      setze("summe1", euro(ohne + plan + heizung)); setze("summe2", euro(mit + plan + heizung));
+      setze("mehr", "+\u00a0" + euro(mehr)); setze("beratung", "+\u00a0" + euro(beratung)); setze("honorar", "\u2212\u00a0" + euro(honorar));
+      setze("name", vorteil >= 0 ? "Vorteil nach Abzug des Honorars" : "Ihr Anteil an der Beratung"); setze("vorteil", euro(Math.abs(vorteil)));
+      setze("fazit", vorteil > 0 ? "Die Beratung bringt in diesem Beispiel " + euro(vorteil) + " mehr, als sie kostet."
+        : (mehr > 0 ? "Der höhere Zuschuss deckt das Honorar in diesem Beispiel nicht ganz." : "Bei diesen Angaben erhöht der Fahrplan den Zuschuss nicht.") + " Er hilft dann vor allem bei Reihenfolge und Planung.");
+      $("#m-summe").textContent = euro(mit + plan + heizung); $("#m-vorteil").textContent = euro(Math.abs(vorteil));
+      $("#m-name").textContent = vorteil >= 0 ? "Vorteil Beratung" : "Anteil Beratung";
+      var kosten = summe + wert("planung") + wert("heizung") + honorar;
+      $(".rest", bonus).textContent = "Von " + euro(kosten) + " Gesamtkosten bleiben mit Beratung " + euro(kosten - mit - plan - heizung - beratung) + " bei Ihnen.";
     };
     bonus.addEventListener("input", rechneBonus);
+    bonus.addEventListener("submit", function (e) { e.preventDefault(); });
     rechneBonus();
   }
 

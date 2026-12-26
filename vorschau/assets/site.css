@@ -143,14 +143,48 @@ input[type="range"] { width: 100%; height: 2.75rem; margin: 0; accent-color: var
 .teilung .z { background: var(--warm); color: var(--tinte); }
 .teilung .e { background: #1f5246; color: var(--weiss); }
 .teilung b { font-family: var(--titel); font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.5rem); line-height: 1; font-variant-numeric: tabular-nums; }
-.vergleich { display: grid; gap: 1rem; }
-.vergleich dt { font-weight: 600; }
-.vergleich dd { display: grid; grid-template-columns: 1fr 5.6rem; align-items: center; gap: 0.9rem; }
-.vergleich dd > span { background: rgba(18, 59, 51, 0.1); height: 2.1rem; display: block; }
-.vergleich i { display: block; height: 100%; background: var(--kalt); transition: width 0.35s ease-out; }
-.vergleich i.mit { background: var(--warm); }
-.vergleich b { font-family: var(--titel); font-size: 1.35rem; text-align: right; font-variant-numeric: tabular-nums; }
 .fazit { font-weight: 600; min-height: 3.3rem; }
+
+/* Förderrechner: links eingeben, rechts läuft das Ergebnis mit */
+.foerderrechner { display: grid; gap: 2rem; margin-top: 2.2rem; }
+.eingaben { display: grid; gap: 2.4rem; min-width: 0; }
+.eingaben fieldset { border: 0; border-top: 3px solid var(--tanne); padding: 1.2rem 0 0; margin: 0; min-width: 0; display: grid; gap: 1.1rem; }
+.eingaben legend { float: left; width: 100%; padding: 0; font: 700 1.5rem/1.2 var(--titel); }
+.eingaben legend + * { clear: both; }
+.eingaben output { white-space: nowrap; }
+.eingaben .feld .leise { margin-top: -0.4rem; }
+.haken { display: grid; grid-template-columns: 1.5rem 1fr; gap: 0.8rem; align-items: start; padding-block: 0.35rem; line-height: 1.45; cursor: pointer; }
+.haken input:not([type="range"]) { width: 1.5rem; height: 1.5rem; min-height: 0; margin: 0; padding: 0; accent-color: var(--tanne); cursor: pointer; }
+.nur-selbst { display: grid; gap: 1.1rem; }
+.nur-selbst[hidden] { display: none; }
+.ausgabe { background: var(--erde); color: var(--weiss); padding: clamp(1.2rem, 4vw, 2rem); align-self: start; min-width: 0; }
+.ausgabe h3 { font-size: 1.5rem; }
+.ausgabe table { width: 100%; margin: 0.5rem 0 1.8rem; border-collapse: collapse; }
+.ausgabe th, .ausgabe td { border-color: #2a4d44; padding: 0.6rem 0 0.6rem 0.7rem; font-weight: 400; }
+.ausgabe th:first-child { padding-left: 0; }
+.ausgabe thead th { border: 0; font-size: 0.95rem; color: var(--auf-dunkel); }
+.ausgabe td, .ausgabe thead th { text-align: right; font-variant-numeric: tabular-nums; }
+.ausgabe td { white-space: nowrap; }
+.ausgabe tfoot th, .ausgabe tfoot td { font-weight: 700; border-top: 2px solid var(--auf-dunkel); }
+.ausgabe dl { margin-top: 0.5rem; }
+.ausgabe dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: 0.55rem; border-top: 1px solid #2a4d44; }
+.ausgabe dl div:first-child { border: 0; }
+.ausgabe dd { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ausgabe dl .summe { border-top: 0; background: var(--warm); color: var(--tinte); padding: 0.8rem 1rem; margin-top: 0.5rem; font-weight: 600; align-items: center; }
+.ausgabe .summe dd { font: 700 clamp(1.7rem, 1.3rem + 1.4vw, 2.3rem)/1 var(--titel); }
+.ausgabe .fazit { margin-top: 1rem; min-height: 4.4rem; }
+.ausgabe .rest { color: var(--auf-dunkel); }
+/* Handy: Kurzfassung des Ergebnisses bleibt beim Einstellen am unteren Rand sichtbar */
+.mitlauf { position: sticky; bottom: 0; z-index: 5; max-width: none; margin-inline: calc(var(--rand) * -1); padding: 0.6rem var(--rand); background: var(--erde); color: var(--weiss); display: flex; justify-content: space-between; gap: 1rem; font-size: 0.98rem; line-height: 1.35; }
+.mitlauf > span { display: grid; }
+.mitlauf > span + span { text-align: right; }
+.mitlauf b { font: 700 1.35rem/1.15 var(--titel); color: var(--warm); font-variant-numeric: tabular-nums; }
+.rechenweg { margin-top: 2.6rem; }
+@media (min-width: 960px) {
+  .foerderrechner { grid-template-columns: minmax(0, 1fr) minmax(0, 29rem); gap: 4rem; }
+  .ausgabe { position: sticky; top: 5.6rem; }
+  .mitlauf { display: none; }
+}
 
 /* ---------- Ablauf ---------- */
 .ablauf { display: grid; gap: 1.8rem 2.2rem; counter-reset: schritt; }
@@ -236,8 +270,8 @@ tbody th { font-weight: 600; }
 .artikel > .einleitung { color: var(--tinte); font-size: 1.25rem; }
 .artikel h2 { font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem); margin-top: 1.6rem; }
 .artikel .tabelle { width: 100%; }
-.artikel .liste, .artikel .quellen { display: grid; gap: 0.45rem; padding-left: 1.2rem; list-style: square; }
-.artikel .liste li::marker { color: var(--warm); }
+.artikel .liste, .rechenweg .liste, .artikel .quellen { display: grid; gap: 0.45rem; padding-left: 1.2rem; list-style: square; }
+.artikel .liste li::marker, .rechenweg .liste li::marker { color: var(--warm); }
 @media (min-width: 900px) { .lesen a { grid-template-columns: 5fr 7fr; } }
 
 /* ---------- Untermenü, Ergebnisse, Schaubilder ---------- */
