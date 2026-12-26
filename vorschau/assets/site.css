@@ -95,10 +95,10 @@ button, select, input { font: inherit; color: inherit; }
   .menue .knopf { display: flex; margin-top: 0.8rem; min-height: 3.1rem; }
 }
 
-/* ---------- Bühne: das Haus im Schnitt ---------- */
+/* ---------- Bühne: das 3D-Haus ---------- */
 .buehne { --w: min(100vw - 2 * var(--rand), 480px); --tiefe: calc(var(--w) * 150 / 640); position: relative; background: var(--nebel); overflow: hidden; }
 .buehne-text { display: grid; gap: 1.3rem; padding-block: clamp(2.2rem, 6vw, 5rem) 1rem; }
-.zeichnung { position: relative; width: var(--w); margin-inline: auto; }
+.zeichnung { position: relative; width: var(--w); aspect-ratio: 640 / 620; margin-inline: auto; }
 .buehne::after { content: ""; position: absolute; inset: auto 0 0; height: calc(var(--tiefe) + var(--feld)); background: var(--erde); }
 .buehne { --feld: 11.6rem; }
 .buehne .innen { position: relative; z-index: 1; }
@@ -134,19 +134,7 @@ button, select, input { font: inherit; color: inherit; }
 .haus .teil.an path, .haus .teil.an rect, .haus .teil.an circle, .haus .teil.an[data-teil] path:first-child { fill: var(--warm); }
 .haus .teil[data-teil="heizung"] path:last-child { stroke: #6f9489; }
 .haus .teil[data-teil="fenster"] g path { fill: none !important; }
-.buehne .teil { cursor: pointer; }
-
-/* einmalig beim Laden: Linien zeichnen sich, dann kommt die Wärme ins Haus */
-@media (prefers-reduced-motion: no-preference) {
-  .buehne .linie path, .buehne .teil path, .buehne .teil rect, .buehne .teil circle { stroke-dasharray: 1700; animation: zeichnen 1.8s ease-out both; }
-  .buehne .leitung path { stroke-dasharray: 1700; animation: zeichnen 1.6s 1s ease-out both; }
-  .buehne .warm { animation: waerme 1.2s 1.2s ease-out both; }
-  .buehne .punkt { animation: waerme 0.5s 1.7s ease-out both; }
-}
-.buehne.fertig .haus *, .buehne.fertig .punkt { animation: none !important; }
 @media (min-width: 900px) and (max-width: 1199px) { .buehne { --feld: 4.6rem; } }
-@keyframes zeichnen { from { stroke-dashoffset: 1700; } to { stroke-dashoffset: 0; } }
-@keyframes waerme { from { opacity: 0; } to { opacity: 1; } }
 
 /* ---------- Leistungen als Liste mit Preis ---------- */
 .leistungen li { border-top: 2px solid var(--tanne); }
@@ -382,20 +370,32 @@ h1, h2, h3 { letter-spacing: 0; }
 }
 @media (max-width: 339px) { .tabelle th, .tabelle td { padding-right: 0.3rem; } }
 
-/* ---------- Drehbares 3D-Haus (assets/haus3d.js), löst die fertige Zeichnung ab ---------- */
-.zeichnung canvas { position: absolute; cursor: grab; -webkit-mask-image: linear-gradient(#0000, #000 2.2rem); mask-image: linear-gradient(#0000, #000 2.2rem); touch-action: pan-y; animation: waerme 0.6s ease-out both; }
+/* ---------- Drehbares 3D-Haus (assets/haus3d.js) ----------
+   Das Standbild zeigt dieselbe Szene an derselben Stelle, bis das Modell übernimmt oder falls es nicht läuft.
+   Ausschnitt und Verlauf am Rand müssen zur Zeichenfläche passen (messen() in haus3d.js). */
+.standbild { position: absolute; inset: -34px -50vw 0; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(#0000, #000 2.2rem); mask-image: linear-gradient(#0000, #000 2.2rem); }
+.standbild div { position: absolute; inset: 34px 50vw 0; }
+.standbild img { position: absolute; max-width: none; background: 0 0 / 100% 100% no-repeat; }
+.drei-d .standbild { visibility: hidden; }
+.zeichnung canvas { position: absolute; cursor: grab; -webkit-mask-image: linear-gradient(#0000, #000 2.2rem); mask-image: linear-gradient(#0000, #000 2.2rem); touch-action: pan-y; }
 .zeichnung canvas.greift { cursor: grabbing !important; }
-.drei-d .haus { opacity: 0; pointer-events: none; transition: opacity 0.5s 0.3s; }
 .drei-d .punkt { z-index: 2; transition: opacity 0.2s; }
 .drei-d .punkt.verdeckt:not(:focus-visible) { opacity: 0; pointer-events: none; }
+/* Anleitung und Drehknöpfe erscheinen erst, wenn sie auch etwas bewirken */
+.buehne .tipp, .steuer { opacity: 0; transition: opacity 0.3s; }
+.drei-d .tipp, .nur-bild .tipp, .drei-d .steuer { opacity: 1; }
 .steuer { position: absolute; z-index: 3; inset: auto 0 0.4rem; display: flex; justify-content: center; gap: 0.5rem; pointer-events: none; }
 .steuer button { pointer-events: auto; min-width: 2.75rem; min-height: 2.75rem; padding: 0 0.9rem; display: grid; place-items: center; font: 600 0.98rem var(--schrift); color: var(--tanne); background: var(--weiss); border: 1.5px solid var(--tanne); border-radius: 6px; cursor: pointer; }
 .steuer button:has(svg) { padding: 0; }
 .steuer button:hover { background: var(--warm-hell); }
 .steuer button[hidden] { display: none; }
-.drei-d .tipp { z-index: 2; transition: opacity 0.3s; pointer-events: none; }
+.drei-d .tipp { z-index: 2; pointer-events: none; }
 .drei-d.nah .tipp { opacity: 0; }
-@media (min-width: 900px) { .zeichnung canvas { -webkit-mask-image: linear-gradient(90deg, #0000, #000 44px); mask-image: linear-gradient(90deg, #0000, #000 44px); } }
+@media (min-width: 900px) {
+  .zeichnung canvas, .standbild { -webkit-mask-image: linear-gradient(90deg, #0000, #000 44px); mask-image: linear-gradient(90deg, #0000, #000 44px); }
+  .standbild { inset: -50vw -50vw -50vw -44px; }
+  .standbild div { inset: 50vw 50vw 50vw 44px; }
+}
 @media (max-width: 899px) { .buehne .zeichnung { margin-top: 3.4rem; } }
 @media (max-width: 379px) { .kopf .marke span span { font-size: 0.8rem; } .kopf .menue-knopf { padding-inline: 0.7rem; } }
 

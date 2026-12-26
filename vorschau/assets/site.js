@@ -29,18 +29,15 @@
     unter.parentNode.addEventListener("keydown", function (e) { if (e.key === "Escape" && unter.getAttribute("aria-expanded") === "true") { e.stopPropagation(); klappe(false); unter.focus(); } });
   }
 
-  /* Haus im Schnitt: Bauteil antippen, Erklärung lesen */
+  /* 3D-Haus: Bauteil antippen, Erklärung lesen */
   var buehne = $(".buehne");
   if (buehne) {
-    /* Falls die Animation nicht läuft (verdecktes Fenster), trotzdem das fertige Haus zeigen */
-    setTimeout(function () { buehne.classList.add("fertig"); }, 3500);
     var waehle = function (id) {
       $$(".punkt", buehne).forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.teil === id)); });
-      $$(".teil", buehne).forEach(function (g) { g.classList.toggle("an", g.dataset.teil === id); });
       $$(".erklaerung", buehne).forEach(function (p) { p.hidden = p.dataset.teil !== id; });
       buehne.dispatchEvent(new CustomEvent("teil", { detail: id }));
     };
-    $$(".punkt, .teil", buehne).forEach(function (el) {
+    $$(".punkt", buehne).forEach(function (el) {
       el.addEventListener("click", function () { waehle(el.dataset.teil); });
     });
   }
