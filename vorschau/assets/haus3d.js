@@ -1,4 +1,4 @@
-/* Drehbares 3D-Haus der Startseite. Eigener kleiner WebGL-Zeichner, keine Abhängigkeiten.
+/* Drehbares 3D-Haus der Startseite und der Unterseiten. Eigener kleiner WebGL-Zeichner, keine Abhängigkeiten.
    Maße in Metern, abgeleitet aus dem gezeichneten Schnitt (40 Zeichenpunkte = 1 m).
    Bis das Modell bereit ist und falls es nicht läuft, steht an derselben Stelle ein Standbild der gleichen Szene.
    Nach Änderungen an Modell, Licht oder Startansicht (GANZ): node _dev/standbild.mjs, danach node _dev/build.mjs */
@@ -7,14 +7,14 @@ requestAnimationFrame(function () { setTimeout(function () {
   "use strict";
   var buehne = document.querySelector(".buehne"), box = buehne && buehne.querySelector(".zeichnung");
   if (!box) return;
-  var gewaehlt = "dach", tipp = box.querySelector(".tipp"), standbild = box.querySelector(".standbild img");
+  var gewaehlt = box.dataset.start, tipp = box.querySelector(".tipp"), standbild = box.querySelector(".standbild img");
   /* Ohne 3D: Das Standbild bleibt und zeigt das gewählte Bauteil hervorgehoben */
   function nurBild() {
-    var zeigen = function (id) { standbild.removeAttribute("srcset"); standbild.src = standbild.dataset.ordner + "haus-" + id + ".webp"; };
+    var zeigen = function (id) { standbild.removeAttribute("srcset"); standbild.src = standbild.dataset.ordner + "haus-" + (id || "ganz") + ".webp"; };
     buehne.classList.remove("drei-d", "nah"); buehne.classList.add("nur-bild");
-    tipp.textContent = "Bauteil auswählen und mehr erfahren";
-    buehne.addEventListener("zeigen", function (e) { zeigen(e.detail); });
-    var an = box.querySelector('.punkt.an').dataset.teil; if (an !== "dach") zeigen(an);
+    tipp.textContent = "Bauteil antippen für eine kurze Info";
+    buehne.addEventListener("teil", function (e) { zeigen(e.detail); }); buehne.addEventListener("ganz", function () { zeigen(box.dataset.start); });
+    var an = box.querySelector(".punkt.an"); if (an) zeigen(an.dataset.teil);
   }
   var canvas = document.createElement("canvas");
   var gl = canvas.getContext("webgl2", { antialias: true, alpha: true, premultipliedAlpha: true });
@@ -315,7 +315,7 @@ requestAnimationFrame(function () { setTimeout(function () {
     zaehler: [[-4.05, -2.62, -1.2], [-3.95, -1.3, -1.45]]
   };
   var kam = kopie(GANZ), soll = null, flug = null, hi = new Float32Array(8), schwebt = "";
-  var auge = [0, 0, 1], VP, breite = 1, hoehe = 1, bx = 0, by = 0, links = 0, oben = 0, unten = 70, ox = 0, oy = 0, laeuft = false, vorher = 0, bereit = false;
+  var auge = [0, 0, 1], VP, breite = 1, hoehe = 1, bx = 0, by = 0, links = 0, oben = 0, unten = 70, ox = 0, oy = 0, mitte = 0, hoch = 0, platzKarte = 0, laeuft = false, vorher = 0, bereit = false;
   function kopie(k) { return { t: k.t.slice(), yaw: k.yaw, pitch: k.pitch, d: k.d }; }
 
   function fliege(z, dauer) {
@@ -341,6 +341,10 @@ requestAnimationFrame(function () { setTimeout(function () {
       var z = TEILE[i] === gewaehlt ? 1 : TEILE[i] === schwebt ? 0.45 : 0, r = z - hi[i];
       if (Math.abs(r) > 0.01) { hi[i] += r * (RUHIG ? 1 : 1 - Math.exp(-dt * 9)); weiter = true; } else hi[i] = z;
     }
+    /* Liegt die Infokarte im Bild, rückt das Bauteil in den freien Teil daneben */
+    var kz = buehne.classList.contains("mit-info") ? platzKarte : 0, kr = kz - hoch;
+    if (Math.abs(kr) > 0.002) { hoch += kr * (RUHIG ? 1 : 1 - Math.exp(-dt * 5)); weiter = true; } else hoch = kz;
+    ox = mitte + hoch;
     zeichne(); schilder();
     if (weiter) requestAnimationFrame(bild); else laeuft = false;
   }
@@ -409,24 +413,23 @@ requestAnimationFrame(function () { setTimeout(function () {
     if (griff) {
       var dx = e.clientX - griff.x, dy = e.clientY - griff.y; griff.weg += Math.abs(dx) + Math.abs(dy); griff.x = e.clientX; griff.y = e.clientY;
       if (griff.weg > griff.frei) drehe(-dx * 0.0085, e.pointerType === "touch" ? 0 : dy * 0.006);
-    } else if (e.pointerType === "mouse" && !flug) {
+    } else if (e.pointerType === "mouse" && !flug && !buehne.classList.contains("nah")) {
       var t = strahlAus(e); if (t !== schwebt) { schwebt = t; canvas.style.cursor = t ? "pointer" : ""; anstossen(); }
     }
   });
-  canvas.addEventListener("pointerup", function (e) { var g = griff; griff = null; canvas.classList.remove("greift"); if (g && g.weg <= g.frei && g.teil && g.teil === strahlAus(e)) knoepfe[g.teil].dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window, ctrlKey: e.ctrlKey, metaKey: e.metaKey, shiftKey: e.shiftKey, altKey: e.altKey })); });
+  canvas.addEventListener("pointerup", function (e) { var g = griff; griff = null; canvas.classList.remove("greift"); if (g && g.weg <= g.frei && g.teil && g.teil === strahlAus(e)) knoepfe[g.teil].dispatchEvent(new MouseEvent("click", { detail: 1, bubbles: true, cancelable: true, view: window, ctrlKey: e.ctrlKey, metaKey: e.metaKey, shiftKey: e.shiftKey, altKey: e.altKey })); });
   canvas.addEventListener("pointercancel", function () { griff = null; canvas.classList.remove("greift"); });
   canvas.addEventListener("pointerleave", function () { if (schwebt) { schwebt = ""; canvas.style.cursor = ""; anstossen(); } });
-  buehne.addEventListener("zeigen", function (e) { gewaehlt = e.detail; if (bereit) anstossen(); });
-  buehne.addEventListener("teil", function (e) { gewaehlt = e.detail; if (bereit) fliege(ANSICHT[gewaehlt]); });
+  buehne.addEventListener("teil", function (e) { gewaehlt = e.detail; schwebt = ""; canvas.style.cursor = ""; if (bereit) fliege(ANSICHT[gewaehlt]); });
+  buehne.addEventListener("ganz", function () { gewaehlt = box.dataset.start; if (bereit) fliege(GANZ); });
   /* Tastatur: ein verdecktes Schild kommt wieder zum Vorschein, wenn das ganze Haus zu sehen ist */
   Object.keys(knoepfe).forEach(function (id) { knoepfe[id].addEventListener("focus", function () { if (bereit && knoepfe[id].classList.contains("verdeckt")) fliege(GANZ, 400); }); });
-  window.addEventListener("pageshow", function (e) { if (e.persisted && bereit) fliege(GANZ, 1); });
 
   var steuer = document.createElement("div"); steuer.className = "steuer";
   var knopf = function (text, name, tun) { var b = document.createElement("button"); b.type = "button"; b.innerHTML = text; if (name) b.setAttribute("aria-label", name); b.addEventListener("click", tun); steuer.appendChild(b); return b; };
   var pfeil = function (d) { return '<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
   knopf(pfeil("M4 9c2-4 12-4 14 1s-6 7-10 5M4 4v5h5"), "Haus nach links drehen", function () { drehe(-Math.PI / 4, 0); });
-  var knopfGanz = knopf("Ganzes Haus", "", function () { fliege(GANZ); });
+  var knopfGanz = knopf("Ganzes Haus", "", function () { if (buehne.classList.contains("mit-info")) buehne.dispatchEvent(new CustomEvent("ganz")); else fliege(GANZ); });
   knopf(pfeil("M18 9C16 5 6 5 4 10s6 7 10 5M18 4v5h-5"), "Haus nach rechts drehen", function () { drehe(Math.PI / 4, 0); });
   knopfGanz.hidden = true;
 
@@ -438,21 +441,22 @@ requestAnimationFrame(function () { setTimeout(function () {
     bx = z.width; by = z.height;
     links = breit ? -24 : b.left - z.left; oben = breit ? b.top - z.top : -34;
     breite = b.right - z.left - links; hoehe = by - oben; unten = breit ? 70 : 12; /* Platz für die Drehknöpfe, auf dem Handy stehen sie unter dem Bild */
-    ox = 2 * (bx / 2 - links) / breite - 1; oy = 1 - 2 * (by / 2 - oben) / hoehe;
+    mitte = 2 * (bx / 2 - links) / breite - 1; platzKarte = window.matchMedia("(min-width: 1200px)").matches ? 0.42 * Math.min(336, bx * 0.62) / breite * 2 : 0; ox = mitte + hoch; oy = 1 - 2 * (by / 2 - oben) / hoehe;
     canvas.style.cssText += ";left:" + links + "px;top:" + oben + "px;width:" + breite + "px;height:" + hoehe + "px";
     var dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.round(breite * dpr), h = Math.round(hoehe * dpr);
     /* Neue Größe leert die Zeichenfläche, deshalb sofort neu zeichnen und nicht erst im nächsten Bild */
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     zeichne(); schilder();
   }
-  hi[1] = 1; bereit = true; canvas.setAttribute("aria-hidden", "true");
+  gewaehlt = box.dataset.start; if (gewaehlt) hi[TEILE.indexOf(gewaehlt)] = 1; bereit = true; canvas.setAttribute("aria-hidden", "true");
   box.insertBefore(canvas, box.querySelector(".punkt")); box.appendChild(steuer);
   box.setAttribute("aria-label", "Drehbares 3D-Haus: Bauteil auswählen");
   messen();
   if (window.ResizeObserver) new ResizeObserver(messen).observe(box); else window.addEventListener("resize", messen);
   /* Das Standbild erst ausblenden, wenn das Modell sicher auf dem Bildschirm steht */
   requestAnimationFrame(function () { requestAnimationFrame(function () { if (bereit) buehne.classList.add("drei-d"); }); });
-  gewaehlt = box.querySelector(".punkt.an").dataset.teil; anstossen();
+  /* Schon vor dem Start angetippt: jetzt hinfahren */
+  if (buehne.classList.contains("mit-info")) { gewaehlt = box.querySelector(".punkt.an").dataset.teil; fliege(ANSICHT[gewaehlt]); }
   canvas.addEventListener("webglcontextlost", function () {
     bereit = false; canvas.remove(); steuer.remove(); nurBild();
     Object.keys(knoepfe).forEach(function (k) { knoepfe[k].classList.remove("verdeckt"); knoepfe[k].style.cssText = platz[k]; });

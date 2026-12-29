@@ -29,50 +29,43 @@
     unter.parentNode.addEventListener("keydown", function (e) { if (e.key === "Escape" && unter.getAttribute("aria-expanded") === "true") { e.stopPropagation(); klappe(false); unter.focus(); } });
   }
 
-  /* 3D-Haus: Darüberfahren zeigt die Erklärung, ein Klick fährt zum Bauteil und öffnet dann seine Seite */
+  /* 3D-Haus: Ein Klick fährt zum Bauteil und zeigt eine kurze Info. Erst der Knopf darin öffnet die Seite */
   var buehne = $(".buehne");
   if (buehne) {
-    var erklaere = function (id) {
-      $$(".punkt", buehne).forEach(function (b) { b.classList.toggle("an", b.dataset.teil === id); });
-      $$(".erklaerung", buehne).forEach(function (p) { p.hidden = p.dataset.teil !== id; });
-      buehne.dispatchEvent(new CustomEvent("zeigen", { detail: id }));
-    };
-    $$(".punkt", buehne).forEach(function (el) {
-      el.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") erklaere(el.dataset.teil); });
-      el.addEventListener("focus", function () { erklaere(el.dataset.teil); });
-      el.addEventListener("click", function (e) {
+    var box = $(".zeichnung", buehne), info = $(".info", buehne), punkte = $$(".punkt", buehne);
+    var markiere = function (id) { punkte.forEach(function (p) { p.classList.toggle("an", p.dataset.teil === id); p.setAttribute("aria-expanded", String(!info.hidden && p.dataset.teil === id)); }); };
+    /* Führen zwei Bauteile auf dieselbe Seite, sagt die Adresse, von welchem man kommt: #haus-fenster */
+    var ziel = punkte.filter(function (p) { return p.hash && "#" + p.id === location.hash && p.pathname === location.pathname; })[0];
+    if (ziel) {
+      box.dataset.start = ziel.dataset.teil;
+      punkte.forEach(function (p) { p.classList.toggle("hier", p === ziel); if (p === ziel) p.setAttribute("aria-current", "true"); else p.removeAttribute("aria-current"); });
+    }
+    punkte.forEach(function (p) {
+      p.setAttribute("role", "button"); p.setAttribute("aria-controls", "haus-info");
+      p.addEventListener("keydown", function (e) { if (e.key === " ") { e.preventDefault(); p.click(); } });
+      p.addEventListener("click", function (e) {
         if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-        erklaere(el.dataset.teil);
-        if (!buehne.classList.contains("drei-d") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         e.preventDefault();
-        buehne.dispatchEvent(new CustomEvent("teil", { detail: el.dataset.teil }));
-        clearTimeout(buehne.reise);
-        buehne.reise = setTimeout(function () { location.href = el.href; }, 900);
+        var id = p.dataset.teil;
+        info.hidden = false; buehne.classList.add("mit-info");
+        $$("[data-teil]", info).forEach(function (t) { t.hidden = t.dataset.teil !== id; });
+        markiere(id);
+        buehne.dispatchEvent(new CustomEvent("teil", { detail: id }));
+        if (!e.detail) info.focus({ preventScroll: true }); /* Tastatur: gleich weiter zum Knopf in der Info */
+        info.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       });
     });
-    /* Wer während der Fahrt weiterdreht, etwas anderes antippt oder Escape drückt, bleibt auf der Startseite */
-    var halt = function () { clearTimeout(buehne.reise); };
-    buehne.addEventListener("pointerdown", halt, true); buehne.addEventListener("click", function (e) { if (e.target.tagName !== "CANVAS") halt(); }, true); /* auf dem Modell folgt nach dem Loslassen noch ein eigener Klick */
-    addEventListener("keydown", function (e) { if (e.key === "Escape") halt(); }); addEventListener("pagehide", halt);
-  }
-
-  /* Haus auf den Unterseiten: Adresse mit #haus-fenster markiert dieses Bauteil */
-  var navi = $(".haus");
-  if (navi) {
-    var standort = function () {
-      var hier = $$(".punkt", navi).filter(function (p) { return p.pathname === location.pathname; }), bild = $("img", navi);
-      var ziel = hier.filter(function (p) { return p.hash === location.hash; })[0];
-      if (!ziel || ziel.classList.contains("an")) return;
-      $$(".punkt", navi).forEach(function (p) { p.classList.toggle("an", p === ziel); if (p === ziel) p.setAttribute("aria-current", "true"); else p.removeAttribute("aria-current"); });
-      ["srcset", "src"].forEach(function (a) { bild[a] = bild.getAttribute(a).replace(/haus-[a-z]+/g, "haus-" + ziel.dataset.teil); });
+    var schliesse = function (e) {
+      if (info.hidden) return;
+      var offen = punkte.filter(function (p) { return p.classList.contains("an"); })[0], fokus = info.contains(document.activeElement);
+      info.hidden = true; buehne.classList.remove("mit-info"); markiere(box.dataset.start);
+      if (e !== "ganz") buehne.dispatchEvent(new CustomEvent("ganz"));
+      if (fokus && offen) offen.focus({ preventScroll: true });
     };
-    /* Führt ein Schild auf dieselbe Seite, wechselt nur die Markierung, ohne Sprung und ohne neues Laden */
-    navi.addEventListener("click", function (e) {
-      var a = e.target.closest(".punkt");
-      if (!a || a.pathname !== location.pathname || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-      e.preventDefault(); history.replaceState(null, "", a.href); standort();
-    });
-    standort(); addEventListener("hashchange", standort);
+    $(".info-zu", info).addEventListener("click", schliesse);
+    buehne.addEventListener("ganz", function () { schliesse("ganz"); });
+    buehne.addEventListener("keydown", function (e) { if (e.key === "Escape") schliesse(); });
+    markiere(box.dataset.start);
   }
 
   /* Straße durch die Jahrzehnte: ein Zeitraum sichtbar, Wahl per Haus oder Baujahr */

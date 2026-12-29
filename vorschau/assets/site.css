@@ -52,7 +52,7 @@ a { color: var(--tanne); text-underline-offset: 0.2em; text-decoration-thickness
 a:hover { text-decoration-thickness: 2px; }
 button, select, input { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--kalt); outline-offset: 3px; }
-.dunkel :focus-visible, .erd :focus-visible { outline-color: var(--warm); }
+.dunkel :focus-visible { outline-color: var(--warm); }
 .innen { width: 100%; max-width: calc(var(--breite) + 2 * var(--rand)); margin-inline: auto; padding-inline: var(--rand); }
 .abschnitt { padding-block: clamp(3.4rem, 7vw, 6.5rem); }
 .nebel { background: var(--nebel); }
@@ -111,16 +111,11 @@ button, select, input { font: inherit; color: inherit; }
 .buehne::after { content: ""; position: absolute; inset: auto 0 0; height: calc(var(--tiefe) + var(--feld)); background: var(--erde); }
 .buehne { --feld: 11.6rem; }
 .buehne .innen { position: relative; z-index: 1; }
-.erd { height: var(--feld); color: var(--weiss); padding-top: 0.4rem; }
-.erd h2 { font-size: 1.4rem; margin-bottom: 0.35rem; }
-.erd p { font-size: 1.02rem; line-height: 1.5; color: var(--auf-dunkel); max-width: 52ch; }
-.erd a { display: inline-block; color: var(--warm); font-weight: 600; margin-top: 0.4rem; padding-block: 0.2rem; }
 @media (min-width: 900px) {
   .buehne { --w: min(50vw, 610px); --feld: 1.6rem; }
   .buehne .innen { display: grid; grid-template-columns: minmax(0, 1fr) var(--w); column-gap: 2.5rem; padding-bottom: var(--feld); }
   .buehne-text { align-content: center; padding-block: 2.5rem calc(var(--tiefe) + 1.5rem); }
   .zeichnung { align-self: end; margin-top: 1rem; }
-  .erd { position: absolute; left: var(--rand); bottom: 0; width: calc(100% - var(--w) - 2 * var(--rand) - 2.5rem); height: calc(var(--tiefe) + var(--feld)); padding-top: 1.1rem; }
 }
 .punkt { position: absolute; transform: translate(-50%, -50%); min-height: 2.75rem; padding: 0; background: none; border: 0; cursor: pointer; }
 .punkt span { display: block; background: var(--weiss); border: 1.5px solid var(--tanne); border-radius: 99px; padding: 0.12rem 0.75rem; font-size: 0.94rem; font-weight: 600; white-space: nowrap; transition: background 0.2s; }
@@ -225,17 +220,6 @@ input[type="range"] { width: 100%; height: 2.75rem; margin: 0; accent-color: var
 .seitenkopf .innen { display: grid; gap: 1.5rem 3rem; padding-block: clamp(2.2rem, 5vw, 4.2rem); }
 .seitenkopf .text { display: grid; gap: 1.1rem; align-content: center; justify-items: start; }
 .seitenkopf h1 { font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.5rem); }
-.seitenkopf.mit-haus .innen { padding-bottom: 0; }
-/* --boden: Höhe des dunklen Streifens, das Haus steht darin wie auf der Startseite */
-.seitenkopf.mit-haus { --w: min(70vw, 380px); --boden: calc(var(--w) * 0.27 + 1.2rem); background: linear-gradient(to top, var(--erde) var(--boden), var(--nebel) 0); }
-.haus { width: var(--w); justify-self: center; padding-bottom: 1.2rem; }
-.haus img { width: 100%; height: auto; }
-.seitenkopf.mit-haus .text { padding-bottom: 0.5rem; }
-@media (min-width: 900px) {
-  .seitenkopf.mit-haus .innen { grid-template-columns: 1fr var(--w); }
-  .seitenkopf.mit-haus .text { padding-bottom: calc(var(--boden) + 2rem); }
-  .haus { align-self: end; }
-}
 .punkte { display: grid; }
 .punkte li { padding-block: 1.1rem; border-top: 1px solid var(--linie); display: grid; gap: 0.25rem; }
 .nebel .punkte li { border-color: var(--linie); }
@@ -385,7 +369,6 @@ h1, h2, h3 { letter-spacing: 0; }
 @media (min-width: 900px) {
   .spalten { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
   .spalten li { border-top: 3px solid var(--tanne); align-content: start; }
-  .seitenkopf.mit-haus { --w: min(42vw, 500px); }
 }
 .lesespalten > .einleitung { color: var(--tinte); font-size: 1.25rem; max-width: 44rem; }
 .artikel > h2:first-child { margin-top: 0; }
@@ -411,7 +394,7 @@ h1, h2, h3 { letter-spacing: 0; }
 .standbild { position: absolute; inset: -34px -50vw 0; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(#0000, #000 2.2rem); mask-image: linear-gradient(#0000, #000 2.2rem); }
 .standbild div { position: absolute; inset: 34px 50vw 0; }
 .standbild img { position: absolute; max-width: none; }
-.standbild img, .haus img { background: 0 0 / 100% 100% no-repeat; }
+.standbild img { background: 0 0 / 100% 100% no-repeat; }
 .drei-d .standbild { visibility: hidden; }
 .zeichnung canvas { position: absolute; cursor: grab; -webkit-mask-image: linear-gradient(#0000, #000 2.2rem); mask-image: linear-gradient(#0000, #000 2.2rem); touch-action: pan-y; }
 .zeichnung canvas.greift { cursor: grabbing !important; }
@@ -553,12 +536,7 @@ select, input:not([type="range"]), .jahr input, .steuer button { border-width: 1
 .punkt.an span { background: var(--wahl); border-color: var(--wahl); color: var(--auf-wahl); }
 .punkt:hover span { background: var(--nebel); }
 .punkt.an:hover span { background: var(--wahl); }
-.erd { color: var(--tinte); height: auto; }
-.erd p { color: var(--text); }
-.erd a { color: var(--tanne); }
-.erd :focus-visible, .dunkel :focus-visible { outline-color: currentColor; }
 .tipp { font-weight: 400; font-size: 0.9rem; }
-.seitenkopf.mit-haus { background: var(--buehne); }
 .leistungen li, .leistungen li:last-child, .ablauf li, .spalten li, .eingaben fieldset, .punkte-haken { border-color: var(--rahmen); border-width: 1px 0 0; }
 .leistungen li:last-child { border-bottom-width: 1px; }
 .leistungen h3 { font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem); }
@@ -585,29 +563,23 @@ h1 { font-size: clamp(2.2rem, 1.5rem + 2.5vw, 3.6rem); }
 @media (max-width: 899px) { h1 { font-size: clamp(2rem, 1.3rem + 3.4vw, 2.7rem); } }
 .leistungen h3, .lesen h3 { font-size: clamp(1.3rem, 1.2rem + 0.5vw, 1.55rem); }
 
-/* Startseite: weiße Fläche, Haus groß rechts, Erklärung als Zeile darunter */
+/* Weiße Fläche, Haus groß rechts */
 .kopf { border-bottom-color: var(--linie); }
 .buehne { --feld: 0rem; }
 .buehne-text { gap: 1.5rem; }
 .buehne .einleitung { font-size: 1.16rem; max-width: 34rem; }
-.erd { border-top: 1px solid var(--rahmen); padding-block: 1.3rem 1.6rem; min-height: 13rem; }
-.erklaerung { display: grid; gap: 0.5rem; }
-.erklaerung[hidden] { display: none; }
-.erd h2 { font-size: 1.45rem; margin: 0; }
 @media (min-width: 900px) {
-  /* Auch an die Fensterhöhe angepasst, damit die Erklärung unter dem Haus ohne Scrollen zu sehen ist */
-  .buehne { --w: min(54vw, 680px, max(480px, (100svh - 21rem) * 1.185)); }
+  /* Auch an die Fensterhöhe angepasst, damit das ganze Haus ohne Scrollen zu sehen ist */
+  .buehne { --w: min(54vw, 680px, max(480px, (100svh - 14rem) * 1.185)); }
   .buehne .innen { grid-template-columns: minmax(0, 1fr) var(--w); column-gap: 1.5rem; padding-bottom: 0; }
-  .buehne-text { grid-row: 1 / span 2; padding-block: 3.5rem; align-self: center; }
-  .erd { position: static; grid-column: 2; width: auto; height: auto; min-height: 9.6rem; padding-block: 1.1rem 1.8rem; }
-  .erd a { margin: 0; justify-self: start; }
+  .buehne-text { padding-block: 3.5rem; align-self: center; }
 }
-@media (min-width: 900px) and (max-width: 1199px) { .buehne { --w: min(52vw, max(480px, (100svh - 21rem) * 1.185)); } .buehne h1 { font-size: clamp(2.35rem, 4.6vw, 3.2rem); } }
+@media (min-width: 900px) and (max-width: 1199px) { .buehne { --w: min(52vw, max(480px, (100svh - 14rem) * 1.185)); } .buehne h1 { font-size: clamp(2.35rem, 4.6vw, 3.2rem); } }
 .leistungen a { padding-block: 1.8rem; }
 .wer { line-height: 1.45; color: var(--text); }
 .wer b { color: var(--tinte); font-weight: 600; }
 /* Seitenköpfe ganz weiß */
-.pfad, .seitenkopf, .seitenkopf.mit-haus { background: var(--weiss); }
+.pfad, .seitenkopf { background: var(--weiss); }
 .dunkel .block > p, .dunkel .kopf-text > p { color: var(--auf-dunkel); }
 .dunkel .block > p b { color: var(--weiss); }
 .kruemel { background: var(--weiss); }
@@ -706,14 +678,36 @@ h1 { font-size: clamp(2.2rem, 1.5rem + 2.5vw, 3.6rem); }
 .verwaltung textarea { width: 100%; font: inherit; padding: 0.7rem 0.9rem; border: 1px solid #788780; border-radius: var(--ecke); }
 @media (max-width: 520px) { .verwaltung-form .knopf { flex: 1 1 100%; justify-content: center; } }
 
-/* Haus als Navigation: die Schilder sind Links, der Standort ist gefüllt */
 .punkt { display: grid; place-items: center; color: var(--tinte); text-decoration: none; }
-.haus > div { position: relative; }
-.haus .punkt { min-height: 2.2rem; }
-.haus .punkt span { font-size: 0.88rem; padding: 0.12rem 0.5rem; }
-.haus .tipp { position: static; margin: 0 0 0.6rem; text-align: center; font-size: 0.94rem; color: var(--schiefer, inherit); }
-.haus .punkt:focus-visible { z-index: 1; }
-.haus .punkt:target { scroll-margin-top: 100vh; }
-@media (max-width: 539px) { .haus .punkt span { padding-inline: 0.4rem; } .haus .punkt[data-teil="keller"] { margin: 0.9rem 0 0 2.4rem; } }
-@media (max-width: 359px) { .haus .punkt span { font-size: 0.8rem; } }
-@media (max-width: 899px) { .seitenkopf.mit-haus { --w: min(92vw, 480px); } }
+
+/* Infokarte zum Bauteil: auf breiten Bildschirmen im Bild unten links, sonst unter dem Haus. Sie deckt, damit der Text immer lesbar bleibt */
+.hausfeld { position: relative; min-width: 0; }
+.info { background: var(--weiss); border: 1px solid var(--rahmen); border-top: 3px solid var(--wahl); padding: 1rem 1.2rem 1.2rem; scroll-margin-block: 1rem; }
+.info[hidden], .info [hidden] { display: none; }
+.info > div { display: grid; gap: 0.5rem; justify-items: start; }
+.info p { font-size: 1rem; line-height: 1.45; color: var(--text); }
+.info .info-name { font-family: var(--titel); font-size: 1.3rem; line-height: 1.2; color: var(--tinte); padding-right: 2.5rem; }
+.info .info-hier { font-weight: 600; color: var(--tanne); }
+.info .knopf { margin-top: 0.4rem; }
+.info-zu { position: absolute; top: 0.2rem; right: 0.2rem; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; background: none; border: 0; color: var(--tinte); cursor: pointer; }
+.info-zu:hover { color: var(--tanne); }
+.punkt.hier:not(.an) span { border: 2px solid var(--wahl); }
+.punkt:target { scroll-margin-top: 100vh; }
+@media (min-width: 1200px) {
+  .info { position: absolute; z-index: 4; left: 0; bottom: 0.4rem; width: min(21rem, 62%); }
+  .mit-info .steuer { justify-content: flex-end; }
+  /* Ohne 3D fährt nichts heran, dann steht die Info unter dem Haus */
+  .nur-bild .info { position: relative; bottom: 0; width: auto; margin-bottom: 1.6rem; }
+}
+@media (max-width: 1199px) { .info { position: relative; margin-bottom: 1.6rem; } }
+
+@media (min-width: 1200px) { .mit-haus.drei-d .info { bottom: 1.9rem; } }
+
+/* Unterseiten mit Haus: Das Haus steht auf jeder Seite an derselben Stelle, nur Text und Markierung wechseln */
+.kruemel + .mit-haus .innen, .kruemel + article .mit-haus .innen { padding-block: 0; gap: 0 1.5rem; }
+.mit-haus h1 { font-size: clamp(2rem, 1.3rem + 2.3vw, 3.1rem); }
+@media (min-width: 900px) {
+  .mit-haus { --w: min(50vw, 600px, max(440px, (100svh - 16rem) * 1.185)); }
+  .mit-haus .buehne-text { align-self: start; align-content: start; padding-block: 1.6rem 2.5rem; }
+  .mit-haus .zeichnung { align-self: start; margin-block: 2.2rem 1.5rem; }
+}
