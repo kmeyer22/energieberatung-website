@@ -13,8 +13,8 @@ requestAnimationFrame(function () { setTimeout(function () {
     var zeigen = function (id) { standbild.removeAttribute("srcset"); standbild.src = standbild.dataset.ordner + "haus-" + id + ".webp"; };
     buehne.classList.remove("drei-d", "nah"); buehne.classList.add("nur-bild");
     tipp.textContent = "Bauteil auswählen und mehr erfahren";
-    buehne.addEventListener("teil", function (e) { zeigen(e.detail); });
-    var an = box.querySelector('.punkt[aria-pressed="true"]').dataset.teil; if (an !== "dach") zeigen(an);
+    buehne.addEventListener("zeigen", function (e) { zeigen(e.detail); });
+    var an = box.querySelector('.punkt.an').dataset.teil; if (an !== "dach") zeigen(an);
   }
   var canvas = document.createElement("canvas");
   var gl = canvas.getContext("webgl2", { antialias: true, alpha: true, premultipliedAlpha: true });
@@ -404,19 +404,23 @@ requestAnimationFrame(function () { setTimeout(function () {
     soll.yaw += dy; soll.pitch = Math.min(1.25, Math.max(0.02, soll.pitch + dp)); anstossen();
   }
   var griff = null;
-  canvas.addEventListener("pointerdown", function (e) { if (e.button) return; griff = { x: e.clientX, y: e.clientY, weg: 0 }; canvas.setPointerCapture(e.pointerId); canvas.classList.add("greift"); });
+  canvas.addEventListener("pointerdown", function (e) { if (e.button) return; griff = { x: e.clientX, y: e.clientY, weg: 0, frei: e.pointerType === "touch" ? 12 : 5, teil: strahlAus(e) }; canvas.setPointerCapture(e.pointerId); canvas.classList.add("greift"); });
   canvas.addEventListener("pointermove", function (e) {
     if (griff) {
       var dx = e.clientX - griff.x, dy = e.clientY - griff.y; griff.weg += Math.abs(dx) + Math.abs(dy); griff.x = e.clientX; griff.y = e.clientY;
-      if (griff.weg > 5) drehe(-dx * 0.0085, e.pointerType === "touch" ? 0 : dy * 0.006);
+      if (griff.weg > griff.frei) drehe(-dx * 0.0085, e.pointerType === "touch" ? 0 : dy * 0.006);
     } else if (e.pointerType === "mouse" && !flug) {
       var t = strahlAus(e); if (t !== schwebt) { schwebt = t; canvas.style.cursor = t ? "pointer" : ""; anstossen(); }
     }
   });
-  canvas.addEventListener("pointerup", function (e) { var g = griff; griff = null; canvas.classList.remove("greift"); if (g && g.weg <= 5) { var t = strahlAus(e); if (t) knoepfe[t].click(); } });
+  canvas.addEventListener("pointerup", function (e) { var g = griff; griff = null; canvas.classList.remove("greift"); if (g && g.weg <= g.frei && g.teil && g.teil === strahlAus(e)) knoepfe[g.teil].dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window, ctrlKey: e.ctrlKey, metaKey: e.metaKey, shiftKey: e.shiftKey, altKey: e.altKey })); });
   canvas.addEventListener("pointercancel", function () { griff = null; canvas.classList.remove("greift"); });
   canvas.addEventListener("pointerleave", function () { if (schwebt) { schwebt = ""; canvas.style.cursor = ""; anstossen(); } });
+  buehne.addEventListener("zeigen", function (e) { gewaehlt = e.detail; if (bereit) anstossen(); });
   buehne.addEventListener("teil", function (e) { gewaehlt = e.detail; if (bereit) fliege(ANSICHT[gewaehlt]); });
+  /* Tastatur: ein verdecktes Schild kommt wieder zum Vorschein, wenn das ganze Haus zu sehen ist */
+  Object.keys(knoepfe).forEach(function (id) { knoepfe[id].addEventListener("focus", function () { if (bereit && knoepfe[id].classList.contains("verdeckt")) fliege(GANZ, 400); }); });
+  window.addEventListener("pageshow", function (e) { if (e.persisted && bereit) fliege(GANZ, 1); });
 
   var steuer = document.createElement("div"); steuer.className = "steuer";
   var knopf = function (text, name, tun) { var b = document.createElement("button"); b.type = "button"; b.innerHTML = text; if (name) b.setAttribute("aria-label", name); b.addEventListener("click", tun); steuer.appendChild(b); return b; };
@@ -448,9 +452,7 @@ requestAnimationFrame(function () { setTimeout(function () {
   if (window.ResizeObserver) new ResizeObserver(messen).observe(box); else window.addEventListener("resize", messen);
   /* Das Standbild erst ausblenden, wenn das Modell sicher auf dem Bildschirm steht */
   requestAnimationFrame(function () { requestAnimationFrame(function () { if (bereit) buehne.classList.add("drei-d"); }); });
-  /* Schon vor dem Start angetippt: jetzt hinfliegen */
-  var an = box.querySelector('.punkt[aria-pressed="true"]').dataset.teil;
-  if (an !== "dach") { gewaehlt = an; fliege(ANSICHT[an]); }
+  gewaehlt = box.querySelector(".punkt.an").dataset.teil; anstossen();
   canvas.addEventListener("webglcontextlost", function () {
     bereit = false; canvas.remove(); steuer.remove(); nurBild();
     Object.keys(knoepfe).forEach(function (k) { knoepfe[k].classList.remove("verdeckt"); knoepfe[k].style.cssText = platz[k]; });

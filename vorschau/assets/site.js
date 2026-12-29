@@ -1,4 +1,4 @@
-/* Energy-Solution – kleine Helfer, keine Abhängigkeiten. Einzige Verbindung nach außen: der Terminkalender, nach einem Klick */
+/* Energy-Solution – kleine Helfer, keine Abhängigkeiten, keine Datenübertragung */
 (function () {
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -29,17 +29,50 @@
     unter.parentNode.addEventListener("keydown", function (e) { if (e.key === "Escape" && unter.getAttribute("aria-expanded") === "true") { e.stopPropagation(); klappe(false); unter.focus(); } });
   }
 
-  /* 3D-Haus: Bauteil antippen, Erklärung lesen */
+  /* 3D-Haus: Darüberfahren zeigt die Erklärung, ein Klick fährt zum Bauteil und öffnet dann seine Seite */
   var buehne = $(".buehne");
   if (buehne) {
-    var waehle = function (id) {
-      $$(".punkt", buehne).forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.teil === id)); });
+    var erklaere = function (id) {
+      $$(".punkt", buehne).forEach(function (b) { b.classList.toggle("an", b.dataset.teil === id); });
       $$(".erklaerung", buehne).forEach(function (p) { p.hidden = p.dataset.teil !== id; });
-      buehne.dispatchEvent(new CustomEvent("teil", { detail: id }));
+      buehne.dispatchEvent(new CustomEvent("zeigen", { detail: id }));
     };
     $$(".punkt", buehne).forEach(function (el) {
-      el.addEventListener("click", function () { waehle(el.dataset.teil); });
+      el.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") erklaere(el.dataset.teil); });
+      el.addEventListener("focus", function () { erklaere(el.dataset.teil); });
+      el.addEventListener("click", function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        erklaere(el.dataset.teil);
+        if (!buehne.classList.contains("drei-d") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        e.preventDefault();
+        buehne.dispatchEvent(new CustomEvent("teil", { detail: el.dataset.teil }));
+        clearTimeout(buehne.reise);
+        buehne.reise = setTimeout(function () { location.href = el.href; }, 900);
+      });
     });
+    /* Wer während der Fahrt weiterdreht, etwas anderes antippt oder Escape drückt, bleibt auf der Startseite */
+    var halt = function () { clearTimeout(buehne.reise); };
+    buehne.addEventListener("pointerdown", halt, true); buehne.addEventListener("click", function (e) { if (e.target.tagName !== "CANVAS") halt(); }, true); /* auf dem Modell folgt nach dem Loslassen noch ein eigener Klick */
+    addEventListener("keydown", function (e) { if (e.key === "Escape") halt(); }); addEventListener("pagehide", halt);
+  }
+
+  /* Haus auf den Unterseiten: Adresse mit #haus-fenster markiert dieses Bauteil */
+  var navi = $(".haus");
+  if (navi) {
+    var standort = function () {
+      var hier = $$(".punkt", navi).filter(function (p) { return p.pathname === location.pathname; }), bild = $("img", navi);
+      var ziel = hier.filter(function (p) { return p.hash === location.hash; })[0];
+      if (!ziel || ziel.classList.contains("an")) return;
+      $$(".punkt", navi).forEach(function (p) { p.classList.toggle("an", p === ziel); if (p === ziel) p.setAttribute("aria-current", "true"); else p.removeAttribute("aria-current"); });
+      ["srcset", "src"].forEach(function (a) { bild[a] = bild.getAttribute(a).replace(/haus-[a-z]+/g, "haus-" + ziel.dataset.teil); });
+    };
+    /* Führt ein Schild auf dieselbe Seite, wechselt nur die Markierung, ohne Sprung und ohne neues Laden */
+    navi.addEventListener("click", function (e) {
+      var a = e.target.closest(".punkt");
+      if (!a || a.pathname !== location.pathname || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault(); history.replaceState(null, "", a.href); standort();
+    });
+    standort(); addEventListener("hashchange", standort);
   }
 
   /* Straße durch die Jahrzehnte: ein Zeitraum sichtbar, Wahl per Haus oder Baujahr */
@@ -158,20 +191,4 @@
     zaehle();
   }
 
-  /* Terminkalender: wird erst nach dem Klick beim Anbieter geladen */
-  var kalender = $("#kalender");
-  if (kalender) {
-    var laden = $("button", kalender), stand = $("[role='status']", kalender);
-    laden.hidden = false;
-    laden.addEventListener("click", function () {
-      var rahmen = document.createElement("iframe");
-      rahmen.title = "Terminkalender von meetergo";
-      rahmen.src = kalender.dataset.buchung;
-      // Kein „geladen“ melden: Der Browser meldet das auch, wenn der Anbieter nicht erreichbar ist
-      stand.textContent = "Der Kalender erscheint hier. Das kann einen Moment dauern.";
-      stand.after(rahmen);
-      stand.focus();
-      laden.remove();
-    });
-  }
 })();

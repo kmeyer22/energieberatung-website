@@ -125,7 +125,7 @@ button, select, input { font: inherit; color: inherit; }
 .punkt { position: absolute; transform: translate(-50%, -50%); min-height: 2.75rem; padding: 0; background: none; border: 0; cursor: pointer; }
 .punkt span { display: block; background: var(--weiss); border: 1.5px solid var(--tanne); border-radius: 99px; padding: 0.12rem 0.75rem; font-size: 0.94rem; font-weight: 600; white-space: nowrap; transition: background 0.2s; }
 .punkt:hover span { background: var(--warm-hell); }
-.punkt[aria-pressed="true"] span { background: var(--warm); border-color: var(--tinte); }
+.punkt.an span { background: var(--warm); border-color: var(--tinte); }
 @media (max-width: 480px) { .punkt span { font-size: 0.84rem; padding-inline: 0.55rem; } }
 
 @media (min-width: 900px) and (max-width: 1199px) { .buehne { --feld: 4.6rem; } }
@@ -546,13 +546,13 @@ h3 { font-size: 1.2rem; line-height: 1.3; }
 .menue a, .unter > button { font-size: 1rem; }
 .menue .knopf { border-width: 1px; min-height: 2.7rem; }
 .menue-knopf { border-width: 1px; border-radius: var(--ecke); }
-select, input:not([type="range"]), .jahr input, .steuer button { border-width: 1px; border-radius: var(--ecke); border-color: var(--rahmen); }
+select, input:not([type="range"]), .jahr input, .steuer button { border-width: 1px; border-radius: var(--ecke); border-color: #788780; }
 .buehne { background: var(--buehne); }
 .buehne::after { content: none; }
 .punkt span { border: 1px solid var(--rahmen); border-radius: var(--ecke); padding: 0.16rem 0.7rem; font-size: 0.88rem; font-weight: 500; color: var(--tinte); }
-.punkt[aria-pressed="true"] span { background: var(--wahl); border-color: var(--wahl); color: var(--auf-wahl); }
+.punkt.an span { background: var(--wahl); border-color: var(--wahl); color: var(--auf-wahl); }
 .punkt:hover span { background: var(--nebel); }
-.punkt[aria-pressed="true"]:hover span { background: var(--wahl); }
+.punkt.an:hover span { background: var(--wahl); }
 .erd { color: var(--tinte); height: auto; }
 .erd p { color: var(--text); }
 .erd a { color: var(--tanne); }
@@ -665,13 +665,55 @@ h1 { font-size: clamp(2.2rem, 1.5rem + 2.5vw, 3.6rem); }
 .eingaben input, .eingaben select { scroll-margin-block: 6rem 7rem; }
 .ausgabe .summe dd { white-space: nowrap; }
 
-/* Kontakt: Terminkalender. Der Rahmen des Anbieters ist weiß, deshalb steht er auf getönter Fläche */
+/* Kontakt: Terminanfrage */
 .ablauf.untereinander { grid-template-columns: 1fr; align-content: start; }
-.kalender { background: var(--nebel); border: 1px solid var(--rahmen); padding: clamp(1.2rem, 3vw, 2rem); display: grid; gap: 1.1rem; justify-items: start; align-content: start; align-self: start; min-width: 0; }
-.kalender .knopf[hidden] { display: none; }
 .zwei > .block + .block { margin-top: 0; }
-.kalender [role="status"]:empty { display: none; }
-.kalender iframe { width: 100%; height: 800px; border: 0; background: var(--weiss); }
-/* meetergo braucht mindestens 280 px Breite: auf dem Handy reicht der Kalender bis an den Bildschirmrand */
-@media (max-width: 639px) { .kalender iframe { width: 100vw; margin-inline: calc(50% - 50vw); } }
-@media (min-width: 900px) { .kalender iframe { height: 700px; } }
+.kalender { background: var(--nebel); border: 1px solid var(--rahmen); padding: clamp(1.1rem, 3vw, 2rem); display: grid; gap: 1.1rem; align-content: start; align-self: start; min-width: 0; }
+.kalender form { display: grid; gap: 1.8rem; }
+.kalender form[hidden], .kalender [hidden] { display: none; }
+.kalender fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 0.9rem; }
+.kalender legend { font: var(--fett) 1.15rem/1.3 var(--titel); padding: 0; margin-bottom: 0.7rem; }
+.kalender .angaben { gap: 1.1rem; border-top: 1px solid var(--rahmen); padding-top: 1.4rem; }
+.kalender .angaben legend { float: left; width: 100%; margin-bottom: 0; }
+.kalender input, .kalender select { background: var(--weiss); }
+.blaettern { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.blaettern p { font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }
+.blaettern button { width: 2.75rem; height: 2.75rem; flex: none; display: grid; place-items: center; background: var(--weiss); color: var(--tanne); border: 1px solid var(--rahmen); border-radius: var(--ecke); cursor: pointer; }
+.blaettern button:hover { background: var(--warm-hell); }
+.blaettern button:disabled { color: var(--rahmen); background: none; border-color: var(--linie); cursor: default; }
+.kalender .raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.4rem, 1fr)); gap: 0.5rem; }
+.wahl { position: relative; display: block; cursor: pointer; }
+.kalender .wahl input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.wahl span { display: grid; place-items: center; min-height: 2.75rem; padding: 0.3rem 0.4rem; background: var(--weiss); border: 1px solid var(--rahmen); border-radius: var(--ecke); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wahl:hover span { background: var(--warm-hell); }
+.wahl input:checked + span { background: var(--tanne); border-color: var(--tanne); color: var(--weiss); }
+.wahl input:focus-visible + span { outline: 3px solid var(--tanne); outline-offset: 2px; }
+.wahl:has(:disabled) { cursor: default; }
+.wahl input:disabled + span { background: none; border-color: var(--linie); color: var(--text); text-decoration: line-through; font-weight: 400; }
+.fehler { color: #9b2c1c; font-weight: 600; font-size: 0.98rem; }
+.kalender [aria-invalid="true"]:not([type="radio"]) { border-color: #9b2c1c; box-shadow: 0 0 0 1px #9b2c1c; }
+.stand:focus { outline: none; }
+.stand.fertig { font-weight: 600; border-left: 4px solid var(--tanne); padding-left: 1rem; }
+.falle { position: absolute; left: -9999px; }
+
+/* Seite für Zusage und Absage (termine/antwort.php) */
+.wunsch { border-left: 4px solid var(--tanne); padding-left: 0.9rem; } .wunsch b { display: inline-block; }
+.verwaltung { max-width: 44rem; display: grid; gap: 1.6rem; }
+.verwaltung h1 { font-size: clamp(1.7rem, 1.3rem + 2vw, 2.4rem); }
+.verwaltung .meldung { border-left: 4px solid var(--tanne); background: var(--nebel); padding: 0.8rem 1rem; font-weight: 600; }
+.verwaltung .warnung { border-color: var(--warm); background: var(--warm-hell); }
+.verwaltung-form { display: grid; gap: 1.2rem; }
+.verwaltung textarea { width: 100%; font: inherit; padding: 0.7rem 0.9rem; border: 1px solid #788780; border-radius: var(--ecke); }
+@media (max-width: 520px) { .verwaltung-form .knopf { flex: 1 1 100%; justify-content: center; } }
+
+/* Haus als Navigation: die Schilder sind Links, der Standort ist gefüllt */
+.punkt { display: grid; place-items: center; color: var(--tinte); text-decoration: none; }
+.haus > div { position: relative; }
+.haus .punkt { min-height: 2.2rem; }
+.haus .punkt span { font-size: 0.88rem; padding: 0.12rem 0.5rem; }
+.haus .tipp { position: static; margin: 0 0 0.6rem; text-align: center; font-size: 0.94rem; color: var(--schiefer, inherit); }
+.haus .punkt:focus-visible { z-index: 1; }
+.haus .punkt:target { scroll-margin-top: 100vh; }
+@media (max-width: 539px) { .haus .punkt span { padding-inline: 0.4rem; } .haus .punkt[data-teil="keller"] { margin: 0.9rem 0 0 2.4rem; } }
+@media (max-width: 359px) { .haus .punkt span { font-size: 0.8rem; } }
+@media (max-width: 899px) { .seitenkopf.mit-haus { --w: min(92vw, 480px); } }
