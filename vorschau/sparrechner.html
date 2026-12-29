@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="assets/site.css">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script src="assets/site.js" defer></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://kmeyer22.github.io/energieberatung-website/"},{"@type":"ListItem","position":2,"name":"Preise und Förderung","item":"https://kmeyer22.github.io/energieberatung-website/preise.html"},{"@type":"ListItem","position":3,"name":"Sparrechner"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://kmeyer22.github.io/energieberatung-website/"},{"@type":"ListItem","position":2,"name":"Rechner","item":"https://kmeyer22.github.io/energieberatung-website/rechner.html"},{"@type":"ListItem","position":3,"name":"Dämmung und Wärmepumpe"}]}]}</script>
 </head>
 <body>
 <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
@@ -27,8 +27,9 @@
     <a class="marke" href="index.html"><svg width="40" height="40" viewBox="1 1 32 32" fill="none" stroke="#194d3c" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3 14.5 17 4l14 10.5"/><path d="M8 16v13.5h18M8 22.7h13.5M8 16h18"/></svg><span><b>Energy-Solution</b><span>Kevin Meyer, Energieberatung</span></span></a>
     <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="menue">Menü</button>
     <nav aria-label="Hauptmenü"><ul class="menue" id="menue">
-      <li class="unter"><button type="button" aria-expanded="false" aria-controls="untermenue">Leistungen</button><ul id="untermenue"><li><a href="leistungen/sanierungsfahrplan.html">Sanierungsfahrplan</a></li><li><a href="leistungen/waermepumpe.html">Wärmepumpen-Check</a></li><li><a href="leistungen/photovoltaik.html">Photovoltaik und Speicher</a></li><li><a href="leistungen/energieausweis.html">Energieausweis</a></li></ul></li>
-      <li><a href="preise.html" aria-current="true">Preise und Förderung</a></li>
+      <li class="unter"><button type="button" aria-expanded="false" aria-controls="untermenue">Leistungen</button><ul id="untermenue"><li><a href="leistungen/sanierungsfahrplan.html">Sanierungsfahrplan</a></li><li><a href="leistungen/waermepumpe.html">Wärmepumpen-Check</a></li><li><a href="leistungen/photovoltaik.html">Photovoltaik und Speicher</a></li><li><a href="leistungen/elektroauto.html">Wallbox und Elektroauto</a></li><li><a href="leistungen/energieausweis.html">Energieausweis</a></li></ul></li>
+      <li><a href="rechner.html" aria-current="true">Rechner</a></li>
+      <li><a href="preise.html">Preise und Förderung</a></li>
       <li><a href="ratgeber.html">Ratgeber</a></li>
       <li><a href="ueber-mich.html">Über mich</a></li>
       <li><a class="knopf" href="kontakt.html#termin">Erstgespräch anfragen</a></li>
@@ -36,7 +37,7 @@
   </div>
 </header>
 <main id="inhalt">
-<nav class="kruemel" aria-label="Brotkrumen"><ol class="innen"><li><a href="index.html">Startseite</a></li><li><a href="preise.html">Preise und Förderung</a></li><li aria-current="page">Sparrechner</li></ol></nav>
+<nav class="kruemel" aria-label="Brotkrumen"><ol class="innen"><li><a href="index.html">Startseite</a></li><li><a href="rechner.html">Rechner</a></li><li aria-current="page">Dämmung und Wärmepumpe</li></ol></nav>
 <section class="seitenkopf"><div class="innen"><div class="text"><h1>Wann lohnt sich Ihre Sanierung?</h1><p class="einleitung">Wählen Sie, was Sie planen. Der Rechner zeigt, wie viel Energie und Geld Sie im Jahr und über die Jahre sparen und wann die Kosten wieder drin sind.</p></div></div></section>
 <section class="abschnitt nebel"><div class="innen"><form class="foerderrechner sparen" id="rechner-sparen" aria-label="Ersparnis und Amortisation einer Sanierung berechnen" data-regeln='{"h":65,"m":{"wand":{"name":"Außenwand dämmen","u":[1.4,1.4,1.4,1.4,1,0.8,0.6,0.5],"f":1,"neu":0.2,"flaeche":110,"preis":175,"von":90,"bis":260,"hilfe":"Richtwert: 150 bis 200&nbsp;€ je m² mit Gerüst und Putz. Wird die Fassade ohnehin erneuert, zählen nur etwa 90 bis 100&nbsp;€ je m² für die Dämmung."},"kern":{"name":"Hohlschicht im Mauerwerk ausblasen","u":[1.3,1.3,1.3,1.4,1,0.8,0.6,0.5],"f":1,"r":1.714285714285714,"flaeche":110,"preis":60,"von":20,"bis":150,"hilfe":"Richtwert: 40 bis 80&nbsp;€ je m². Geht nur bei zweischaligem Mauerwerk mit Hohlschicht."},"dach":{"name":"Dach von außen dämmen","u":[2.6,1.4,1.4,1.4,0.8,0.7,0.5,0.3],"f":1,"neu":0.14,"flaeche":120,"preis":320,"von":100,"bis":500,"hilfe":"Richtwert: 250 bis 390&nbsp;€ je m². Muss das Dach ohnehin neu gedeckt werden, zählen nur die Mehrkosten der Dämmung."},"decke":{"name":"Oberste Geschossdecke dämmen","u":[1,1,0.8,0.7,0.6,0.4,0.3,0.3],"f":0.8,"neu":0.14,"flaeche":80,"preis":60,"von":20,"bis":150,"zuschuss":"0","hilfe":"Richtwert: 45 bis 80&nbsp;€ je m² Material bei Eigenleistung. Zuschuss gibt es für die Ausführung mit Fachbetrieb und Experten."},"keller":{"name":"Kellerdecke dämmen","u":[1.2,1.2,1.5,1,1,0.8,0.6,0.6],"f":0.5,"neu":0.25,"flaeche":80,"preis":80,"von":20,"bis":150,"hilfe":"Richtwert: 60 bis 100&nbsp;€ je m² mit Arbeitskosten, 30 bis 70&nbsp;€ je m² nur Material."},"pumpe":{"name":"Wärmepumpe statt Gasheizung"}}}'>
     <div class="eingaben">
@@ -44,7 +45,7 @@
         <div class="feld"><label for="s-was">Was planen Sie?</label><select id="s-was"><option value="wand">Außenwand dämmen</option><option value="kern">Hohlschicht im Mauerwerk ausblasen</option><option value="dach">Dach von außen dämmen</option><option value="decke">Oberste Geschossdecke dämmen</option><option value="keller">Kellerdecke dämmen</option><option value="pumpe">Wärmepumpe statt Gasheizung</option></select></div>
         <div class="gruppe" data-fuer="huelle">
           <div class="feld"><label for="s-jahr">Baujahr, Bauteil bisher nicht gedämmt</label><select id="s-jahr"><option value="0">bis 1918</option><option value="1">1919 bis 1948</option><option value="2">1949 bis 1957</option><option value="3" selected>1958 bis 1968</option><option value="4">1969 bis 1978</option><option value="5">1979 bis 1983</option><option value="6">1984 bis 1994</option><option value="7">1995 bis 2001</option></select></div>
-          <div class="feld"><label for="s-flaeche"><span>Fläche</span><output id="s-flaeche-wert" for="s-flaeche">110 m²</output></label>
+          <div class="feld"><label for="s-flaeche"><span>Fläche</span><output id="s-flaeche-wert" for="s-flaeche">110&nbsp;m²</output></label>
         <input type="range" id="s-flaeche" min="20" max="300" step="5" value="110" data-einheit="m²" data-stellen="0"></div>
           <div class="feld"><label for="s-preis"><span>Kosten je m²</span><output id="s-preis-wert" for="s-preis">175&nbsp;€</output></label>
         <input type="range" id="s-preis" min="90" max="260" step="5" value="175" data-einheit="€" data-stellen="0" aria-describedby="s-preis-hilfe"><p class="leise" id="s-preis-hilfe">Richtwert: 150 bis 200&nbsp;€ je m² mit Gerüst und Putz. Wird die Fassade ohnehin erneuert, zählen nur etwa 90 bis 100&nbsp;€ je m² für die Dämmung.</p></div>
@@ -57,8 +58,8 @@
         <input type="range" id="s-nutzung" min="70" max="100" step="1" value="86" data-einheit="%" data-stellen="0" aria-describedby="s-nutzung-hilfe"><p class="leise" id="s-nutzung-hilfe">Der Rest geht in der Heizung verloren. 86&nbsp;% war der Mittelwert bei 60 gemessenen Gas-Brennwertheizungen. Ältere Technik lag darunter.</p></div>
           <div class="feld"><label for="s-jaz"><span>Jahresarbeitszahl der Wärmepumpe</span><output id="s-jaz-wert" for="s-jaz">3,4 </output></label>
         <input type="range" id="s-jaz" min="2.5" max="5" step="0.1" value="3.4" data-einheit="" data-stellen="1" aria-describedby="s-jaz-hilfe"><p class="leise" id="s-jaz-hilfe">So viel Wärme entsteht aus einer Einheit Strom. 3,4 ist der Mittelwert der Luft-Wärmepumpen in den Messungen des Fraunhofer ISE.</p></div>
-          <div class="feld"><label for="s-strom"><span>Strompreis für die Wärmepumpe</span><output id="s-strom-wert" for="s-strom">24,0 Cent</output></label>
-        <input type="range" id="s-strom" min="15" max="45" step="0.5" value="24" data-einheit="Cent" data-stellen="1" aria-describedby="s-strom-hilfe"><p class="leise" id="s-strom-hilfe">Im Durchschnitt 24 Cent mit eigenem Zähler und verringertem Netzentgelt (Umfrage der Verbraucherzentrale NRW, August 2025).</p></div>
+          <div class="feld"><label for="s-strom"><span>Strompreis für die Wärmepumpe</span><output id="s-strom-wert" for="s-strom">24,0&nbsp;Cent</output></label>
+        <input type="range" id="s-strom" min="15" max="45" step="0.5" value="24" data-einheit="Cent" data-stellen="1" aria-describedby="s-strom-hilfe"><p class="leise" id="s-strom-hilfe">Im Durchschnitt 24&nbsp;Cent mit eigenem Zähler und verringertem Netzentgelt (Umfrage der Verbraucherzentrale NRW, August 2025).</p></div>
           <div class="feld"><label for="s-grund"><span>Grundpreis für diesen Strom im Jahr</span><output id="s-grund-wert" for="s-grund">140&nbsp;€</output></label>
         <input type="range" id="s-grund" min="0" max="300" step="10" value="140" data-einheit="€" data-stellen="0" aria-describedby="s-grund-hilfe"><p class="leise" id="s-grund-hilfe">Im Durchschnitt 140&nbsp;€. Läuft die Wärmepumpe über den Haushaltszähler, stellen Sie 0&nbsp;€ ein.</p></div>
           <div class="feld"><label for="s-kosten"><span>Kosten der Wärmepumpe mit Einbau</span><output id="s-kosten-wert" for="s-kosten">35.000&nbsp;€</output></label>
@@ -70,25 +71,27 @@
         </div>
       </fieldset>
       <fieldset><legend>Energiepreis</legend>
-        <div class="feld"><label for="s-energie"><span>Preis für Gas oder Öl je kWh</span><output id="s-energie-wert" for="s-energie">12,2 Cent</output></label>
-        <input type="range" id="s-energie" min="6" max="30" step="0.1" value="12.2" data-einheit="Cent" data-stellen="1" aria-describedby="s-energie-hilfe"><p class="leise" id="s-energie-hilfe">12,2 Cent zahlten Neukunden 2026 im Durchschnitt für Gas, Grundpreis eingerechnet. Für eine Dämmung ist Ihr reiner Arbeitspreis genauer, denn der Grundpreis bleibt.</p></div>
+        <div class="feld"><label for="s-energie"><span>Preis für Gas oder Öl je kWh</span><output id="s-energie-wert" for="s-energie">12,2&nbsp;Cent</output></label>
+        <input type="range" id="s-energie" min="6" max="30" step="0.1" value="12.2" data-einheit="Cent" data-stellen="1" aria-describedby="s-energie-hilfe"><p class="leise" id="s-energie-hilfe">12,2&nbsp;Cent zahlten Neukunden 2026 im Durchschnitt für Gas, Grundpreis eingerechnet. Für eine Dämmung ist Ihr reiner Arbeitspreis genauer, denn der Grundpreis bleibt.</p></div>
         <div class="feld"><label for="s-steigt"><span>Preisanstieg im Jahr (Ihre Annahme)</span><output id="s-steigt-wert" for="s-steigt">2,0&nbsp;%</output></label>
         <input type="range" id="s-steigt" min="0" max="6" step="0.5" value="2" data-einheit="%" data-stellen="1" aria-describedby="s-steigt-hilfe"><p class="leise" id="s-steigt-hilfe">Gilt bei der Wärmepumpe für Gas und Strom gleichermaßen.</p></div>
       </fieldset>
-      <p class="mitlauf" aria-hidden="true"><span>Ersparnis im Jahr <b id="sm-jahr"></b></span><span>Lohnt sich nach <b id="sm-dauer"></b></span></p>
+      <p class="mitlauf" aria-hidden="true"><span>Ersparnis im Jahr <b id="sm-jahr"></b></span><span><span id="sm-frage">Lohnt sich nach</span> <b id="sm-dauer"></b></span></p>
     </div>
     <div class="ausgabe">
       <h2>Ihre Ersparnis</h2>
+      <dl>
+        <div class="summe"><dt id="s-frage">Lohnt sich nach</dt><dd id="s-dauer"></dd></div>
+      </dl>
+      <figure class="kurve"><svg viewBox="0 0 400 220" role="img" aria-labelledby="s-bild"><title id="s-bild">Ersparnis im Vergleich zu den Kosten</title><g id="s-achsen" class="achsen"></g><path id="s-plus" class="plus"/><path id="s-kostenlinie" class="kosten"/><path id="s-sparlinie" class="spar"/><circle id="s-punkt" r="5"/><g id="s-worte"></g></svg></figure>
+      <p class="fazit" id="s-fazit" aria-live="polite"></p>
       <dl>
         <div><dt id="s-kwh-name">Weniger Heizenergie im Jahr</dt><dd id="s-kwh"></dd></div>
         <div><dt>Ersparnis im ersten Jahr</dt><dd id="s-euro"></dd></div>
         <div><dt>Ersparnis in 10 Jahren</dt><dd id="s-zehn"></dd></div>
         <div><dt>Ersparnis in 20 Jahren</dt><dd id="s-zwanzig"></dd></div>
         <div><dt id="s-eigen-name">Ihre Kosten nach Förderung</dt><dd id="s-eigen"></dd></div>
-        <div class="summe"><dt>Lohnt sich nach</dt><dd id="s-dauer"></dd></div>
       </dl>
-      <figure class="kurve"><svg viewBox="0 0 400 220" role="img" aria-labelledby="s-bild"><title id="s-bild">Ersparnis im Vergleich zu den Kosten</title><g id="s-achsen"></g><path id="s-flaeche-plus"/><path id="s-kostenlinie"/><path id="s-sparlinie"/><circle id="s-punkt" r="5"/><g id="s-worte"></g></svg></figure>
-      <p class="fazit" id="s-fazit" aria-live="polite"></p>
       <noscript><p>Für den Rechner wird JavaScript benötigt. Der Rechenweg steht weiter unten.</p></noscript>
     </div>
   </form></div></section>
@@ -116,9 +119,10 @@
 <footer class="fuss">
   <div class="innen">
     <div><b>Energy-Solution</b><p>Kevin Meyer, Energieberatung in Köln, Bonn und dem <span class="fest">Rhein-Erft-Kreis</span></p></div>
-    <nav aria-label="Leistungen"><p>Leistungen</p><ul><li><a href="leistungen/sanierungsfahrplan.html">Sanierungsfahrplan</a></li><li><a href="leistungen/waermepumpe.html">Wärmepumpen-Check</a></li><li><a href="leistungen/photovoltaik.html">Photovoltaik und Speicher</a></li><li><a href="leistungen/energieausweis.html">Energieausweis</a></li></ul></nav>
+    <nav aria-label="Leistungen"><p>Leistungen</p><ul><li><a href="leistungen/sanierungsfahrplan.html">Sanierungsfahrplan</a></li><li><a href="leistungen/waermepumpe.html">Wärmepumpen-Check</a></li><li><a href="leistungen/photovoltaik.html">Photovoltaik und Speicher</a></li><li><a href="leistungen/elektroauto.html">Wallbox und Elektroauto</a></li><li><a href="leistungen/energieausweis.html">Energieausweis</a></li></ul></nav>
+    <nav aria-label="Rechner"><p>Rechner</p><ul><li><a href="pv-rechner.html">Photovoltaik</a></li><li><a href="elektroauto-rechner.html">Elektroauto</a></li><li><a href="sparrechner.html">Dämmung und Wärmepumpe</a></li><li><a href="preise.html#rechner-bonus">Förderung</a></li></ul></nav>
     <nav aria-label="Ratgeber"><p>Ratgeber</p><ul><li><a href="ratgeber/haus-nach-baujahr.html">Sanierung nach Baujahr</a></li><li><a href="ratgeber/kfw-programme-altbau.html">KfW-Programme für Altbauten</a></li><li><a href="ratgeber/erst-daemmen-oder-waermepumpe.html">Erst dämmen oder Wärmepumpe?</a></li><li><a href="ratgeber.html">Alle Ratgeber</a></li></ul></nav>
-    <nav aria-label="Weitere Seiten"><p>Energy-Solution</p><ul><li><a href="preise.html">Preise und Förderung</a></li><li><a href="sparrechner.html">Sparrechner</a></li><li><a href="musterbericht.html">Musterbericht</a></li><li><a href="ueber-mich.html">Über mich</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></nav>
+    <nav aria-label="Weitere Seiten"><p>Energy-Solution</p><ul><li><a href="preise.html">Preise und Förderung</a></li><li><a href="musterbericht.html">Musterbericht</a></li><li><a href="ueber-mich.html">Über mich</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></nav>
   </div>
 </footer>
 </body>

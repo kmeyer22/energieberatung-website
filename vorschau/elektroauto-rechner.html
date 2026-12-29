@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elektroauto-Rechner: Ab wann lohnt es sich?</title>
+  <meta name="description" content="Elektroauto oder Benziner? Rechner mit Kilometern, Strompreis, Wallbox und Kaufprämie: nach wie vielen Jahren und ab welcher Strecke es sich lohnt.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Elektroauto-Rechner: Ab wann lohnt es sich?">
+  <meta property="og:description" content="Elektroauto oder Benziner? Rechner mit Kilometern, Strompreis, Wallbox und Kaufprämie: nach wie vielen Jahren und ab welcher Strecke es sich lohnt.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kmeyer22.github.io/energieberatung-website/elektroauto-rechner.html">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:image" content="https://kmeyer22.github.io/energieberatung-website/assets/vorschaubild.png">
+  <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script src="assets/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://kmeyer22.github.io/energieberatung-website/"},{"@type":"ListItem","position":2,"name":"Rechner","item":"https://kmeyer22.github.io/energieberatung-website/rechner.html"},{"@type":"ListItem","position":3,"name":"Elektroauto"}]}]}</script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<p class="hinweis"><b>Vorschau:</b> Diese Website ist im Aufbau. Beratungen werden noch nicht angeboten, alle Angaben sind unverbindlich.</p>
+<header class="kopf">
+  <div class="innen">
+    <a class="marke" href="index.html"><svg width="40" height="40" viewBox="1 1 32 32" fill="none" stroke="#194d3c" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3 14.5 17 4l14 10.5"/><path d="M8 16v13.5h18M8 22.7h13.5M8 16h18"/></svg><span><b>Energy-Solution</b><span>Kevin Meyer, Energieberatung</span></span></a>
+    <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="menue">Menü</button>
+    <nav aria-label="Hauptmenü"><ul class="menue" id="menue">
+      <li class="unter"><button type="button" aria-expanded="false" aria-controls="untermenue">Leistungen</button><ul id="untermenue"><li><a href="leistungen/sanierungsfahrplan.html">Sanierungsfahrplan</a></li><li><a href="leistungen/waermepumpe.html">Wärmepumpen-Check</a></li><li><a href="leistungen/photovoltaik.html">Photovoltaik und Speicher</a></li><li><a href="leistungen/elektroauto.html">Wallbox und Elektroauto</a></li><li><a href="leistungen/energieausweis.html">Energieausweis</a></li></ul></li>
+      <li><a href="rechner.html" aria-current="true">Rechner</a></li>
+      <li><a href="preise.html">Preise und Förderung</a></li>
+      <li><a href="ratgeber.html">Ratgeber</a></li>
+      <li><a href="ueber-mich.html">Über mich</a></li>
+      <li><a class="knopf" href="kontakt.html#termin">Erstgespräch anfragen</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="inhalt">
+<nav class="kruemel" aria-label="Brotkrumen"><ol class="innen"><li><a href="index.html">Startseite</a></li><li><a href="rechner.html">Rechner</a></li><li aria-current="page">Elektroauto</li></ol></nav>
+<section class="seitenkopf"><div class="innen"><div class="text"><h1>Ab wann lohnt sich ein Elektroauto?</h1><p class="einleitung">Stellen Sie Ihre Kilometer und den Kaufpreis ein. Der Rechner vergleicht mit einem Benziner und zeigt, nach wie vielen Jahren und ab welcher Strecke sich das Elektroauto rechnet. Er sagt auch, wenn es sich eher nicht lohnt.</p></div></div></section>
+<section class="abschnitt nebel"><div class="innen"><form class="foerderrechner sparen" id="rechner-auto" aria-label="Berechnen, ab wann sich ein Elektroauto lohnt">
+    <div class="eingaben">
+      <fieldset><legend>Ihre Fahrten</legend>
+        <div class="feld"><label for="a-km"><span>Kilometer im Jahr</span><output id="a-km-wert" for="a-km">10.500&nbsp;km</output></label>
+        <input type="range" id="a-km" min="2000" max="40000" step="500" value="10500" data-einheit="km" data-stellen="0" aria-describedby="a-km-hilfe"><p class="leise" id="a-km-hilfe">Im Durchschnitt fuhr ein Auto in Deutschland 2025 rund 10.600&nbsp;km.</p></div>
+        <div class="feld"><label for="a-jahre"><span>So lange fahren Sie das Auto</span><output id="a-jahre-wert" for="a-jahre">8 Jahre</output></label>
+        <input type="range" id="a-jahre" min="3" max="15" step="1" value="8" data-einheit="Jahre" data-stellen="0"></div>
+        <div class="feld"><label for="a-zuhause"><span>So viel laden Sie zu Hause</span><output id="a-zuhause-wert" for="a-zuhause">80&nbsp;%</output></label>
+        <input type="range" id="a-zuhause" min="0" max="100" step="5" value="80" data-einheit="%" data-stellen="0"></div>
+        <div class="feld"><label for="a-solar"><span>Davon mit eigenem Solarstrom</span><output id="a-solar-wert" for="a-solar">0&nbsp;%</output></label>
+        <input type="range" id="a-solar" min="0" max="100" step="5" value="0" data-einheit="%" data-stellen="0" aria-describedby="a-solar-hilfe"><p class="leise" id="a-solar-hilfe">Das klappt, wenn das Auto tagsüber zu Hause steht. Ob sich eine Anlage lohnt, zeigt der <a href="pv-rechner.html">Photovoltaik-Rechner</a>.</p></div>
+      </fieldset>
+      <fieldset><legend>Anschaffung</legend>
+        <div class="feld"><label for="a-wahl">Was wäre die Alternative?</label><select id="a-wahl"><option value="neu" selected>Ein neuer Benziner</option><option value="weiter">Den jetzigen Benziner weiterfahren</option></select></div>
+        <div class="feld"><label for="a-preis"><span>Preis des Elektroautos</span><output id="a-preis-wert" for="a-preis">36.500&nbsp;€</output></label>
+        <input type="range" id="a-preis" min="10000" max="80000" step="500" value="36500" data-einheit="€" data-stellen="0" aria-describedby="a-preis-hilfe"><p class="leise" id="a-preis-hilfe">Beispiel Opel Astra: elektrisch 36.490&nbsp;€, als Benziner 31.890&nbsp;€. Das sind Listenpreise.</p></div>
+        <div class="gruppe" data-fuer="neu neu-ohne"><div class="feld"><label for="a-benziner"><span>Preis des Benziners</span><output id="a-benziner-wert" for="a-benziner">32.000&nbsp;€</output></label>
+        <input type="range" id="a-benziner" min="5000" max="80000" step="500" value="32000" data-einheit="€" data-stellen="0"></div></div>
+        <div class="feld"><label for="a-einkommen">Kaufprämie des Bundes nach Einkommen</label><select id="a-einkommen" aria-describedby="a-einkommen-hilfe"><option value="45">bis 45.000&nbsp;€</option><option value="60">45.001 bis 60.000&nbsp;€</option><option value="80" selected>60.001 bis 80.000&nbsp;€</option><option value="85">80.001 bis 85.000&nbsp;€</option><option value="90">85.001 bis 90.000&nbsp;€</option><option value="mehr">über 90.000&nbsp;€</option><option value="keine">keine Prämie, zum Beispiel beim Gebrauchtwagen</option></select><p class="leise" id="a-einkommen-hilfe">Gemeint ist das zu versteuernde Einkommen des Haushalts im Jahr. Es steht im Steuerbescheid.</p></div>
+        <div class="gruppe" data-fuer="neu weiter"><div class="feld"><label for="a-kinder">Kinder unter 18 im Haushalt</label><select id="a-kinder"><option value="0" selected>keine</option><option value="1">ein Kind</option><option value="2">zwei oder mehr</option></select></div></div>
+        <div class="feld"><label for="a-wallbox"><span>Wallbox mit Einbau</span><output id="a-wallbox-wert" for="a-wallbox">2.000&nbsp;€</output></label>
+        <input type="range" id="a-wallbox" min="0" max="5000" step="100" value="2000" data-einheit="€" data-stellen="0" aria-describedby="a-wallbox-hilfe"><p class="leise" id="a-wallbox-hilfe">Für eine Wallbox mit 11&nbsp;kW im Einfamilienhaus nennt der ADAC 1.200 bis 3.500&nbsp;€. Ist schon eine da, stellen Sie 0&nbsp;€ ein.</p></div>
+      </fieldset>
+      <details class="mehr-werte"><summary>Verbrauch und Preise anpassen</summary><div class="gruppe">
+        <div class="feld"><label for="a-benzin"><span>Verbrauch des Benziners je 100&nbsp;km</span><output id="a-benzin-wert" for="a-benzin">6,0&nbsp;Liter</output></label>
+        <input type="range" id="a-benzin" min="4" max="14" step="0.1" value="6" data-einheit="Liter" data-stellen="1" aria-describedby="a-benzin-hilfe"><p class="leise" id="a-benzin-hilfe">Ein Opel Astra mit Benzinmotor brauchte im ADAC-Test 6&nbsp;Liter. Im Durchschnitt aller Benziner waren es 2024 in Deutschland 7,8&nbsp;Liter.</p></div>
+        <div class="feld"><label for="a-liter"><span>Benzinpreis je Liter</span><output id="a-liter-wert" for="a-liter">2,00&nbsp;€</output></label>
+        <input type="range" id="a-liter" min="1.4" max="2.6" step="0.01" value="2" data-einheit="€" data-stellen="2" aria-describedby="a-liter-hilfe"><p class="leise" id="a-liter-hilfe">Super E10 kostete von Januar bis November 2026 im Durchschnitt 2,00&nbsp;€.</p></div>
+        <div class="feld"><label for="a-verbrauch"><span>Verbrauch des Elektroautos je 100&nbsp;km</span><output id="a-verbrauch-wert" for="a-verbrauch">17,0&nbsp;kWh</output></label>
+        <input type="range" id="a-verbrauch" min="12" max="30" step="0.5" value="17" data-einheit="kWh" data-stellen="1" aria-describedby="a-verbrauch-hilfe"><p class="leise" id="a-verbrauch-hilfe">Der elektrische Opel Astra brauchte im ADAC-Test 16,5&nbsp;kWh, Ladeverluste eingerechnet.</p></div>
+        <div class="feld"><label for="a-strom"><span>Strompreis zu Hause je kWh</span><output id="a-strom-wert" for="a-strom">32,0&nbsp;Cent</output></label>
+        <input type="range" id="a-strom" min="15" max="50" step="0.5" value="32" data-einheit="Cent" data-stellen="1"></div>
+        <div class="feld"><label for="a-saeule"><span>Strompreis unterwegs je kWh</span><output id="a-saeule-wert" for="a-saeule">55&nbsp;Cent</output></label>
+        <input type="range" id="a-saeule" min="25" max="90" step="1" value="55" data-einheit="Cent" data-stellen="0" aria-describedby="a-saeule-hilfe"><p class="leise" id="a-saeule-hilfe">Mit Vertrag etwa 39 bis 60&nbsp;Cent, ohne Vertrag bis 79&nbsp;Cent (Dezember 2026).</p></div>
+        <div class="feld"><label for="a-fix"><span>Weniger Steuer und Wartung im Jahr (Ihre Annahme)</span><output id="a-fix-wert" for="a-fix">100&nbsp;€</output></label>
+        <input type="range" id="a-fix" min="0" max="500" step="10" value="100" data-einheit="€" data-stellen="0" aria-describedby="a-fix-hilfe"><p class="leise" id="a-fix-hilfe">Neue Elektroautos zahlen bis Ende 2035 keine Kfz-Steuer. Für den Astra mit Benzinmotor sind es je nach Modell 46 bis 81&nbsp;€ im Jahr. Auch die Inspektion ist bei vielen Marken günstiger.</p></div>
+      </div></details>
+      <p class="mitlauf" aria-hidden="true"><span>Ersparnis im Jahr <b id="am-jahr"></b></span><span><span id="am-frage">Lohnt sich nach</span> <b id="am-dauer"></b></span></p>
+    </div>
+    <div class="ausgabe">
+      <h2>Ihr Ergebnis</h2>
+      <dl>
+        <div class="summe"><dt id="a-frage">Lohnt sich nach</dt><dd id="a-dauer"></dd></div>
+        <div><dt id="a-ab-name">Es lohnt sich ab</dt><dd id="a-ab"></dd></div>
+      </dl>
+      <figure class="kurve"><svg viewBox="0 0 400 220" role="img" aria-labelledby="a-bild"><title id="a-bild">Ersparnis im Vergleich zu den Mehrkosten</title><g id="a-achsen" class="achsen"></g><path id="a-plus" class="plus"/><path id="a-kostenlinie" class="kosten"/><path id="a-sparlinie" class="spar"/><circle id="a-punkt" r="5"/><g id="a-worte"></g></svg></figure>
+      <p class="fazit" id="a-fazit" aria-live="polite"></p>
+      <dl>
+        <div><dt>100&nbsp;km mit dem Benziner</dt><dd id="a-je-benziner"></dd></div>
+        <div><dt>100&nbsp;km mit dem Elektroauto</dt><dd id="a-je-strom"></dd></div>
+        <div><dt>Ersparnis im Jahr</dt><dd id="a-gespart"></dd></div>
+        <div><dt>Kaufprämie des Bundes</dt><dd id="a-praemie"></dd></div>
+        <div><dt id="a-mehr-name">Mehrkosten beim Kauf</dt><dd id="a-mehr"></dd></div>
+      </dl>
+      <p class="rest">Wertverlust und Versicherung sind nicht enthalten.</p>
+      <noscript><p>Für den Rechner wird JavaScript benötigt. Der Rechenweg steht weiter unten.</p></noscript>
+    </div>
+  </form></div></section>
+<section class="abschnitt"><div class="innen zwei"><div class="block"><h2>Der Wertverlust entscheidet mit</h2><p>Nach dem ADAC ist der Wertverlust bei jeder Antriebsart der größte Kostenpunkt. Er lässt sich nicht sicher vorhersagen und fehlt deshalb im Rechner. Der ADAC hat im Oktober 2026 für einzelne Modelle alle Kosten berechnet.</p></div><div class="block">
+  <div class="tabelle stapel"><table role="table"><caption>Alle Kosten je Kilometer nach ADAC, mit Wertverlust</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Modell</th><th scope="col" role="columnheader">Elektrisch, Strom 35&nbsp;Cent</th><th scope="col" role="columnheader">Benziner</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Opel Astra</th><td role="cell" data-kopf="Elektrisch, Strom 35&nbsp;Cent">55,7&nbsp;Cent</td><td role="cell" data-kopf="Benziner">60,8&nbsp;Cent</td></tr><tr role="row"><th scope="row" role="rowheader">Cupra Born und Cupra Leon</th><td role="cell" data-kopf="Elektrisch, Strom 35&nbsp;Cent">67,4&nbsp;Cent</td><td role="cell" data-kopf="Benziner">66,7&nbsp;Cent</td></tr></tbody></table></div>
+  <p>Der elektrische Astra ist in diesem Vergleich günstiger, der Cupra Born etwas teurer als sein Gegenstück. Es kommt also auf das Modell an. Gerechnet wurde mit 5 Jahren, 15.000&nbsp;km im Jahr, 2,23&nbsp;€ je Liter Super und ohne Kaufprämie.</p>
+  <p class="leise">Stand: 29. Dezember 2026. Quellen: <a href="https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/autokosten/elektroauto-kostenvergleich/">ADAC, Elektroautos und Verbrenner im Kostenvergleich</a>.</p>
+</div></div></section>
+<section class="abschnitt nebel"><div class="innen zwei"><h2>So wird gerechnet</h2><div class="block rechenweg" style="margin:0">
+  <ul class="liste">
+    <li><b>Kosten für 100&nbsp;km:</b> Verbrauch mal Preis. Beim Elektroauto wird gemischt: Strom aus dem Netz zu Hause, eigener Solarstrom und Strom unterwegs.</li>
+    <li><b>Eigener Solarstrom:</b> Er wird mit 7&nbsp;Cent angesetzt. So viel entgeht Ihnen, weil Sie diesen Strom nicht einspeisen.</li>
+    <li><b>Voreinstellungen:</b> Listenpreise und Testverbrauch stammen vom ADAC und gelten für den Opel Astra. Der Testwert von 6&nbsp;Litern gehört zum Astra 1.2 Turbo von 2022, der Preis zum heutigen Modell mit Hybridtechnik, das weniger brauchen kann.</li>
+    <li><b>Kaufprämie:</b> 3.000 bis 6.000&nbsp;€ für neue, rein elektrische Autos, solange Fördermittel da sind. Sie gilt für Privatpersonen, für Kauf und Leasing. Das Auto muss 36 Monate auf Sie zugelassen bleiben.</li>
+    <li><b>Lohnt sich nach:</b> In diesem Jahr ist die Summe der Ersparnis so hoch wie die Mehrkosten für Auto und Wallbox nach Abzug der Prämie. Benzin- und Strompreis bleiben in der Rechnung gleich.</li>
+    <li><b>Dauer:</b> Die Kurve zeigt 15 Jahre. Das ist eine eigene Annahme dafür, wie lange ein Auto fährt.</li>
+    <li><b>Nicht enthalten:</b> Wertverlust, Versicherung, Kreditzinsen und Einnahmen aus der THG-Quote.</li>
+  </ul>
+  <p class="leise">Unverbindliches Beispiel, kein Angebot.</p>
+  <p class="leise">Stand: 29. Dezember 2026. Quellen: <a href="https://www.bundesumweltministerium.de/das-foerderprogramm-fuer-elektroautos">Bundesumweltministerium, Förderung für Elektroautos</a>, <a href="https://www.bafa.de/DE/Energie/Energieeffizienz/E-Auto_Foerderung_2026/Foerdervoraussetzungen/Foerdervoraussetzungen_node.html">BAFA, Voraussetzungen der Förderung</a>, <a href="https://www.gesetze-im-internet.de/kraftstg/__3d.html">§&nbsp;3d Kraftfahrzeugsteuergesetz</a>, <a href="https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/autokosten/elektroauto-kostenvergleich/">ADAC, Elektroautos und Verbrenner im Kostenvergleich</a>, <a href="https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/tests/stromverbrauch-elektroautos-adac-test/">ADAC, Stromverbrauch im Test</a>, <a href="https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/astra/l/321807">ADAC, Opel Astra 1.2 Turbo im Test</a>, <a href="https://www.adac.de/verkehr/tanken-kraftstoff-antrieb/deutschland/kraftstoffpreisentwicklung/">ADAC, Entwicklung der Kraftstoffpreise</a>, <a href="https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/elektroauto-ladesaeulen-strompreise/">ADAC, Preise an Ladesäulen</a>, <a href="https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/wallbox-kosten/">ADAC, Kosten einer Wallbox</a>, <a href="https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/autokosten/inspektionskosten-e-auto-verbrenner/">ADAC, Inspektionskosten im Vergleich</a>, <a href="https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Umwelt/UGR/verkehr-tourismus/Tabellen/fahrleistungen-kraftstoffverbrauch.html">Statistisches Bundesamt, Verbrauch von Pkw</a>, <a href="https://www.kba.de/DE/Statistik/Kraftverkehr/VerkehrKilometer/vk_inlaenderfahrleistung/vk_inlaenderfahrleistung_node.html">Kraftfahrt-Bundesamt, Fahrleistung</a>.</p>
+</div></div></section>
+<section class="abschnitt"><div class="innen zwei"><div class="block"><h2>Passt eine Wallbox zu Ihrem Haus?</h2><p>Hausanschluss, Zählerschrank und Leitungsweg entscheiden, wie aufwendig der Einbau wird. Klären Sie das vor dem Kauf.</p><p><a class="knopf" href="leistungen/elektroauto.html">Beratung zur Wallbox ansehen</a></p></div><ul class="punkte"><li><h3>Anschluss</h3><p>Wallbox, Wärmepumpe und Herd teilen sich einen Hausanschluss. Lastmanagement kann eine Verstärkung ersparen.</p></li>
+<li><h3>Anmeldung</h3><p>Jede Wallbox wird dem Netzbetreiber gemeldet. Bei mehr als 12&nbsp;kVA muss er vorher zustimmen.</p></li>
+<li><h3>Solarstrom</h3><p>Wer tagsüber zu Hause lädt, fährt am günstigsten. Dafür müssen Wallbox und Anlage zusammenarbeiten.</p></li></ul></div></section>
+<section class="abschnitt dunkel"><div class="innen"><div class="kopf-text" style="margin:0">
+  <h2>Unverbindliches Erstgespräch</h2>
+  <p class="einleitung">In einem kostenlosen Telefonat von etwa 15 Minuten klären wir, welche Beratung zu Ihrem Vorhaben passt, welche Unterlagen benötigt werden und welche Kosten entstehen.</p>
+  <div class="knoepfe"><a class="knopf" href="kontakt.html#termin">Erstgespräch anfragen</a></div>
+</div></div></section>
+<script src="assets/sparen.js" defer></script>
+</main>
+<footer class="fuss">
+  <div class="innen">
+    <div><b>Energy-Solution</b><p>Kevin Meyer, Energieberatung in Köln, Bonn und dem <span class="fest">Rhein-Erft-Kreis</span></p></div>
+    <nav aria-label="Leistungen"><p>Leistungen</p><ul><li><a href="leistungen/sanierungsfahrplan.html">Sanierungsfahrplan</a></li><li><a href="leistungen/waermepumpe.html">Wärmepumpen-Check</a></li><li><a href="leistungen/photovoltaik.html">Photovoltaik und Speicher</a></li><li><a href="leistungen/elektroauto.html">Wallbox und Elektroauto</a></li><li><a href="leistungen/energieausweis.html">Energieausweis</a></li></ul></nav>
+    <nav aria-label="Rechner"><p>Rechner</p><ul><li><a href="pv-rechner.html">Photovoltaik</a></li><li><a href="elektroauto-rechner.html">Elektroauto</a></li><li><a href="sparrechner.html">Dämmung und Wärmepumpe</a></li><li><a href="preise.html#rechner-bonus">Förderung</a></li></ul></nav>
+    <nav aria-label="Ratgeber"><p>Ratgeber</p><ul><li><a href="ratgeber/haus-nach-baujahr.html">Sanierung nach Baujahr</a></li><li><a href="ratgeber/kfw-programme-altbau.html">KfW-Programme für Altbauten</a></li><li><a href="ratgeber/erst-daemmen-oder-waermepumpe.html">Erst dämmen oder Wärmepumpe?</a></li><li><a href="ratgeber.html">Alle Ratgeber</a></li></ul></nav>
+    <nav aria-label="Weitere Seiten"><p>Energy-Solution</p><ul><li><a href="preise.html">Preise und Förderung</a></li><li><a href="musterbericht.html">Musterbericht</a></li><li><a href="ueber-mich.html">Über mich</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></nav>
+  </div>
+</footer>
+</body>
+</html>

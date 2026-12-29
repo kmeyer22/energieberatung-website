@@ -27,7 +27,8 @@
     <a class="marke" href="index.html"><svg width="40" height="40" viewBox="1 1 32 32" fill="none" stroke="#194d3c" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3 14.5 17 4l14 10.5"/><path d="M8 16v13.5h18M8 22.7h13.5M8 16h18"/></svg><span><b>Energy-Solution</b><span>Kevin Meyer, Energieberatung</span></span></a>
     <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="menue">Menü</button>
     <nav aria-label="Hauptmenü"><ul class="menue" id="menue">
-      <li class="unter"><button type="button" aria-expanded="false" aria-controls="untermenue">Leistungen</button><ul id="untermenue"><li><a href="leistungen/sanierungsfahrplan.html">Sanierungsfahrplan</a></li><li><a href="leistungen/waermepumpe.html">Wärmepumpen-Check</a></li><li><a href="leistungen/photovoltaik.html">Photovoltaik und Speicher</a></li><li><a href="leistungen/energieausweis.html">Energieausweis</a></li></ul></li>
+      <li class="unter"><button type="button" aria-expanded="false" aria-controls="untermenue">Leistungen</button><ul id="untermenue"><li><a href="leistungen/sanierungsfahrplan.html">Sanierungsfahrplan</a></li><li><a href="leistungen/waermepumpe.html">Wärmepumpen-Check</a></li><li><a href="leistungen/photovoltaik.html">Photovoltaik und Speicher</a></li><li><a href="leistungen/elektroauto.html">Wallbox und Elektroauto</a></li><li><a href="leistungen/energieausweis.html">Energieausweis</a></li></ul></li>
+      <li><a href="rechner.html">Rechner</a></li>
       <li><a href="preise.html">Preise und Förderung</a></li>
       <li><a href="ratgeber.html">Ratgeber</a></li>
       <li><a href="ueber-mich.html">Über mich</a></li>
@@ -72,6 +73,7 @@
   </div>
 </section>
 <script src="assets/haus3d.js" defer fetchpriority="low"></script>
+<script src="assets/sparen.js" defer fetchpriority="low"></script>
 
 <section class="abschnitt" id="leistungen"><div class="innen">
   <div class="kopf-text"><h2>Leistungen</h2></div>
@@ -79,11 +81,43 @@
     <li><a href="leistungen/sanierungsfahrplan.html"><h3>Sanierungsfahrplan<span class="anlass">Für die Sanierung in Etappen oder in einem Zug</span></h3><p>Sie erfahren, welche Maßnahmen sinnvoll sind, in welcher Reihenfolge sie folgen, was sie kosten und wie viel Energie sie sparen.</p><span class="preis">ab 1.490&nbsp;€<span>Leistung ansehen</span></span></a></li>
     <li><a href="leistungen/waermepumpe.html"><h3>Wärmepumpen-Check<span class="anlass">Für den geplanten Heizungstausch</span></h3><p>Sie erfahren, ob eine Wärmepumpe zu Ihrem Haus passt, wie groß sie sein muss und welche Heizkörper bleiben können.</p><span class="preis">ab 590&nbsp;€<span>Leistung ansehen</span></span></a></li>
     <li><a href="leistungen/photovoltaik.html"><h3>Photovoltaik und Speicher<span class="anlass">Für den Kauf oder die Erweiterung einer Solaranlage</span></h3><p>Sie erfahren, welche Anlagen- und Speichergröße zu Ihrem Verbrauch passt, auch mit Wärmepumpe und Elektroauto.</p><span class="preis">auf Anfrage<span>Leistung ansehen</span></span></a></li>
+    <li><a href="leistungen/elektroauto.html"><h3>Wallbox und Elektroauto<span class="anlass">Vor dem Kauf von Elektroauto oder Wallbox</span></h3><p>Sie erfahren, ob sich ein Elektroauto bei Ihren Strecken rechnet und was Ihr Haus für die Wallbox braucht.</p><span class="preis">auf Anfrage<span>Leistung ansehen</span></span></a></li>
     <li><a href="leistungen/energieausweis.html"><h3>Energieausweis<span class="anlass">Für Verkauf, Vermietung oder Verpachtung</span></h3><p>Verbrauchs- oder Bedarfsausweis an einem Tag, wenn die Unterlagen vorab vollständig vorliegen.</p><span class="preis">auf Anfrage<span>Leistung ansehen</span></span></a></li>
   </ul>
 </div></section>
 
-<section class="abschnitt nebel"><div class="innen zwei">
+<section class="abschnitt nebel"><div class="innen">
+  <div class="kopf-text"><h2>Ab wann lohnt es sich?</h2><p class="einleitung">Bewegen Sie einen Regler. Die Markierung zeigt, wann die Kosten wieder drin sind. Danach sparen Sie, solange die Technik hält.</p></div>
+  <ul class="vorhabenliste">
+    <li class="vorhaben" data-art="pv" data-ziel="p-verbrauch=" style="--n:39.53%;--l:75%">
+      <div class="stellen"><h3>Photovoltaik</h3><div class="feld"><label for="k-pv"><span>Stromverbrauch im Jahr</span><output id="k-pv-wert" for="k-pv">4.000&nbsp;kWh</output></label>
+        <input type="range" id="k-pv" min="1500" max="12000" step="100" value="4000" data-einheit="kWh" data-stellen="0"></div></div>
+      <div class="zeit"><p class="ab" aria-live="polite"><b>nach etwa 16 Jahren</b></p><div class="dauer" aria-hidden="true"><i></i></div><p class="enden"><span>heute</span><span>hält etwa 30 Jahre</span></p>
+        <p class="leise">Beispiel: 10&nbsp;kWp für 13.700&nbsp;€, Dach nach Südosten oder Südwesten, kein Speicher.</p><p><a href="pv-rechner.html">Photovoltaik genau berechnen</a></p></div>
+    </li>
+    <li class="vorhaben" data-art="auto" data-ziel="a-km=" style="--n:12.38%;--l:37.5%">
+      <div class="stellen"><h3>Elektroauto</h3><div class="feld"><label for="k-auto"><span>Kilometer im Jahr</span><output id="k-auto-wert" for="k-auto">10.500&nbsp;km</output></label>
+        <input type="range" id="k-auto" min="2000" max="40000" step="500" value="10500" data-einheit="km" data-stellen="0"></div></div>
+      <div class="zeit"><p class="ab" aria-live="polite"><b>nach etwa 5 Jahren</b></p><div class="dauer" aria-hidden="true"><i></i></div><p class="enden"><span>heute</span><span>hält etwa 15 Jahre</span></p>
+        <p class="leise">Beispiel: Opel Astra elektrisch statt als Benziner, 3.000&nbsp;€ Kaufprämie, 80&nbsp;% zu Hause geladen.</p><p><a href="elektroauto-rechner.html">Elektroauto genau berechnen</a></p></div>
+    </li>
+    <li class="vorhaben" data-art="pumpe" data-ziel="s-was=pumpe&amp;s-verbrauch=" style="--n:26.16%;--l:50%">
+      <div class="stellen"><h3>Wärmepumpe</h3><div class="feld"><label for="k-pumpe"><span>Gasverbrauch im Jahr</span><output id="k-pumpe-wert" for="k-pumpe">20.000&nbsp;kWh</output></label>
+        <input type="range" id="k-pumpe" min="8000" max="45000" step="500" value="20000" data-einheit="kWh" data-stellen="0"></div></div>
+      <div class="zeit"><p class="ab" aria-live="polite"><b>nach etwa 10 Jahren</b></p><div class="dauer" aria-hidden="true"><i></i></div><p class="enden"><span>heute</span><span>hält etwa 20 Jahre</span></p>
+        <p class="leise">Beispiel: 35.000&nbsp;€ mit Einbau, 12.500&nbsp;€ Zuschuss, eine neue Gasheizung hätte 10.000&nbsp;€ gekostet.</p><p><a href="sparrechner.html#s-was=pumpe">Wärmepumpe genau berechnen</a></p></div>
+    </li>
+    <li class="vorhaben" data-art="wand" data-ziel="s-energie=" style="--n:34.34%;--l:100%">
+      <div class="stellen"><h3>Fassadendämmung</h3><div class="feld"><label for="k-wand"><span>Preis für Gas oder Öl je kWh</span><output id="k-wand-wert" for="k-wand">12,2&nbsp;Cent</output></label>
+        <input type="range" id="k-wand" min="6" max="25" step="0.1" value="12.2" data-einheit="Cent" data-stellen="1"></div></div>
+      <div class="zeit"><p class="ab" aria-live="polite"><b>nach etwa 14 Jahren</b></p><div class="dauer" aria-hidden="true"><i></i></div><p class="enden"><span>heute</span><span>hält etwa 40 Jahre</span></p>
+        <p class="leise">Beispiel: 110&nbsp;m² Außenwand von 1958 bis 1968, 16.360&nbsp;€ nach Zuschuss.</p><p><a href="sparrechner.html">Dämmung genau berechnen</a></p></div>
+    </li>
+  </ul>
+  <p class="leise nachsatz">Vereinfachte Beispiele ohne Kreditzinsen, die Lebensdauer ist ein Richtwert. In den ausführlichen Rechnern stellen Sie alle Werte selbst ein.</p>
+</div></section>
+
+<section class="abschnitt"><div class="innen zwei">
   <div class="block"><h2>Auch die Elektrotechnik muss passen</h2>
     <p>Eine neue Wärmepumpe oder Photovoltaikanlage muss zum Gebäude und zur vorhandenen Elektroinstallation passen. Fehlender Platz im Zählerschrank oder ein zu schwacher Hausanschluss fällt sonst oft erst auf, wenn der Auftrag schon erteilt ist.</p>
     <p><a href="ratgeber/zaehlerschrank-hausanschluss.html">Zählerschrank und Hausanschluss prüfen</a></p></div>
@@ -92,7 +126,7 @@
 <li><h3>Wie sinken die Netzentgelte?</h3><p>Darf der Netzbetreiber Wärmepumpe oder Wallbox bei Engpässen drosseln, zahlen Sie weniger Netzentgelt. Grundlage ist §&nbsp;14a EnWG.</p></li></ul>
 </div></section>
 
-<section class="abschnitt"><div class="innen person">
+<section class="abschnitt nebel"><div class="innen person">
   <div class="foto"><mark class="offen">[Porträtfoto]</mark></div>
   <div>
     <h2>Persönliche Beratung durch Kevin Meyer</h2>
@@ -120,11 +154,6 @@
     <div class="e" id="balken-eigen" style="flex-grow:850"><span>Ihr Anteil</span><b id="eigenanteil">850&nbsp;€</b></div>
   </div>
 </form></div>
-</div></section>
-
-<section class="abschnitt"><div class="innen hinweis-rechner">
-  <div class="block"><h2>Wann lohnt sich Ihre Sanierung?</h2><p class="einleitung">Der Sparrechner zeigt, wie viel Energie und Geld eine Dämmung oder Wärmepumpe über die Jahre spart und wann die Kosten wieder drin sind.</p><p><a class="knopf" href="sparrechner.html">Ersparnis berechnen</a></p></div>
-  <a class="beispielkurve" href="sparrechner.html" aria-label="Beispiel im Sparrechner ansehen"><svg viewBox="0 0 560 300" role="img" aria-label="Beispiel Fassadendämmung: 16.360&nbsp;€ Kosten, 1.120&nbsp;€ Ersparnis im Jahr, ausgeglichen nach 14 bis 15 Jahren"><path class="achse" d="M10 250H550"/><path class="plus" d="M207 178L550 53V178Z"/><path class="kosten" d="M10 178H550"/><path class="spar" d="M10 250L550 53"/><circle cx="207" cy="178" r="7"/><g><text x="10" y="166">Kosten 16.360&nbsp;€</text><text x="207" y="212">nach 14 bis 15 Jahren ausgeglichen</text><text x="550" y="38" text-anchor="end">Gesparte Energiekosten nach 40 Jahren: 44.800&nbsp;€</text><text x="10" y="280">heute</text><text x="550" y="280" text-anchor="end">40 Jahre</text></g></svg><span class="leise">Rechenbeispiel der Verbraucherzentrale für eine Fassadendämmung, 110 m², Gas zu 12 Cent, ohne Preisanstieg. Nach Abzug der Kosten bleiben rechnerisch 28.440&nbsp;€.</span></a>
 </div></section>
 
 <section class="abschnitt nebel"><div class="innen">
@@ -174,9 +203,10 @@
 <footer class="fuss">
   <div class="innen">
     <div><b>Energy-Solution</b><p>Kevin Meyer, Energieberatung in Köln, Bonn und dem <span class="fest">Rhein-Erft-Kreis</span></p></div>
-    <nav aria-label="Leistungen"><p>Leistungen</p><ul><li><a href="leistungen/sanierungsfahrplan.html">Sanierungsfahrplan</a></li><li><a href="leistungen/waermepumpe.html">Wärmepumpen-Check</a></li><li><a href="leistungen/photovoltaik.html">Photovoltaik und Speicher</a></li><li><a href="leistungen/energieausweis.html">Energieausweis</a></li></ul></nav>
+    <nav aria-label="Leistungen"><p>Leistungen</p><ul><li><a href="leistungen/sanierungsfahrplan.html">Sanierungsfahrplan</a></li><li><a href="leistungen/waermepumpe.html">Wärmepumpen-Check</a></li><li><a href="leistungen/photovoltaik.html">Photovoltaik und Speicher</a></li><li><a href="leistungen/elektroauto.html">Wallbox und Elektroauto</a></li><li><a href="leistungen/energieausweis.html">Energieausweis</a></li></ul></nav>
+    <nav aria-label="Rechner"><p>Rechner</p><ul><li><a href="pv-rechner.html">Photovoltaik</a></li><li><a href="elektroauto-rechner.html">Elektroauto</a></li><li><a href="sparrechner.html">Dämmung und Wärmepumpe</a></li><li><a href="preise.html#rechner-bonus">Förderung</a></li></ul></nav>
     <nav aria-label="Ratgeber"><p>Ratgeber</p><ul><li><a href="ratgeber/haus-nach-baujahr.html">Sanierung nach Baujahr</a></li><li><a href="ratgeber/kfw-programme-altbau.html">KfW-Programme für Altbauten</a></li><li><a href="ratgeber/erst-daemmen-oder-waermepumpe.html">Erst dämmen oder Wärmepumpe?</a></li><li><a href="ratgeber.html">Alle Ratgeber</a></li></ul></nav>
-    <nav aria-label="Weitere Seiten"><p>Energy-Solution</p><ul><li><a href="preise.html">Preise und Förderung</a></li><li><a href="sparrechner.html">Sparrechner</a></li><li><a href="musterbericht.html">Musterbericht</a></li><li><a href="ueber-mich.html">Über mich</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></nav>
+    <nav aria-label="Weitere Seiten"><p>Energy-Solution</p><ul><li><a href="preise.html">Preise und Förderung</a></li><li><a href="musterbericht.html">Musterbericht</a></li><li><a href="ueber-mich.html">Über mich</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></nav>
   </div>
 </footer>
 </body>

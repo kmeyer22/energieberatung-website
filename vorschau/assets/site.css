@@ -353,9 +353,11 @@ tbody th { font-weight: 600; }
 }
 .fuss nav p { font-weight: 600; color: var(--auf-dunkel); margin-bottom: 0.4rem; }
 @media (min-width: 900px) {
-  .fuss .innen { grid-template-columns: 1.6fr 1fr 1.3fr 1fr; gap: 2.5rem; }
+  .fuss .innen { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 2.5rem; }
+  .fuss .innen > div { grid-column: 1 / -1; }
   .fuss ul { display: grid; gap: 0.15rem; }
 }
+@media (min-width: 1200px) { .fuss .innen { grid-template-columns: 1.5fr repeat(4, auto); } .fuss .innen > div { grid-column: auto; } }
 @media (max-width: 379px) { .muster { padding: 1rem; } .muster table { font-size: 0.84rem; } .muster .tabelle td, .muster .tabelle th, .muster thead th:nth-child(3), .muster tbody td:nth-child(3) { padding-right: 0.35rem; } .tausch { padding-inline: 0.25rem; } }
 td { min-width: 4.5rem; }
 .muster td { min-width: 0; }
@@ -525,7 +527,7 @@ h3 { font-size: 1.2rem; line-height: 1.3; }
 .marke { gap: 0.8rem; }
 .marke b { font-size: 1.2rem; }
 .marke span span { font-size: 0.84rem; }
-.menue { gap: 1.9rem; }
+.menue { gap: clamp(1.1rem, 1.9vw, 1.9rem); }
 .menue a, .unter > button { font-size: 1rem; }
 .menue .knopf { border-width: 1px; min-height: 2.7rem; }
 .menue-knopf { border-width: 1px; border-radius: var(--ecke); }
@@ -588,21 +590,41 @@ h1 { font-size: clamp(2.2rem, 1.5rem + 2.5vw, 3.6rem); }
 .gruppe[hidden] { display: none; }
 .ausgabe h2 { font-size: 1.6rem; }
 .kurve { margin-top: 1.2rem; }
-.kurve svg, .beispielkurve svg { width: 100%; height: auto; display: block; overflow: visible; }
+.kurve svg { width: 100%; height: auto; display: block; overflow: visible; }
 .kurve path { fill: none; stroke-width: 2.5; }
 .kurve text { font: 500 13.5px var(--schrift); fill: var(--auf-dunkel); }
 .kurve text.e { fill: var(--tanne-hell); } .kurve text.k { fill: var(--weiss); }
-#s-achsen path { stroke: #ffffff59; stroke-width: 1; }
-#s-sparlinie { stroke: var(--tanne-hell); } #s-kostenlinie { stroke: var(--weiss); stroke-dasharray: 6 5; stroke-width: 1.6; }
-#s-flaeche-plus { fill: var(--tanne-hell); fill-opacity: 0.18; } #s-punkt { fill: var(--warm); }
-.hinweis-rechner { display: grid; gap: 2rem 5rem; }
-.beispielkurve { display: grid; gap: 0.8rem; text-decoration: none; color: var(--text); }
-.beispielkurve path { fill: none; stroke-width: 3; } .beispielkurve .achse { stroke: var(--rahmen); stroke-width: 1; }
-.beispielkurve .spar { stroke: var(--tanne); } .beispielkurve .kosten { stroke: var(--tinte); stroke-width: 1.6; stroke-dasharray: 7 6; }
-.beispielkurve .plus { fill: var(--tanne); fill-opacity: 0.1; } .beispielkurve circle { fill: var(--warm); }
-.beispielkurve text { font: 500 16px var(--schrift); fill: var(--tinte); }
-@media (max-width: 599px) { .beispielkurve text { font-size: 22px; } }
-@media (min-width: 900px) { .hinweis-rechner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; } }
+.kurve .achsen path { stroke: #ffffff59; stroke-width: 1; }
+.kurve .spar { stroke: var(--tanne-hell); } .kurve .kosten { stroke: var(--weiss); stroke-dasharray: 6 5; stroke-width: 1.6; }
+.kurve .plus { fill: var(--tanne-hell); fill-opacity: 0.18; } .kurve circle { fill: var(--warm); }
+.mehr-werte { border-block: 1px solid var(--rahmen); }
+.mehr-werte summary { cursor: pointer; position: relative; padding: 1.2rem 2.4rem 1.2rem 0; font: var(--fett) 1.5rem/1.2 var(--titel); list-style: none; }
+.mehr-werte summary::-webkit-details-marker { display: none; }
+.mehr-werte summary::after { content: "+"; position: absolute; right: 0.4rem; top: 0.95rem; font: 400 1.6rem/1.3 var(--titel); color: var(--tanne); }
+.mehr-werte[open] summary::after { content: "–"; }
+.mehr-werte .gruppe { padding-block: 0.4rem 1.4rem; }
+.eingaben .feld select + .leise { margin-top: 0.1rem; }
+.sparen .ausgabe h2 { margin-bottom: 1rem; }
+.sparen .ausgabe .summe { display: grid; gap: 0.35rem; padding-block: 0.9rem 1.1rem; }
+.ausgabe .fazit { min-height: 0; margin-block: 1rem 0.8rem; }
+.ausgabe .rest { margin-top: 0.8rem; font-size: 0.98rem; }
+.seitenkopf + .nebel:has(.sparen, .vorhabenliste) { padding-top: clamp(2.4rem, 4vw, 3.6rem); }
+/* Ab wann lohnt es sich: Jeder Balken ist so lang wie die Lebensdauer, 40 Jahre füllen die ganze Breite. --n: Jahr am Punkt, --l: Lebensdauer */
+.vorhaben { display: grid; gap: 1.6rem; padding-block: 2.1rem; border-top: 1px solid var(--rahmen); }
+.vorhaben:last-child { border-bottom: 1px solid var(--rahmen); }
+.stellen { display: grid; gap: 0.9rem; align-content: start; }
+.vorhaben h3 { font-size: clamp(1.3rem, 1.2rem + 0.5vw, 1.55rem); }
+.zeit { display: grid; gap: 0.55rem; min-width: 0; }
+.ab { padding-left: min(var(--n), 100% - 15rem); font-family: var(--titel); font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.85rem); line-height: 1.2; color: var(--tinte); max-width: none; }
+.ab b { font-weight: var(--fett); white-space: nowrap; }
+.dauer { position: relative; height: 0.85rem; background: linear-gradient(to right, var(--rahmen) var(--n), var(--tanne) var(--n) var(--l), transparent var(--l)); }
+.dauer i { position: absolute; left: var(--n); top: -0.45rem; bottom: -0.45rem; width: 5px; background: var(--warm); box-shadow: 0 0 0 2px var(--nebel); transform: translateX(-50%); }
+.enden { display: flex; justify-content: space-between; width: max(var(--l), 13rem); max-width: none; font-size: 0.95rem; color: var(--text); }
+.zeit .leise { margin-top: 0.35rem; }
+.nie .dauer i { display: none; }
+.nie .ab { padding-left: 0; }
+.nachsatz { margin-top: 1.4rem; }
+@media (min-width: 900px) { .vorhaben { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 4.5rem; } }
 .zeitstrahl.hell { background: var(--weiss); }
 @media (max-width: 599px) { .kurve text { font-size: 17px; } }
 /* Musterbericht und Ortsseiten */

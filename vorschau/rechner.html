@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rechner: Photovoltaik, Elektroauto und Wärmepumpe</title>
+  <meta name="description" content="Ab wann lohnen sich Photovoltaik, Elektroauto, Wärmepumpe und Dämmung? Rechner mit Kurve, Rechenweg und Quellen, dazu der Förderrechner.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Rechner: Photovoltaik, Elektroauto und Wärmepumpe">
+  <meta property="og:description" content="Ab wann lohnen sich Photovoltaik, Elektroauto, Wärmepumpe und Dämmung? Rechner mit Kurve, Rechenweg und Quellen, dazu der Förderrechner.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kmeyer22.github.io/energieberatung-website/rechner.html">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:image" content="https://kmeyer22.github.io/energieberatung-website/assets/vorschaubild.png">
+  <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script src="assets/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://kmeyer22.github.io/energieberatung-website/"},{"@type":"ListItem","position":2,"name":"Rechner"}]}]}</script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<p class="hinweis"><b>Vorschau:</b> Diese Website ist im Aufbau. Beratungen werden noch nicht angeboten, alle Angaben sind unverbindlich.</p>
+<header class="kopf">
+  <div class="innen">
+    <a class="marke" href="index.html"><svg width="40" height="40" viewBox="1 1 32 32" fill="none" stroke="#194d3c" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3 14.5 17 4l14 10.5"/><path d="M8 16v13.5h18M8 22.7h13.5M8 16h18"/></svg><span><b>Energy-Solution</b><span>Kevin Meyer, Energieberatung</span></span></a>
+    <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="menue">Menü</button>
+    <nav aria-label="Hauptmenü"><ul class="menue" id="menue">
+      <li class="unter"><button type="button" aria-expanded="false" aria-controls="untermenue">Leistungen</button><ul id="untermenue"><li><a href="leistungen/sanierungsfahrplan.html">Sanierungsfahrplan</a></li><li><a href="leistungen/waermepumpe.html">Wärmepumpen-Check</a></li><li><a href="leistungen/photovoltaik.html">Photovoltaik und Speicher</a></li><li><a href="leistungen/elektroauto.html">Wallbox und Elektroauto</a></li><li><a href="leistungen/energieausweis.html">Energieausweis</a></li></ul></li>
+      <li><a href="rechner.html" aria-current="page">Rechner</a></li>
+      <li><a href="preise.html">Preise und Förderung</a></li>
+      <li><a href="ratgeber.html">Ratgeber</a></li>
+      <li><a href="ueber-mich.html">Über mich</a></li>
+      <li><a class="knopf" href="kontakt.html#termin">Erstgespräch anfragen</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="inhalt">
+<nav class="kruemel" aria-label="Brotkrumen"><ol class="innen"><li><a href="index.html">Startseite</a></li><li aria-current="page">Rechner</li></ol></nav>
+<section class="seitenkopf"><div class="innen"><div class="text"><h1>Ab wann lohnt es sich?</h1><p class="einleitung">Bewegen Sie einen Regler. Die Markierung zeigt, wann die Kosten wieder drin sind. Danach sparen Sie, solange die Technik hält.</p></div></div></section>
+<section class="abschnitt nebel"><div class="innen">
+  <h2 class="nur-vorlesen">Vier Vorhaben im Vergleich</h2>
+  <ul class="vorhabenliste">
+    <li class="vorhaben" data-art="pv" data-ziel="p-verbrauch=" style="--n:39.53%;--l:75%">
+      <div class="stellen"><h3>Photovoltaik</h3><div class="feld"><label for="k-pv"><span>Stromverbrauch im Jahr</span><output id="k-pv-wert" for="k-pv">4.000&nbsp;kWh</output></label>
+        <input type="range" id="k-pv" min="1500" max="12000" step="100" value="4000" data-einheit="kWh" data-stellen="0"></div></div>
+      <div class="zeit"><p class="ab" aria-live="polite"><b>nach etwa 16 Jahren</b></p><div class="dauer" aria-hidden="true"><i></i></div><p class="enden"><span>heute</span><span>hält etwa 30 Jahre</span></p>
+        <p class="leise">Beispiel: 10&nbsp;kWp für 13.700&nbsp;€, Dach nach Südosten oder Südwesten, kein Speicher.</p><p><a href="pv-rechner.html">Photovoltaik genau berechnen</a></p></div>
+    </li>
+    <li class="vorhaben" data-art="auto" data-ziel="a-km=" style="--n:12.38%;--l:37.5%">
+      <div class="stellen"><h3>Elektroauto</h3><div class="feld"><label for="k-auto"><span>Kilometer im Jahr</span><output id="k-auto-wert" for="k-auto">10.500&nbsp;km</output></label>
+        <input type="range" id="k-auto" min="2000" max="40000" step="500" value="10500" data-einheit="km" data-stellen="0"></div></div>
+      <div class="zeit"><p class="ab" aria-live="polite"><b>nach etwa 5 Jahren</b></p><div class="dauer" aria-hidden="true"><i></i></div><p class="enden"><span>heute</span><span>hält etwa 15 Jahre</span></p>
+        <p class="leise">Beispiel: Opel Astra elektrisch statt als Benziner, 3.000&nbsp;€ Kaufprämie, 80&nbsp;% zu Hause geladen.</p><p><a href="elektroauto-rechner.html">Elektroauto genau berechnen</a></p></div>
+    </li>
+    <li class="vorhaben" data-art="pumpe" data-ziel="s-was=pumpe&amp;s-verbrauch=" style="--n:26.16%;--l:50%">
+      <div class="stellen"><h3>Wärmepumpe</h3><div class="feld"><label for="k-pumpe"><span>Gasverbrauch im Jahr</span><output id="k-pumpe-wert" for="k-pumpe">20.000&nbsp;kWh</output></label>
+        <input type="range" id="k-pumpe" min="8000" max="45000" step="500" value="20000" data-einheit="kWh" data-stellen="0"></div></div>
+      <div class="zeit"><p class="ab" aria-live="polite"><b>nach etwa 10 Jahren</b></p><div class="dauer" aria-hidden="true"><i></i></div><p class="enden"><span>heute</span><span>hält etwa 20 Jahre</span></p>
+        <p class="leise">Beispiel: 35.000&nbsp;€ mit Einbau, 12.500&nbsp;€ Zuschuss, eine neue Gasheizung hätte 10.000&nbsp;€ gekostet.</p><p><a href="sparrechner.html#s-was=pumpe">Wärmepumpe genau berechnen</a></p></div>
+    </li>
+    <li class="vorhaben" data-art="wand" data-ziel="s-energie=" style="--n:34.34%;--l:100%">
+      <div class="stellen"><h3>Fassadendämmung</h3><div class="feld"><label for="k-wand"><span>Preis für Gas oder Öl je kWh</span><output id="k-wand-wert" for="k-wand">12,2&nbsp;Cent</output></label>
+        <input type="range" id="k-wand" min="6" max="25" step="0.1" value="12.2" data-einheit="Cent" data-stellen="1"></div></div>
+      <div class="zeit"><p class="ab" aria-live="polite"><b>nach etwa 14 Jahren</b></p><div class="dauer" aria-hidden="true"><i></i></div><p class="enden"><span>heute</span><span>hält etwa 40 Jahre</span></p>
+        <p class="leise">Beispiel: 110&nbsp;m² Außenwand von 1958 bis 1968, 16.360&nbsp;€ nach Zuschuss.</p><p><a href="sparrechner.html">Dämmung genau berechnen</a></p></div>
+    </li>
+  </ul>
+  <p class="leise nachsatz">Vereinfachte Beispiele ohne Kreditzinsen, die Lebensdauer ist ein Richtwert. In den ausführlichen Rechnern stellen Sie alle Werte selbst ein. Gerechnet wird nur in Ihrem Browser, Ihre Eingaben werden nicht übertragen.</p>
+</div></section>
+<section class="abschnitt"><div class="innen zwei"><h2>Was gibt der Staat dazu?</h2><ul class="punkte"><li><h3><a href="preise.html#rechner-bonus">Förderung für Dämmung und Fenster</a></h3><p>Der Förderrechner vergleicht den Zuschuss mit und ohne Sanierungsfahrplan.</p></li>
+<li><h3><a href="preise.html#rechner-beratung">Zuschuss für die Energieberatung</a></h3><p>Der Bund übernimmt einen Teil des Honorars. Der Rechner zeigt, was für Sie übrig bleibt.</p></li>
+<li><h3><a href="elektroauto-rechner.html">Kaufprämie für Elektroautos</a></h3><p>Bis zu 6.000&nbsp;€ für Privatpersonen, je nach Einkommen und Kindern. Der Elektroauto-Rechner berücksichtigt sie.</p></li></ul></div></section>
+<section class="abschnitt dunkel"><div class="innen"><div class="kopf-text" style="margin:0">
+  <h2>Unverbindliches Erstgespräch</h2>
+  <p class="einleitung">In einem kostenlosen Telefonat von etwa 15 Minuten klären wir, welche Beratung zu Ihrem Vorhaben passt, welche Unterlagen benötigt werden und welche Kosten entstehen.</p>
+  <div class="knoepfe"><a class="knopf" href="kontakt.html#termin">Erstgespräch anfragen</a></div>
+</div></div></section>
+<script src="assets/sparen.js" defer></script>
+</main>
+<footer class="fuss">
+  <div class="innen">
+    <div><b>Energy-Solution</b><p>Kevin Meyer, Energieberatung in Köln, Bonn und dem <span class="fest">Rhein-Erft-Kreis</span></p></div>
+    <nav aria-label="Leistungen"><p>Leistungen</p><ul><li><a href="leistungen/sanierungsfahrplan.html">Sanierungsfahrplan</a></li><li><a href="leistungen/waermepumpe.html">Wärmepumpen-Check</a></li><li><a href="leistungen/photovoltaik.html">Photovoltaik und Speicher</a></li><li><a href="leistungen/elektroauto.html">Wallbox und Elektroauto</a></li><li><a href="leistungen/energieausweis.html">Energieausweis</a></li></ul></nav>
+    <nav aria-label="Rechner"><p>Rechner</p><ul><li><a href="pv-rechner.html">Photovoltaik</a></li><li><a href="elektroauto-rechner.html">Elektroauto</a></li><li><a href="sparrechner.html">Dämmung und Wärmepumpe</a></li><li><a href="preise.html#rechner-bonus">Förderung</a></li></ul></nav>
+    <nav aria-label="Ratgeber"><p>Ratgeber</p><ul><li><a href="ratgeber/haus-nach-baujahr.html">Sanierung nach Baujahr</a></li><li><a href="ratgeber/kfw-programme-altbau.html">KfW-Programme für Altbauten</a></li><li><a href="ratgeber/erst-daemmen-oder-waermepumpe.html">Erst dämmen oder Wärmepumpe?</a></li><li><a href="ratgeber.html">Alle Ratgeber</a></li></ul></nav>
+    <nav aria-label="Weitere Seiten"><p>Energy-Solution</p><ul><li><a href="preise.html">Preise und Förderung</a></li><li><a href="musterbericht.html">Musterbericht</a></li><li><a href="ueber-mich.html">Über mich</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></nav>
+  </div>
+</footer>
+</body>
+</html>

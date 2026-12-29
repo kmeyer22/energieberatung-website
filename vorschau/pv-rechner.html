@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PV-Rechner: Ab wann lohnt sich Photovoltaik?</title>
+  <meta name="description" content="Nach wie vielen Jahren lohnt sich Photovoltaik, mit oder ohne Speicher? Rechner für neue Anlagen ab 2027 mit Kurve, Rechenweg und Quellen.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="PV-Rechner: Ab wann lohnt sich Photovoltaik?">
+  <meta property="og:description" content="Nach wie vielen Jahren lohnt sich Photovoltaik, mit oder ohne Speicher? Rechner für neue Anlagen ab 2027 mit Kurve, Rechenweg und Quellen.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kmeyer22.github.io/energieberatung-website/pv-rechner.html">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:image" content="https://kmeyer22.github.io/energieberatung-website/assets/vorschaubild.png">
+  <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script src="assets/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://kmeyer22.github.io/energieberatung-website/"},{"@type":"ListItem","position":2,"name":"Rechner","item":"https://kmeyer22.github.io/energieberatung-website/rechner.html"},{"@type":"ListItem","position":3,"name":"Photovoltaik"}]}]}</script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<p class="hinweis"><b>Vorschau:</b> Diese Website ist im Aufbau. Beratungen werden noch nicht angeboten, alle Angaben sind unverbindlich.</p>
+<header class="kopf">
+  <div class="innen">
+    <a class="marke" href="index.html"><svg width="40" height="40" viewBox="1 1 32 32" fill="none" stroke="#194d3c" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3 14.5 17 4l14 10.5"/><path d="M8 16v13.5h18M8 22.7h13.5M8 16h18"/></svg><span><b>Energy-Solution</b><span>Kevin Meyer, Energieberatung</span></span></a>
+    <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="menue">Menü</button>
+    <nav aria-label="Hauptmenü"><ul class="menue" id="menue">
+      <li class="unter"><button type="button" aria-expanded="false" aria-controls="untermenue">Leistungen</button><ul id="untermenue"><li><a href="leistungen/sanierungsfahrplan.html">Sanierungsfahrplan</a></li><li><a href="leistungen/waermepumpe.html">Wärmepumpen-Check</a></li><li><a href="leistungen/photovoltaik.html">Photovoltaik und Speicher</a></li><li><a href="leistungen/elektroauto.html">Wallbox und Elektroauto</a></li><li><a href="leistungen/energieausweis.html">Energieausweis</a></li></ul></li>
+      <li><a href="rechner.html" aria-current="true">Rechner</a></li>
+      <li><a href="preise.html">Preise und Förderung</a></li>
+      <li><a href="ratgeber.html">Ratgeber</a></li>
+      <li><a href="ueber-mich.html">Über mich</a></li>
+      <li><a class="knopf" href="kontakt.html#termin">Erstgespräch anfragen</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="inhalt">
+<nav class="kruemel" aria-label="Brotkrumen"><ol class="innen"><li><a href="index.html">Startseite</a></li><li><a href="rechner.html">Rechner</a></li><li aria-current="page">Photovoltaik</li></ol></nav>
+<section class="seitenkopf"><div class="innen"><div class="text"><h1>Ab wann lohnt sich Photovoltaik?</h1><p class="einleitung">Stellen Sie Ihren Verbrauch und die geplante Anlage ein. Der Rechner zeigt, was Sie im Jahr sparen und wann die Kosten wieder drin sind. Er sagt auch, wenn sich eine Anlage bei Ihnen eher nicht lohnt.</p></div></div></section>
+<section class="abschnitt nebel"><div class="innen"><form class="foerderrechner sparen" id="rechner-pv" aria-label="Berechnen, ab wann sich eine Photovoltaikanlage lohnt">
+    <div class="eingaben">
+      <fieldset><legend>Ihr Haus</legend>
+        <div class="feld"><label for="p-verbrauch"><span>Stromverbrauch im Jahr</span><output id="p-verbrauch-wert" for="p-verbrauch">4.000&nbsp;kWh</output></label>
+        <input type="range" id="p-verbrauch" min="1500" max="12000" step="100" value="4000" data-einheit="kWh" data-stellen="0" aria-describedby="p-verbrauch-hilfe"><p class="leise" id="p-verbrauch-hilfe">Steht auf Ihrer Stromrechnung. Zwei Personen brauchen im Durchschnitt 2.900&nbsp;kWh, vier Personen 4.100&nbsp;kWh.</p></div>
+        <div class="feld"><label for="p-dach">Wohin zeigt das Dach?</label><select id="p-dach" aria-describedby="p-dach-hilfe"><option value="1000">Süden (1.000&nbsp;kWh Strom im Jahr je kWp)</option><option value="900" selected>Südosten oder Südwesten (900&nbsp;kWh)</option><option value="800">Osten, Westen oder beide Seiten (800&nbsp;kWh)</option><option value="600">Norden oder deutlicher Schatten (600&nbsp;kWh)</option></select><p class="leise" id="p-dach-hilfe">kWp heißt Kilowatt-Peak. Das ist die Leistung der Anlage bei voller Sonne.</p></div>
+      </fieldset>
+      <fieldset><legend>Ihre Anlage</legend>
+        <div class="feld"><label for="p-groesse"><span>Größe der Anlage</span><output id="p-groesse-wert" for="p-groesse">10,0&nbsp;kWp</output></label>
+        <input type="range" id="p-groesse" min="4" max="18" step="0.5" value="10" data-einheit="kWp" data-stellen="1" aria-describedby="p-groesse-hilfe"><p class="leise" id="p-groesse-hilfe">Für 10&nbsp;kWp brauchen Sie etwa 50 bis 70&nbsp;m² Dachfläche.</p></div>
+        <div class="feld"><label for="p-kosten"><span>Kosten der Anlage mit Einbau</span><output id="p-kosten-wert" for="p-kosten">13.700&nbsp;€</output></label>
+        <input type="range" id="p-kosten" min="5000" max="35000" step="100" value="13700" data-einheit="€" data-stellen="0" aria-describedby="p-kosten-hilfe"><p class="leise" id="p-kosten-hilfe">Der Vorschlag passt sich der Größe an. Er beruht auf 71 Angeboten aus den Jahren 2025 und 2026. Haben Sie ein eigenes Angebot, stellen Sie dessen Preis ein.</p></div>
+        <div class="feld"><label for="p-speicher"><span>Batteriespeicher</span><output id="p-speicher-wert" for="p-speicher">0&nbsp;kWh</output></label>
+        <input type="range" id="p-speicher" min="0" max="16" step="1" value="0" data-einheit="kWh" data-stellen="0" aria-describedby="p-speicher-hilfe"><p class="leise" id="p-speicher-hilfe">0 bedeutet: kein Speicher. <span id="p-faustregel"></span></p></div>
+        <div class="gruppe" data-fuer="speicher" hidden><div class="feld"><label for="p-speicherkosten"><span>Kosten des Speichers</span><output id="p-speicherkosten-wert" for="p-speicherkosten">2.600&nbsp;€</output></label>
+        <input type="range" id="p-speicherkosten" min="500" max="15000" step="100" value="2600" data-einheit="€" data-stellen="0" aria-describedby="p-speicherkosten-hilfe"><p class="leise" id="p-speicherkosten-hilfe">Auch dieser Vorschlag passt sich der Größe an. Nach 15 Jahren wird ein neuer Speicher zum gleichen Preis eingerechnet.</p></div></div>
+        <div class="feld"><label for="p-auto"><span>Solarstrom für ein Elektroauto im Jahr</span><output id="p-auto-wert" for="p-auto">0&nbsp;kWh</output></label>
+        <input type="range" id="p-auto" min="0" max="3000" step="100" value="0" data-einheit="kWh" data-stellen="0" aria-describedby="p-auto-hilfe"><p class="leise" id="p-auto-hilfe">Gemeint ist nur der Strom, den Sie tagsüber vom eigenen Dach laden. 1.000&nbsp;kWh reichen für knapp 6.000&nbsp;km.</p></div>
+      </fieldset>
+      <fieldset><legend>Strompreis</legend>
+        <div class="feld"><label for="p-preis"><span>Preis je kWh</span><output id="p-preis-wert" for="p-preis">32,0&nbsp;Cent</output></label>
+        <input type="range" id="p-preis" min="20" max="50" step="0.5" value="32" data-einheit="Cent" data-stellen="1" aria-describedby="p-preis-hilfe"><p class="leise" id="p-preis-hilfe">Entscheidend ist der Arbeitspreis auf Ihrer Rechnung, ohne Grundpreis. Neue Verträge kosteten Ende 2026 im Schnitt 36&nbsp;Cent mit Grundpreis.</p></div>
+        <div class="feld"><label for="p-steigt"><span>Preisanstieg im Jahr (Ihre Annahme)</span><output id="p-steigt-wert" for="p-steigt">2,0&nbsp;%</output></label>
+        <input type="range" id="p-steigt" min="0" max="6" step="0.5" value="2" data-einheit="%" data-stellen="1" aria-describedby="p-steigt-hilfe"><p class="leise" id="p-steigt-hilfe">Vorsichtig gerechnet sind 0&nbsp;%. Manche Angebote setzen 4 bis 8&nbsp;% an, davor warnt die Verbraucherzentrale.</p></div>
+      </fieldset>
+      <p class="mitlauf" aria-hidden="true"><span>Vorteil im Jahr <b id="pm-jahr"></b></span><span><span id="pm-frage">Lohnt sich nach</span> <b id="pm-dauer"></b></span></p>
+    </div>
+    <div class="ausgabe">
+      <h2>Ihr Ergebnis</h2>
+      <dl>
+        <div class="summe"><dt id="p-frage">Lohnt sich nach</dt><dd id="p-dauer"></dd></div>
+        <div><dt id="p-vergleich-name">Zum Vergleich mit Speicher</dt><dd id="p-vergleich"></dd></div>
+      </dl>
+      <figure class="kurve"><svg viewBox="0 0 400 220" role="img" aria-labelledby="p-bild"><title id="p-bild">Ersparnis und Vergütung im Vergleich zu den Kosten</title><g id="p-achsen" class="achsen"></g><path id="p-plus" class="plus"/><path id="p-kostenlinie" class="kosten"/><path id="p-sparlinie" class="spar"/><circle id="p-punkt" r="5"/><g id="p-worte"></g></svg></figure>
+      <p class="fazit" id="p-fazit" aria-live="polite"></p>
+      <dl>
+        <div><dt>Solarstrom im Jahr</dt><dd id="p-erzeugt"></dd></div>
+        <div><dt>Anteil an Ihrem Stromverbrauch</dt><dd id="p-bedarf"></dd></div>
+        <div><dt>Weniger Stromkosten im ersten Jahr</dt><dd id="p-gespart"></dd></div>
+        <div><dt>Vergütung für den übrigen Strom</dt><dd id="p-verguetung"></dd></div>
+        <div><dt>Laufende Kosten im Jahr</dt><dd id="p-laufend"></dd></div>
+        <div><dt id="p-gesamt-name">Kosten der Anlage</dt><dd id="p-gesamt"></dd></div>
+      </dl>
+      <noscript><p>Für den Rechner wird JavaScript benötigt. Der Rechenweg steht weiter unten.</p></noscript>
+    </div>
+  </form></div></section>
+<section class="abschnitt"><div class="innen zwei"><h2>So wird gerechnet</h2><div class="block rechenweg" style="margin:0">
+  <ul class="liste">
+    <li><b>Strom vom Dach:</b> Größe der Anlage mal Ertrag je kWp. Für ein Dach nach Süden gelten 1.000&nbsp;kWh, der Richtwert von Finanztip. Für Südosten und Südwesten wird mit 900&nbsp;kWh gerechnet, das ist ein Beispielwert der Verbraucherzentrale. Für Osten und Westen nennt die HTW Berlin über 800&nbsp;kWh, hier gelten 800&nbsp;kWh. Der Wert von 600&nbsp;kWh für ein Norddach ist eine eigene, vorsichtige Schätzung.</li>
+    <li><b>Selbst genutzter Strom:</b> Eine Formel bildet die Ergebnisse des Unabhängigkeitsrechners der HTW Berlin nach. In den meisten Fällen weicht sie weniger als 2 Prozentpunkte davon ab. Er gilt für Haushalte ohne Wärmepumpe und Elektroauto.</li>
+    <li><b>Vergütung:</b> 7&nbsp;Cent für jede eingespeiste Kilowattstunde, 20 Jahre lang. So sieht es das Gesetz für neue Anlagen unter 20&nbsp;kW ab 2027 vor. Die Zustimmung der Europäischen Kommission stand am 29. Dezember 2026 noch aus. Für die Zeit nach den 20 Jahren wird vorsichtig mit 0&nbsp;Cent gerechnet.</li>
+    <li><b>Kosten:</b> Der Vorschlag beruht auf Angeboten, die die Verbraucherzentrale NRW ausgewertet hat, 71 für Anlagen und 70 für Speicher. Sie weist darauf hin, dass sich daraus keine aktuellen Preise ableiten lassen. Genauer wird es mit Ihrem eigenen Angebot.</li>
+    <li><b>Laufende Kosten:</b> 1,5&nbsp;% der Anschaffung im Jahr. Darin stecken nach Finanztip auch Versicherung, Wartung und ein neuer Wechselrichter.</li>
+    <li><b>Speicher:</b> Die Verbraucherzentrale nennt 10 bis 15 Jahre Lebensdauer. Nach 15 Jahren ist deshalb ein neuer Speicher eingerechnet, in der Kurve als Stufe zu sehen.</li>
+    <li><b>Lohnt sich nach:</b> Ab diesem Jahr liegen Ersparnis und Vergütung zusammen dauerhaft über allen Kosten.</li>
+    <li><b>Nicht enthalten:</b> Kreditzinsen, Alterung der Module, die Gebühr für den intelligenten Zähler und Verluste durch die 50-%-Grenze beim Einspeisen. Was dahintersteckt, erklärt der Ratgeber <a href="ratgeber/photovoltaik-speicher-2027.html">Photovoltaik und Speicher 2027</a>.</li>
+  </ul>
+  <p class="leise">Unverbindliches Beispiel, kein Angebot.</p>
+  <p class="leise">Stand: 29. Dezember 2026. Quellen: <a href="https://www.verbraucherzentrale.nrw/aktuelle-meldungen/energie/was-kostet-eine-photovoltaikanlage-49155">Verbraucherzentrale NRW, Preise für Photovoltaik und Speicher</a>, <a href="https://www.verbraucherzentrale.de/wissen/energie/erneuerbare-energien/lohnen-sich-batteriespeicher-fuer-photovoltaikanlagen-24589">Verbraucherzentrale, Lohnen sich Batteriespeicher?</a>, <a href="https://www.verbraucherzentrale.de/wissen/energie/erneuerbare-energien/photovoltaik-was-bei-der-planung-einer-solaranlage-wichtig-ist-5574">Verbraucherzentrale, Planung einer Solaranlage</a>, <a href="https://www.finanztip.de/photovoltaik/">Finanztip, Photovoltaik</a>, <a href="https://www.finanztip.de/stromvergleich/strompreis/">Finanztip, Strompreis</a>, <a href="https://pvspeicher.htw-berlin.de/unabhaengigkeitsrechner/index.html">HTW Berlin, Unabhängigkeitsrechner</a>, <a href="https://solar.htw-berlin.de/faq-unabhaengigkeitsrechner/">HTW Berlin, Annahmen und Faustregeln zum Rechner</a>, <a href="https://www.bundesregierung.de/breg-de/aktuelles/eeg-novelle-netzpaket-strom-2448636">Bundesregierung, EEG-Novelle und Netzpaket</a>, <a href="https://www.verbraucherzentrale-brandenburg.de/wissen/energie/erneuerbare-energien/eeg-2027-was-ab-januar-fuer-photovoltaikanlagen-gilt-75401">Verbraucherzentrale Brandenburg, EEG 2027</a>.</p>
+</div></div></section>
+<section class="abschnitt nebel"><div class="innen zwei"><div class="block"><h2>Was der Rechner nicht weiß</h2><p>Diese Punkte können das Ergebnis deutlich verändern. In der Beratung werden sie für Ihr Haus geprüft.</p><p><a class="knopf" href="leistungen/photovoltaik.html">Photovoltaik-Beratung ansehen</a></p></div><ul class="punkte"><li><h3>Schatten</h3><p>Bäume, Gauben, Schornsteine und Nachbarhäuser senken den Ertrag, oft nur zu bestimmten Tageszeiten.</p></li>
+<li><h3>Neue Verbraucher</h3><p>Eine Wärmepumpe oder ein Elektroauto braucht mehr Strom, aber häufig im Winter oder am Abend.</p></li>
+<li><h3>Zählerschrank</h3><p>Reicht der Platz nicht, kommt ein Umbau dazu. Er steht nicht in jedem Angebot.</p></li>
+<li><h3>Zustand des Dachs</h3><p>Muss das Dach bald saniert werden, sollte das zuerst passieren.</p></li></ul></div></section>
+<section class="abschnitt dunkel"><div class="innen"><div class="kopf-text" style="margin:0">
+  <h2>Unverbindliches Erstgespräch</h2>
+  <p class="einleitung">In einem kostenlosen Telefonat von etwa 15 Minuten klären wir, welche Beratung zu Ihrem Vorhaben passt, welche Unterlagen benötigt werden und welche Kosten entstehen.</p>
+  <div class="knoepfe"><a class="knopf" href="kontakt.html#termin">Erstgespräch anfragen</a></div>
+</div></div></section>
+<script src="assets/sparen.js" defer></script>
+</main>
+<footer class="fuss">
+  <div class="innen">
+    <div><b>Energy-Solution</b><p>Kevin Meyer, Energieberatung in Köln, Bonn und dem <span class="fest">Rhein-Erft-Kreis</span></p></div>
+    <nav aria-label="Leistungen"><p>Leistungen</p><ul><li><a href="leistungen/sanierungsfahrplan.html">Sanierungsfahrplan</a></li><li><a href="leistungen/waermepumpe.html">Wärmepumpen-Check</a></li><li><a href="leistungen/photovoltaik.html">Photovoltaik und Speicher</a></li><li><a href="leistungen/elektroauto.html">Wallbox und Elektroauto</a></li><li><a href="leistungen/energieausweis.html">Energieausweis</a></li></ul></nav>
+    <nav aria-label="Rechner"><p>Rechner</p><ul><li><a href="pv-rechner.html">Photovoltaik</a></li><li><a href="elektroauto-rechner.html">Elektroauto</a></li><li><a href="sparrechner.html">Dämmung und Wärmepumpe</a></li><li><a href="preise.html#rechner-bonus">Förderung</a></li></ul></nav>
+    <nav aria-label="Ratgeber"><p>Ratgeber</p><ul><li><a href="ratgeber/haus-nach-baujahr.html">Sanierung nach Baujahr</a></li><li><a href="ratgeber/kfw-programme-altbau.html">KfW-Programme für Altbauten</a></li><li><a href="ratgeber/erst-daemmen-oder-waermepumpe.html">Erst dämmen oder Wärmepumpe?</a></li><li><a href="ratgeber.html">Alle Ratgeber</a></li></ul></nav>
+    <nav aria-label="Weitere Seiten"><p>Energy-Solution</p><ul><li><a href="preise.html">Preise und Förderung</a></li><li><a href="musterbericht.html">Musterbericht</a></li><li><a href="ueber-mich.html">Über mich</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></nav>
+  </div>
+</footer>
+</body>
+</html>
