@@ -1,4 +1,4 @@
-/* Energy-Solution – kleine Helfer, keine Abhängigkeiten, keine Datenübertragung */
+/* Energy-Solution – kleine Helfer, keine Abhängigkeiten. Einzige Verbindung nach außen: der Terminkalender, nach einem Klick */
 (function () {
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -158,24 +158,20 @@
     zaehle();
   }
 
-  /* Anfrage: baut nur eine E-Mail im Mailprogramm der Besucher zusammen */
-  var anfrage = $("#anfrage");
-  if (anfrage && anfrage.dataset.email) {
-    $("#kopieren").addEventListener("click", function () {
-      var melde = function (t) { $("#kopiert").textContent = t; };
-      if (!navigator.clipboard) { melde("Bitte kopieren: " + anfrage.dataset.email); return; }
-      navigator.clipboard.writeText(anfrage.dataset.email).then(
-        function () { melde("E-Mail-Adresse kopiert."); },
-        function () { melde("Bitte kopieren: " + anfrage.dataset.email); });
-    });
-    anfrage.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var zeilen = $$("select, input", anfrage).filter(function (f) { return f.value; }).map(function (f) {
-        return $("label[for='" + f.id + "']").textContent + ": " + f.value;
-      });
-      location.href = "mailto:" + anfrage.dataset.email +
-        "?subject=" + encodeURIComponent("Anfrage Energieberatung") +
-        "&body=" + encodeURIComponent("Guten Tag,\n\n" + zeilen.join("\n") + "\n\nMein Anliegen:\n\n");
+  /* Terminkalender: wird erst nach dem Klick beim Anbieter geladen */
+  var kalender = $("#kalender");
+  if (kalender) {
+    var laden = $("button", kalender), stand = $("[role='status']", kalender);
+    laden.hidden = false;
+    laden.addEventListener("click", function () {
+      var rahmen = document.createElement("iframe");
+      rahmen.title = "Terminkalender von meetergo";
+      rahmen.src = kalender.dataset.buchung;
+      // Kein „geladen“ melden: Der Browser meldet das auch, wenn der Anbieter nicht erreichbar ist
+      stand.textContent = "Der Kalender erscheint hier. Das kann einen Moment dauern.";
+      stand.after(rahmen);
+      stand.focus();
+      laden.remove();
     });
   }
 })();

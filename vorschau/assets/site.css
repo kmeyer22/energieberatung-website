@@ -664,3 +664,14 @@ h1 { font-size: clamp(2.2rem, 1.5rem + 2.5vw, 3.6rem); }
 @media (max-width: 379px) { .buehne:not(.drei-d) .punkt[data-teil="keller"] { margin-left: 1rem; } }
 .eingaben input, .eingaben select { scroll-margin-block: 6rem 7rem; }
 .ausgabe .summe dd { white-space: nowrap; }
+
+/* Kontakt: Terminkalender. Der Rahmen des Anbieters ist weiß, deshalb steht er auf getönter Fläche */
+.ablauf.untereinander { grid-template-columns: 1fr; align-content: start; }
+.kalender { background: var(--nebel); border: 1px solid var(--rahmen); padding: clamp(1.2rem, 3vw, 2rem); display: grid; gap: 1.1rem; justify-items: start; align-content: start; align-self: start; min-width: 0; }
+.kalender .knopf[hidden] { display: none; }
+.zwei > .block + .block { margin-top: 0; }
+.kalender [role="status"]:empty { display: none; }
+.kalender iframe { width: 100%; height: 800px; border: 0; background: var(--weiss); }
+/* meetergo braucht mindestens 280 px Breite: auf dem Handy reicht der Kalender bis an den Bildschirmrand */
+@media (max-width: 639px) { .kalender iframe { width: 100vw; margin-inline: calc(50% - 50vw); } }
+@media (min-width: 900px) { .kalender iframe { height: 700px; } }
