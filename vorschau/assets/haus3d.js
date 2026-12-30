@@ -208,7 +208,7 @@ requestAnimationFrame(function () { setTimeout(function () {
   function anstossen() { if (bereit && !laeuft) { laeuft = true; vorher = performance.now(); requestAnimationFrame(bild); } }
 
   function bild(jetzt) {
-    var dt = Math.min(0.05, Math.max(0.001, (jetzt - vorher) / 1000)), weiter = false, i; lahm = jetzt - vorher > 300 ? lahm + 1 : 0; vorher = jetzt;
+    var dt = Math.min(0.05, Math.max(0.001, (jetzt - vorher) / 1000)), weiter = false, i; lahm = !document.hidden && jetzt - vorher > 300 ? lahm + 1 : 0; vorher = jetzt;
     if (!bereit) return; if (lahm > 2) { aufgeben(); return; } /* drei Bilder nacheinander viel zu langsam: lieber das Standbild */
     if (flug) {
       var x = Math.min(1, Math.max(0, (jetzt - flug.start) / flug.dauer)), e = x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, a = flug.von, b = flug.nach;
@@ -293,8 +293,9 @@ requestAnimationFrame(function () { setTimeout(function () {
     soll.yaw += dy; soll.pitch = Math.min(1.25, Math.max(0.02, soll.pitch + dp)); anstossen();
   }
   var griff = null;
-  canvas.addEventListener("pointerdown", function (e) { if (e.button) return; griff = { x: e.clientX, y: e.clientY, weg: 0, frei: e.pointerType === "touch" ? 12 : 5, teil: strahlAus(e) }; canvas.setPointerCapture(e.pointerId); canvas.classList.add("greift"); });
+  canvas.addEventListener("pointerdown", function (e) { if (e.button || !e.isPrimary) return; griff = { x: e.clientX, y: e.clientY, weg: 0, frei: e.pointerType === "touch" ? 12 : 5, teil: strahlAus(e) }; canvas.setPointerCapture(e.pointerId); canvas.classList.add("greift"); });
   canvas.addEventListener("pointermove", function (e) {
+    if (!e.isPrimary) return;
     if (griff) {
       var dx = e.clientX - griff.x, dy = e.clientY - griff.y; griff.weg += Math.abs(dx) + Math.abs(dy); griff.x = e.clientX; griff.y = e.clientY;
       if (griff.weg > griff.frei) drehe(-dx * 0.0085, e.pointerType === "touch" ? 0 : dy * 0.006);
@@ -314,12 +315,13 @@ requestAnimationFrame(function () { setTimeout(function () {
   var knopf = function (text, name, tun) { var b = document.createElement("button"); b.type = "button"; b.innerHTML = text; if (name) b.setAttribute("aria-label", name); b.addEventListener("click", tun); steuer.appendChild(b); return b; };
   var pfeil = function (d) { return '<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
   knopf(pfeil("M4 9c2-4 12-4 14 1s-6 7-10 5M4 4v5h5"), "Haus nach links drehen", function () { drehe(-Math.PI / 4, 0); });
-  var knopfGanz = knopf("Ganzes Haus", "", function () { if (buehne.classList.contains("mit-info")) buehne.dispatchEvent(new CustomEvent("ganz")); else fliege(GANZ); });
+  var knopfGanz = knopf("Ganzes Haus", "", function () { if (document.activeElement === knopfGanz) knopfGanz.previousSibling.focus({ preventScroll: true }); /* der Knopf verschwindet gleich */ if (buehne.classList.contains("mit-info")) buehne.dispatchEvent(new CustomEvent("ganz")); else fliege(GANZ); });
   knopf(pfeil("M18 9C16 5 6 5 4 10s6 7 10 5M18 4v5h-5"), "Haus nach rechts drehen", function () { drehe(Math.PI / 4, 0); });
   knopfGanz.hidden = true;
 
   /* ---------- Start: Das Modell übernimmt genau dort, wo das Standbild steht ---------- */
   function messen() {
+    if (!bereit) return;
     /* Die Zeichenfläche reicht seitlich und oben bis an den Rand der Bühne. Unten endet sie am Rand der Bühne, auf dem Handy über den Knöpfen. So verdeckt das Haus nie einen Text */
     var b = buehne.getBoundingClientRect(), z = box.getBoundingClientRect(), breit = window.matchMedia("(min-width: 900px)").matches;
     if (!z.width || !z.height) return;
@@ -343,7 +345,7 @@ requestAnimationFrame(function () { setTimeout(function () {
   if (buehne.classList.contains("mit-info")) { gewaehlt = box.querySelector(".punkt.an").dataset.teil; fliege(ANSICHT[gewaehlt]); }
   canvas.addEventListener("webglcontextlost", aufgeben);
   function aufgeben() {
-    if (!bereit) return; bereit = false; canvas.remove(); steuer.remove(); nurBild();
+    if (!bereit) return; bereit = false; canvas.remove(); steuer.remove(); nurBild(); box.setAttribute("aria-label", "Haus: Bauteil auswählen");
     Object.keys(knoepfe).forEach(function (k) { knoepfe[k].classList.remove("verdeckt"); knoepfe[k].style.cssText = platz[k]; });
   }
   }

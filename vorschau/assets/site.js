@@ -145,7 +145,7 @@
       }
       var heizung = Math.min(wert("heizung"), frist[0]) * satz / 100;
       var honorar = wert("honorar"), beratung = Math.min(honorar * 0.5, 650), mehr = mit - ohne, vorteil = mehr + beratung - honorar;
-      var allein = 0.15 * Math.min(wert("optimierung"), 30000), steuer = Math.min(0.2 * summe, 40000);
+      var allein = 0.15 * Math.min(wert("optimierung"), 30000), steuer = Math.min(0.15 * summe, 30000);
       setze("ohne0", euro(allein)); setze("plan0", euro(0)); setze("heiz0", euro(heizung)); setze("summe0", euro(allein + heizung));
       $("#o-steuer").hidden = !(selbst && steuer);
       setze("steuer", "Wenn Sie selbst im Haus wohnen, gibt es statt des Zuschusses für Gebäude und Technik auch eine Steuerermäßigung von bis zu " + euro(steuer) + ". Dafür ist kein Experte nötig.");

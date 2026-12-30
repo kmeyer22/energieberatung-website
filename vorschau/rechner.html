@@ -41,36 +41,37 @@
 <section class="seitenkopf"><div class="innen"><div class="text"><h1>Ab wann lohnt es sich?</h1><p class="einleitung">Bewegen Sie einen Regler. Die Markierung zeigt, wann die Kosten wieder drin sind. Danach sparen Sie, solange die Technik hält.</p></div></div></section>
 <section class="abschnitt nebel"><div class="innen">
   <h2 class="nur-vorlesen">Vier Vorhaben im Vergleich</h2>
+  <noscript><p>Die Regler brauchen JavaScript. Ohne JavaScript sehen Sie hier feste Beispiele.</p></noscript>
   <ul class="vorhabenliste">
-    <li class="vorhaben" data-art="pv" data-ziel="p-verbrauch=" style="--n:39.53%;--l:75%">
-      <div class="stellen"><h3>Photovoltaik</h3><div class="feld"><label for="k-pv"><span>Stromverbrauch im Jahr</span><output id="k-pv-wert" for="k-pv">4.000&nbsp;kWh</output></label>
-        <input type="range" id="k-pv" min="1500" max="12000" step="100" value="4000" data-einheit="kWh" data-stellen="0"></div></div>
-      <div class="zeit"><p class="ab" aria-live="polite"><b>nach etwa 16 Jahren</b></p><div class="dauer" aria-hidden="true"><i></i></div><p class="enden"><span>heute</span><span>hält etwa 30 Jahre</span></p>
-        <p class="leise">Beispiel: 10&nbsp;kWp für 13.700&nbsp;€, Dach nach Südosten oder Südwesten, kein Speicher.</p><p><a href="pv-rechner.html">Photovoltaik genau berechnen</a></p></div>
+    <li class="vorhaben" data-art="pv" data-ziel="p-verbrauch=" style="--n:48.76%;--l:75%">
+      <div class="stellen"><h3>Photovoltaik</h3><div class="feld"><label for="k-pv"><span>Stromverbrauch im Jahr</span><output id="k-pv-wert" for="k-pv" aria-live="off">4.000&nbsp;kWh</output></label>
+        <input type="range" id="k-pv" min="1500" max="10000" step="100" value="4000" data-einheit="kWh" data-stellen="0"></div></div>
+      <div class="zeit"><p class="ab" aria-live="polite"><b>nach etwa 20 Jahren</b></p><div class="dauer" aria-hidden="true"><i></i></div><p class="enden"><span>heute</span><span>hält etwa 30 Jahre</span></p>
+        <p class="leise">Beispiel: 10&nbsp;kWp für 13.700&nbsp;€, Dach nach Südosten oder Südwesten, kein Speicher, Haushalt ohne Wärmepumpe und Elektroauto. Gerechnet mit der Vergütung ab 2027, die Zustimmung der EU steht noch aus.</p><p><a href="pv-rechner.html">Photovoltaik genau berechnen</a></p></div>
     </li>
-    <li class="vorhaben" data-art="auto" data-ziel="a-km=" style="--n:12.38%;--l:37.5%">
-      <div class="stellen"><h3>Elektroauto</h3><div class="feld"><label for="k-auto"><span>Kilometer im Jahr</span><output id="k-auto-wert" for="k-auto">10.500&nbsp;km</output></label>
+    <li class="vorhaben" data-art="auto" data-ziel="a-km=" style="--n:14.54%;--l:37.5%">
+      <div class="stellen"><h3>Elektroauto</h3><div class="feld"><label for="k-auto"><span>Kilometer im Jahr</span><output id="k-auto-wert" for="k-auto" aria-live="off">10.500&nbsp;km</output></label>
         <input type="range" id="k-auto" min="2000" max="40000" step="500" value="10500" data-einheit="km" data-stellen="0"></div></div>
-      <div class="zeit"><p class="ab" aria-live="polite"><b>nach etwa 5 Jahren</b></p><div class="dauer" aria-hidden="true"><i></i></div><p class="enden"><span>heute</span><span>hält etwa 15 Jahre</span></p>
-        <p class="leise">Beispiel: Opel Astra elektrisch statt als Benziner, 3.000&nbsp;€ Kaufprämie, 80&nbsp;% zu Hause geladen.</p><p><a href="elektroauto-rechner.html">Elektroauto genau berechnen</a></p></div>
+      <div class="zeit"><p class="ab" aria-live="polite"><b>nach etwa 6 Jahren</b></p><div class="dauer" aria-hidden="true"><i></i></div><p class="enden"><span>heute</span><span>hält etwa 15 Jahre</span></p>
+        <p class="leise">Beispiel: Opel Astra elektrisch für 36.500&nbsp;€ statt als Benziner für 32.000&nbsp;€, Wallbox 2.000&nbsp;€, Kaufprämie 3.000&nbsp;€, 80&nbsp;% zu Hause geladen, ohne Wertverlust und Versicherung.</p><p><a href="elektroauto-rechner.html">Elektroauto genau berechnen</a></p></div>
     </li>
-    <li class="vorhaben" data-art="pumpe" data-ziel="s-was=pumpe&amp;s-verbrauch=" style="--n:26.16%;--l:50%">
-      <div class="stellen"><h3>Wärmepumpe</h3><div class="feld"><label for="k-pumpe"><span>Gasverbrauch im Jahr</span><output id="k-pumpe-wert" for="k-pumpe">20.000&nbsp;kWh</output></label>
-        <input type="range" id="k-pumpe" min="8000" max="45000" step="500" value="20000" data-einheit="kWh" data-stellen="0"></div></div>
-      <div class="zeit"><p class="ab" aria-live="polite"><b>nach etwa 10 Jahren</b></p><div class="dauer" aria-hidden="true"><i></i></div><p class="enden"><span>heute</span><span>hält etwa 20 Jahre</span></p>
-        <p class="leise">Beispiel: 35.000&nbsp;€ mit Einbau, 12.500&nbsp;€ Zuschuss, eine neue Gasheizung hätte 10.000&nbsp;€ gekostet.</p><p><a href="sparrechner.html#s-was=pumpe">Wärmepumpe genau berechnen</a></p></div>
+    <li class="vorhaben" data-art="pumpe" data-ziel="s-was=pumpe&amp;s-verbrauch=" style="--n:28.22%;--l:50%">
+      <div class="stellen"><h3>Wärmepumpe</h3><div class="feld"><label for="k-pumpe"><span>Gasverbrauch im Jahr</span><output id="k-pumpe-wert" for="k-pumpe" aria-live="off">20.000&nbsp;kWh</output></label>
+        <input type="range" id="k-pumpe" min="8000" max="30000" step="500" value="20000" data-einheit="kWh" data-stellen="0"></div></div>
+      <div class="zeit"><p class="ab" aria-live="polite"><b>nach etwa 11 Jahren</b></p><div class="dauer" aria-hidden="true"><i></i></div><p class="enden"><span>heute</span><span>hält etwa 20 Jahre</span></p>
+        <p class="leise">Beispiel: 35.000&nbsp;€ mit Einbau, 11.400&nbsp;€ Zuschuss bei Antrag ab Februar 2027 (selbst bewohntes Haus, Gasheizung mindestens 20 Jahre alt, Gerät mit Ursprung in der EU). Für eine neue Gasheizung sind 10.000&nbsp;€ angenommen. Bei hohem Verbrauch wird die Wärmepumpe größer und teurer.</p><p><a href="sparrechner.html#s-was=pumpe">Wärmepumpe genau berechnen</a></p></div>
     </li>
     <li class="vorhaben" data-art="wand" data-ziel="s-energie=" style="--n:34.34%;--l:100%">
-      <div class="stellen"><h3>Fassadendämmung</h3><div class="feld"><label for="k-wand"><span>Preis für Gas oder Öl je kWh</span><output id="k-wand-wert" for="k-wand">12,2&nbsp;Cent</output></label>
+      <div class="stellen"><h3>Fassadendämmung</h3><div class="feld"><label for="k-wand"><span>Preis für Gas oder Öl je kWh</span><output id="k-wand-wert" for="k-wand" aria-live="off">12,2&nbsp;Cent</output></label>
         <input type="range" id="k-wand" min="6" max="25" step="0.1" value="12.2" data-einheit="Cent" data-stellen="1"></div></div>
       <div class="zeit"><p class="ab" aria-live="polite"><b>nach etwa 14 Jahren</b></p><div class="dauer" aria-hidden="true"><i></i></div><p class="enden"><span>heute</span><span>hält etwa 40 Jahre</span></p>
-        <p class="leise">Beispiel: 110&nbsp;m² Außenwand von 1958 bis 1968, 16.360&nbsp;€ nach Zuschuss.</p><p><a href="sparrechner.html">Dämmung genau berechnen</a></p></div>
+        <p class="leise">Beispiel: 110&nbsp;m² Außenwand von 1958 bis 1968, 16.360&nbsp;€ nach Zuschuss. In 12,2&nbsp;Cent steckt der Grundpreis, ohne ihn dauert es etwas länger.</p><p><a href="sparrechner.html">Dämmung genau berechnen</a></p></div>
     </li>
   </ul>
-  <p class="leise nachsatz">Vereinfachte Beispiele ohne Kreditzinsen, die Lebensdauer ist ein Richtwert. In den ausführlichen Rechnern stellen Sie alle Werte selbst ein. Gerechnet wird nur in Ihrem Browser, Ihre Eingaben werden nicht übertragen.</p>
+  <p class="leise nachsatz">Vereinfachte Beispiele ohne Kreditzinsen, die Lebensdauer ist ein Richtwert. Angenommen ist, dass Strom, Gas und Öl jedes Jahr 2&nbsp;% teurer werden, beim Elektroauto bleiben die Preise gleich. In den ausführlichen Rechnern stellen Sie die wichtigsten Werte selbst ein. Gerechnet wird nur in Ihrem Browser, Ihre Eingaben werden nicht übertragen.</p>
 </div></section>
 <section class="abschnitt"><div class="innen zwei"><h2>Was gibt der Staat dazu?</h2><ul class="punkte"><li><h3><a href="preise.html#rechner-bonus">Förderung für Dämmung und Fenster</a></h3><p>Der Förderrechner vergleicht den Zuschuss mit und ohne Sanierungsfahrplan.</p></li>
-<li><h3><a href="preise.html#rechner-beratung">Zuschuss für die Energieberatung</a></h3><p>Der Bund übernimmt einen Teil des Honorars. Der Rechner zeigt, was für Sie übrig bleibt.</p></li>
+<li><h3><a href="preise.html#rechner-beratung">Zuschuss für die Energieberatung</a></h3><p>Für einen Sanierungsfahrplan mit einem gelisteten Energieeffizienz-Experten übernimmt der Bund die Hälfte des Honorars, höchstens 650&nbsp;€ bei Ein- und Zweifamilienhäusern. Für eine reine Beratung zu Photovoltaik oder Wallbox gibt es diesen Zuschuss nicht.</p></li>
 <li><h3><a href="elektroauto-rechner.html">Kaufprämie für Elektroautos</a></h3><p>Bis zu 6.000&nbsp;€ für Privatpersonen, je nach Einkommen und Kindern. Der Elektroauto-Rechner berücksichtigt sie.</p></li></ul></div></section>
 <section class="abschnitt dunkel"><div class="innen"><div class="kopf-text" style="margin:0">
   <h2>Unverbindliches Erstgespräch</h2>

@@ -398,7 +398,7 @@ h1, h2, h3 { letter-spacing: 0; }
 .standbild img { position: absolute; max-width: none; }
 .standbild img { background: 0 0 / 100% 100% no-repeat; }
 .drei-d .standbild { visibility: hidden; }
-.zeichnung canvas { position: absolute; cursor: grab; -webkit-mask-image: linear-gradient(#0000, #000 2.2rem); mask-image: linear-gradient(#0000, #000 2.2rem); touch-action: pan-y; }
+.zeichnung canvas { position: absolute; cursor: grab; -webkit-mask-image: linear-gradient(#0000, #000 2.2rem); mask-image: linear-gradient(#0000, #000 2.2rem); touch-action: pan-y pinch-zoom; }
 .zeichnung canvas.greift { cursor: grabbing !important; }
 .drei-d .punkt { z-index: 2; transition: opacity 0.2s; }
 .drei-d .punkt.verdeckt:not(:focus-visible) { opacity: 0; pointer-events: none; }
@@ -592,8 +592,12 @@ h1 { font-size: clamp(2.2rem, 1.5rem + 2.5vw, 3.6rem); }
 .kurve { margin-top: 1.2rem; }
 .kurve svg { width: 100%; height: auto; display: block; overflow: visible; }
 .kurve path { fill: none; stroke-width: 2.5; }
+.kurve[hidden] { display: none; }
 .kurve text { font: 500 13.5px var(--schrift); fill: var(--auf-dunkel); }
-.kurve text.e { fill: var(--tanne-hell); } .kurve text.k { fill: var(--weiss); }
+/* Namen der beiden Linien stehen über der Zeichnung, damit keine Linie durch ein Wort läuft */
+.kurve figcaption { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; margin-bottom: 0.4rem; font-size: 0.98rem; color: var(--weiss); }
+.kurve figcaption span::before { content: ""; display: inline-block; width: 1.7rem; margin-right: 0.55rem; vertical-align: 0.28em; border-top: 3px solid var(--tanne-hell); }
+.kurve figcaption .k::before { border-top: 2px dashed var(--weiss); }
 .kurve .achsen path { stroke: #ffffff59; stroke-width: 1; }
 .kurve .spar { stroke: var(--tanne-hell); } .kurve .kosten { stroke: var(--weiss); stroke-dasharray: 6 5; stroke-width: 1.6; }
 .kurve .plus { fill: var(--tanne-hell); fill-opacity: 0.18; } .kurve circle { fill: var(--warm); }
@@ -603,9 +607,15 @@ h1 { font-size: clamp(2.2rem, 1.5rem + 2.5vw, 3.6rem); }
 .mehr-werte summary::after { content: "+"; position: absolute; right: 0.4rem; top: 0.95rem; font: 400 1.6rem/1.3 var(--titel); color: var(--tanne); }
 .mehr-werte[open] summary::after { content: "–"; }
 .mehr-werte .gruppe { padding-block: 0.4rem 1.4rem; }
-.eingaben .feld select + .leise { margin-top: 0.1rem; }
+.eingaben .feld select + .leise, .eingaben .stufen + .leise { margin-top: 0.1rem; }
 .sparen .ausgabe h2 { margin-bottom: 1rem; }
 .sparen .ausgabe .summe { display: grid; gap: 0.35rem; padding-block: 0.9rem 1.1rem; }
+.sparen .ausgabe .summe .dazu { font: 500 1rem/1.4 var(--schrift); white-space: normal; } .dazu:empty { display: none; }
+.ausgabe .stark dt, .ausgabe .stark dd { font-weight: 700; color: var(--weiss); }
+/* Minus und Plus neben dem Regler */
+.stufen { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem; gap: 0.7rem; align-items: center; }
+.stufen button { min-width: 0; height: 2.75rem; padding: 0; border: 1px solid var(--rahmen); background: var(--weiss); color: var(--tanne); font: 500 1.35rem/1 var(--schrift); cursor: pointer; }
+.stufen button:hover { border-color: var(--tanne); }
 .ausgabe .fazit { min-height: 0; margin-block: 1rem 0.8rem; }
 .ausgabe .rest { margin-top: 0.8rem; font-size: 0.98rem; }
 .seitenkopf + .nebel:has(.sparen, .vorhabenliste) { padding-top: clamp(2.4rem, 4vw, 3.6rem); }
@@ -655,8 +665,9 @@ h1 { font-size: clamp(2.2rem, 1.5rem + 2.5vw, 3.6rem); }
 .ortskurz { padding-block: clamp(1.8rem, 3vw, 2.6rem); }
 @media (min-width: 760px) { .kennzahlen { grid-template-columns: repeat(3, 1fr); gap: 2rem; } .berichtsschritte > li { grid-template-columns: minmax(0, 1fr) 19rem; gap: 3rem; } }
 .ort .liste, .bericht .liste { display: grid; gap: 0.35rem; margin: 0; padding-left: 1.2rem; list-style: square; } .bericht ol.liste, .artikel ol.liste, .rechenweg ol.liste { list-style: decimal; } .ort .liste li::marker, .bericht .liste li::marker { color: var(--warm); }
-@media (max-width: 379px) { .buehne:not(.drei-d) .punkt[data-teil="keller"] { margin-left: 1rem; } }
-.eingaben input, .eingaben select { scroll-margin-block: 6rem 7rem; }
+@media (max-width: 455px) { .buehne:not(.drei-d) .punkt[data-teil="keller"] { margin-left: calc(7.1rem - 25vw); } }
+@media (scripting: none) { .mitlauf, .sparen .ausgabe .summe, .sparen .ausgabe .kurve { display: none; } }
+.eingaben input, .eingaben select, .eingaben button, .eingaben a, .eingaben summary { scroll-margin-block: 6rem 7rem; }
 .ausgabe .summe dd { white-space: nowrap; }
 
 /* Kontakt: Terminanfrage */
