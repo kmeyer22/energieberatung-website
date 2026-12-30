@@ -141,7 +141,7 @@ var Rechner = (function () {
     var zeige = function () { rechne(); alle(form, "input[type=range]").forEach(regler); };
     location.hash.slice(1).split("&").forEach(function (t) {
       var q = t.split("="), f = q.length === 2 && form.elements[q[0]];
-      if (f && /^(range|select-one)$/.test(f.type)) { f.value = q[1]; vorher(f); }
+      if (f && (f.type === "range" ? !isNaN(parseFloat(q[1])) : f.type === "select-one" && alle(f, "option").some(function (o) { return o.value === q[1]; }))) { f.value = q[1]; vorher(f); }
     });
     form.addEventListener("input", function (e) { vorher(e.target); zeige(); });
     form.addEventListener("submit", function (e) { e.preventDefault(); });

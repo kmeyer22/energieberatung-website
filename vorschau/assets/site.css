@@ -732,4 +732,8 @@ h1 { font-size: clamp(2.2rem, 1.5rem + 2.5vw, 3.6rem); }
   .mit-haus { --w: min(50vw, 600px, max(440px, (100svh - 16rem) * 1.185)); }
   .mit-haus .buehne-text { align-self: start; align-content: start; padding-block: 1.6rem 2.5rem; }
   .mit-haus .zeichnung { align-self: start; margin-block: 2.2rem 1.5rem; }
+  /* Platz unter dem Kasten, damit das Erdreich nicht abgeschnitten wird. Der Abschnitt danach rückt entsprechend auf */
+  .buehne .innen { padding-bottom: calc(var(--w) * 0.105); }
+  .kruemel + .mit-haus .innen, .kruemel + article .mit-haus .innen { padding-bottom: calc(var(--w) * 0.065); }
+  .buehne + .abschnitt:not(.nebel, .dunkel) { padding-top: clamp(1.6rem, 3vw, 2.8rem); }
 }
